@@ -225,6 +225,11 @@ def build_compact_shell(data):
         'atlas_coverage': data.get('atlas_coverage', {}),
         'definitions': data.get('definitions', []),
         'sync_health': data.get('sync_health'),
+        'chronos_forecasts': data.get('chronos_forecasts') or (
+            json.loads((EXPORTS_DIR / 'chronos_forecasts.json').read_text(encoding='utf-8'))
+            if (EXPORTS_DIR / 'chronos_forecasts.json').exists()
+            else None
+        ),
         'cohorts': []
     }
     for c in data.get('cohorts', []):

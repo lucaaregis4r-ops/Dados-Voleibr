@@ -100,12 +100,52 @@ def trigger_sync(payload: SyncPayload):
 
 
 @app.get("/api/predict")
-def api_predict(team_a: str = Query(...), team_b: str = Query(...)):
+def api_predict(
+    team_a: str = Query(...),
+    team_b: str = Query(...),
+    model: str = Query("logistic"),
+    season: Optional[str] = Query(None),
+    cross_season: bool = Query(False),
+):
     """Computes match prediction and precision metrics between two teams."""
-    pred = predict_matchup(team_a, team_b)
+    if model.casefold() in ("chronos2", "chronos-2", "chronos"):
+        from cbv.analysis.chronos_forecast import predict_matchup_chronos
+
+        pred = predict_matchup_chronos(team_a, team_b, season=season, cross_season=cross_season)
+    else:
+        pred = predict_matchup(team_a, team_b, season=season)
     if not pred:
         raise HTTPException(status_code=404, detail="Não foi possível calcular previsão para as equipes informadas.")
     return pred
+
+
+@app.get("/api/chronos/forecast")
+def api_chronos_forecast(
+    team: str = Query(...),
+    horizon: int = Query(3, ge=1, le=10),
+    season: Optional[str] = Query(None),
+    cross_season: bool = Query(False),
+):
+    """Forecasts next-match KPIs (so, bp, eff) for a team using local Chronos-2."""
+    from cbv.analysis.chronos_forecast import forecast_team_series
+
+    res = forecast_team_series(team, horizon=horizon, season=season, cross_season=cross_season)
+    if not res:
+        raise HTTPException(status_code=404, detail=f"Histórico insuficiente ou equipe '{team}' não encontrada.")
+    return res
+
+
+@app.get("/api/chronos/evaluate")
+def api_chronos_evaluate(
+    season: Optional[str] = Query(None),
+    competition: Optional[str] = Query(None),
+    gender: Optional[str] = Query(None),
+):
+    """Runs walk-forward evaluation of local Chronos-2 on stored historical matches."""
+    from cbv.analysis.chronos_forecast import evaluate_chronos_walk_forward
+
+    res = evaluate_chronos_walk_forward(season=season, competition=competition, gender=gender)
+    return {k: v for k, v in res.items() if k != "predictions"}
 
 
 @app.get("/api/simulated-fixtures")

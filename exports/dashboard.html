@@ -1549,6 +1549,421 @@ h3 {
   }
 }
 
+/* CHRONOS-2 PREVISÕES */
+.chronos-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.chronos-hero {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+  color: #FFF;
+  border-radius: 14px;
+  padding: 22px 24px;
+  border-left: 5px solid var(--red);
+  box-shadow: 0 8px 24px rgba(7, 26, 47, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chronos-hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.chronos-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font: 700 10px/1 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #E2E8F0;
+}
+
+.chronos-badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 8px var(--green);
+}
+
+.chronos-hero h1 {
+  margin: 0;
+  font: 900 clamp(22px, 3.2vw, 30px)/1.12 var(--cond);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: #FFF;
+}
+
+.chronos-hero p {
+  margin: 0;
+  color: #CBD5E1;
+  font-size: 13.5px;
+  max-width: 780px;
+}
+
+.chronos-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.chronos-meta-pill {
+  background: rgba(7, 26, 47, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font: 600 11px/1.3 var(--mono);
+  color: #E2E8F0;
+}
+
+.chronos-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: 0 2px 8px rgba(14, 22, 36, 0.04);
+}
+
+.chronos-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.chronos-section-head h2 {
+  margin: 0;
+  font: 800 16px/1.2 var(--cond);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--navy);
+}
+
+.chronos-sim-controls {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.chronos-select-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.chronos-select-group label {
+  font: 700 10px/1 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.chronos-select, .chronos-input {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font: 600 13px/1.3 var(--sans);
+}
+
+.chronos-vs-pill {
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--navy);
+  font: 800 11px/1 var(--mono);
+  text-align: center;
+}
+
+.chronos-prob-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+
+.chronos-prob-labels {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.chronos-prob-team {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.chronos-prob-team.right {
+  text-align: right;
+  align-items: flex-end;
+}
+
+.chronos-prob-name {
+  font: 800 13px/1.2 var(--sans);
+  color: var(--navy);
+}
+
+.chronos-prob-pct {
+  font: 800 22px/1 var(--mono);
+  color: var(--navy);
+}
+
+.chronos-prob-track {
+  height: 12px;
+  border-radius: 999px;
+  background: var(--red);
+  overflow: hidden;
+  display: flex;
+}
+
+.chronos-prob-fill-a {
+  height: 100%;
+  background: var(--blue);
+  transition: width 0.25s ease;
+}
+
+.chronos-prob-sub {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  font: 600 11.5px/1.4 var(--mono);
+  color: var(--text-soft);
+}
+
+.chronos-edge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+}
+
+.chronos-edge-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  background: var(--surface);
+}
+
+.chronos-edge-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 800 11px/1 var(--mono);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.chronos-edge-delta {
+  padding: 2px 7px;
+  border-radius: 999px;
+  font: 700 10.5px/1.3 var(--mono);
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+
+.chronos-edge-delta.neg {
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+.chronos-edge-vals {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font: 700 13px/1.3 var(--mono);
+  color: var(--navy);
+}
+
+.chronos-edge-ci {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font: 500 10.5px/1.3 var(--mono);
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+.chronos-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.chronos-toolbar .chronos-input {
+  flex: 1 1 220px;
+}
+
+.chronos-toolbar .chronos-select {
+  flex: 0 1 220px;
+}
+
+.chronos-teams-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 14px;
+}
+
+.chronos-team-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.chronos-team-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 6px 18px rgba(7, 26, 47, 0.08);
+}
+
+.chronos-team-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.chronos-team-name {
+  font: 800 15px/1.2 var(--sans);
+  color: var(--navy);
+  text-align: left;
+  padding: 0;
+}
+
+.chronos-team-name:hover {
+  color: var(--blue);
+  text-decoration: underline;
+}
+
+.chronos-team-sub {
+  font: 600 11px/1.3 var(--mono);
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+.chronos-kpi-block {
+  border-top: 1px solid var(--surface-alt);
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.chronos-kpi-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.chronos-kpi-label {
+  font: 800 11px/1 var(--mono);
+  color: var(--text-soft);
+  text-transform: uppercase;
+}
+
+.chronos-kpi-steps {
+  display: flex;
+  gap: 6px;
+  font: 700 11px/1 var(--mono);
+}
+
+.chronos-step-pill {
+  padding: 3px 6px;
+  border-radius: 6px;
+  background: var(--surface-alt);
+  color: var(--navy);
+}
+
+.chronos-step-pill.lead {
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+
+.chronos-range-row {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  gap: 8px;
+  font: 600 10.5px/1 var(--mono);
+  color: var(--text-muted);
+}
+
+.chronos-range-track {
+  position: relative;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+}
+
+.chronos-range-band {
+  position: absolute;
+  top: 1px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.28);
+}
+
+.chronos-range-dot {
+  position: absolute;
+  top: -1px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--blue);
+  border: 2px solid #FFF;
+  transform: translateX(-50%);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.chronos-note {
+  background: var(--surface-alt);
+  border-left: 3px solid var(--blue);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 12.5px;
+  color: var(--text-soft);
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .chronos-sim-controls {
+    grid-template-columns: 1fr;
+  }
+  .chronos-vs-pill {
+    justify-self: start;
+  }
+}
+
 /* PRINT & ACCESSIBILITY */
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
@@ -1698,15 +2113,16 @@ input { caret-color: var(--red); }
       <div id="global-search-results" class="search-results-dropdown" hidden role="listbox"></div>
     </div>
 
-    <nav class="desktop-nav" aria-label="Navegação desktop">
+    <nav class="desktop-nav" aria-label="Navegação principal">
       <button type="button" class="nav-btn-desktop active" data-nav="Início">Início</button>
       <button type="button" class="nav-btn-desktop" data-nav="Jogos">Jogos</button>
       <button type="button" class="nav-btn-desktop" data-nav="Times">Times</button>
       <button type="button" class="nav-btn-desktop" data-nav="Atletas">Atletas</button>
       <button type="button" class="nav-btn-desktop" data-nav="Análises">Análises</button>
+      <button type="button" class="nav-btn-desktop" data-nav="Previsões">Previsões</button>
     </nav>
 
-    <button type="button" class="status-badge" id="sync-status-badge" aria-label="Saúde do pipeline e fontes de dados" title="Ver saúde das fontes">
+    <button type="button" class="status-badge" id="sync-status-badge" aria-label="Status da atualização e das fontes" title="Ver status da atualização">
       <div class="status-row">
         <span class="status-dot healthy" id="sync-status-dot"></span>
         <span id="sync-status-label">Verificando</span>
@@ -1723,7 +2139,7 @@ input { caret-color: var(--red); }
 
 <main id="main" tabindex="-1"></main>
 
-<div class="compare-dock" id="compare-dock" hidden role="region" aria-label="Comparação rápida">
+<div class="compare-dock" id="compare-dock" hidden role="region" aria-label="Comparação de atletas e equipes">
   <div class="dock-content">
     <div class="dock-label">Comparar <span id="dock-count">(0/2)</span></div>
     <div class="dock-slots" id="dock-slots"></div>
@@ -1754,6 +2170,10 @@ input { caret-color: var(--red); }
   <button type="button" class="nav-item" data-nav="Análises">
     <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"></path><rect x="7" y="12" width="3" height="6" rx="1"></rect><rect x="14" y="7" width="3" height="11" rx="1"></rect></svg>
     <span>Análises</span>
+  </button>
+  <button type="button" class="nav-item" data-nav="Previsões">
+    <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg>
+    <span>Previsões</span>
   </button>
 </nav>
 
@@ -1800,7 +2220,7 @@ function filters(){
   const comps=DATA.cohorts.filter(x=>compKey(x)===compKey(c));
   $('#gender').innerHTML=options([...new Set(comps.map(x=>x.gender||'Não informado'))],c.gender||'Não informado');
   $('#season').innerHTML=comps.filter(x=>x.gender===c.gender).map(x=>`<option value="${esc(x.season)}" ${x===c?'selected':''}>${esc(seasonLabel(x.season))}${x.edition_status==='CURRENT'?' · atual':x.edition_status==='COMPLETED'?' · encerrada':''}</option>`).join('');
-  $('#updated').textContent='Atualizado em '+dateText(lastUpdate());
+  $('#updated').textContent='Dados atualizados em '+dateText(lastUpdate());
   $('#updated').title='Último registro ou verificação da edição; fontes individuais têm data de coleta em Dados.';
   $('#edition').textContent='Página gerada em '+dateText(DATA.generated_at);
 }
@@ -1838,7 +2258,7 @@ function tooltip(m){
   return `<details class="metric-info"><summary aria-label="Detalhes de ${esc(m.label)}" title="Definição, amostra e intervalo">i</summary><div class="info-body">
     <p><strong>${esc(m.label)}</strong> ${badge(m.metric_class)}</p>
     <p>${esc(m.formula)}</p>
-    <p>Amostra: <span class="numeric">${m.approximate?'≈ ':''}${num(m.numerator)} / ${num(m.n)}</span>. ${m.n>0&&m.n<50?'<span class="sample-warning">Amostra baixa</span>':''} ${m.ci?'IC 95%: '+m.ci.map(v=>fmt(v)).join('–')+'%.':'Intervalo não disponível.'}</p>
+    <p>Amostra: <span class="numeric">${m.approximate?'≈ ':''}${num(m.numerator)} / ${num(m.n)}</span>. ${m.n>0&&m.n<50?'<span class="sample-warning">Amostra pequena</span>':''} ${m.ci?'IC 95%: '+m.ci.map(v=>fmt(v)).join('–')+'%.':'Intervalo não disponível.'}</p>
     ${m.delta!=null?`<p>Diferença para a competição: ${signed(m.delta)} pp. Percentil: ${fmt(m.percentile,0)}.</p>`:''}
     ${m.adjusted!=null?`<p>Taxa ajustada: ${pct(m.adjusted)} (modelo beta-binomial).</p>`:''}
     <p>${m.approximate?'Contagem aproximada a partir de percentuais arredondados. ':''}Fonte: relatórios CBV · ${esc(seasonLabel(C().season))}. Cobertura: ${num(m.covered_matches)} / ${num(m.total_matches)} registros.</p>
@@ -1879,11 +2299,11 @@ function selectors(two=false){
 
 function phases(t){
  return table(['Contexto','Tentativas','Kill%','Eficiência','Erro%','Bloqueado%'],['pos_rec','neg_rec','trans'].map(k=>row([esc(phaseName(k)),num(t.metrics[k].n),metricCell(t.metrics[k]),metricCell(t.metrics[k+'_eff']),metricCell(t.metrics[k+'_error']),metricCell(t.metrics[k+'_blocked'])])))
-   +'<p class="note">Contagens de kills reconstruídas dos percentuais publicados. Detalhes disponíveis em cada taxa.</p>';
+   +'<p class="note">As contagens de kills são estimadas a partir dos percentuais publicados. Abra cada taxa para ver os detalhes.</p>';
 }
 
 function rotations(t){
- return `<p class="note">SO e BP por rotação indisponíveis na fonte atual. O saldo é observado nos relatórios.</p>
+ return `<p class="note">A fonte atual não informa SO e BP por rotação. O saldo é calculado com os dados dos relatórios.</p>
    <div class="rotations">${t.rotations.map(r=>`<section class="card rotation"><h3>${r.rotation}</h3><dl><dt>SO</dt><dd>—</dd><dt>BP</dt><dd>—</dd><dt>Saldo</dt><dd>${r.covered_matches?(r.observed_balance>0?'+':'')+num(r.observed_balance):'—'}</dd></dl><p class="note">n SO — · n BP —</p><small>${r.covered_matches} relatórios</small></section>`).join('')}</div>`;
 }
 
@@ -1897,12 +2317,12 @@ function athletes(t){
  return `<div class="toolbar narrow"><label>Buscar atleta<input id="athlete-search" value="${esc(state.athleteQuery)}" placeholder="Nome do atleta"></label></div><div class="table-wrap"><table id="athlete-table"><thead><tr>${headers}</tr></thead><tbody>${list.map(a=>`<tr data-athlete-name="${esc(a.name)}" data-athlete-team="${esc(a.team||t.team||state.team)}"><td>${esc(teamName(a.name))}</td><td class="num">${num(value(a,'games'))}</td><td class="num">${num(a.points)}</td><td class="num numeric">${num(a.metrics.kill.n)}</td><td class="num">${metricCell(a.metrics.kill)}</td><td class="num">${metricCell(a.metrics.eff)}</td><td class="num numeric">${num(value(a,'receptions'))}</td><td class="num">${metricCell(a.metrics.positive)}</td><td class="num">${metricCell(a.metrics.rec_error)}</td></tr>`).join('')||'<tr><td colspan="9">Nenhum atleta encontrado.</td></tr>'}</tbody></table></div><p class="note">Erro: taxa de erro de recepção. Jogos: partidas com registro do atleta na fonte.</p>`;
 }
 
-function trend(t){const points=t.trend.filter(r=>r.so!=null);if(!points.length)return '<p class="empty">Sem histórico datado suficiente.</p>';const X=i=>55+i/Math.max(1,points.length-1)*590,Y=v=>220-v*2;return `<h3>Tendência de Side-Out</h3><svg class="chart" viewBox="0 0 700 270" role="img" aria-label="Média móvel ponderada dos últimos cinco jogos e média da temporada"><path d="M55,20 V220 H645" fill="none" stroke="var(--border-strong)"/>${[0,25,50,75,100].map(v=>`<text x="45" y="${Y(v)+4}" text-anchor="end">${v}%</text>`).join('')}<path d="M55,${Y(t.metrics.so.value)} H645" stroke="var(--text)" stroke-dasharray="4 4"/><polyline points="${points.map((p,i)=>X(i)+','+Y(p.so)).join(' ')}" fill="none" stroke="var(--primary)" stroke-width="2"/>${points.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p.so)}" r="3" fill="var(--primary)"><title>${esc(p.date.slice(0,10))}: ${pct(p.so)}, n=${num(p.n)}</title></circle>`).join('')}<text x="55" y="250">${esc(points[0].date.slice(0,10))}</text><text x="645" y="250" text-anchor="end">${esc(points.at(-1).date.slice(0,10))}</text></svg><p class="note">Linha contínua: razão das contagens dos últimos 5 jogos (ou menos no início). Tracejado: temporada ${pct(t.metrics.so.value)} · n=${num(t.metrics.so.n)}.</p><details><summary>Valores da tendência</summary>${table(['Data','SO móvel · n'],points.map(p=>row([esc(p.date.slice(0,10)),pct(p.so)+' · '+num(p.n)])))}</details>`}
+function trend(t){const points=t.trend.filter(r=>r.so!=null);if(!points.length)return '<p class="empty">Ainda não há histórico datado suficiente.</p>';const X=i=>55+i/Math.max(1,points.length-1)*590,Y=v=>220-v*2;return `<h3>Tendência de Side-Out</h3><svg class="chart" viewBox="0 0 700 270" role="img" aria-label="Média móvel ponderada dos últimos cinco jogos e média da temporada"><path d="M55,20 V220 H645" fill="none" stroke="var(--border-strong)"/>${[0,25,50,75,100].map(v=>`<text x="45" y="${Y(v)+4}" text-anchor="end">${v}%</text>`).join('')}<path d="M55,${Y(t.metrics.so.value)} H645" stroke="var(--text)" stroke-dasharray="4 4"/><polyline points="${points.map((p,i)=>X(i)+','+Y(p.so)).join(' ')}" fill="none" stroke="var(--primary)" stroke-width="2"/>${points.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p.so)}" r="3" fill="var(--primary)"><title>${esc(p.date.slice(0,10))}: ${pct(p.so)}, n=${num(p.n)}</title></circle>`).join('')}<text x="55" y="250">${esc(points[0].date.slice(0,10))}</text><text x="645" y="250" text-anchor="end">${esc(points.at(-1).date.slice(0,10))}</text></svg><p class="note">Linha contínua: proporção de pontos dos últimos cinco jogos (ou menos no início). Linha tracejada: média da temporada ${pct(t.metrics.so.value)} · n=${num(t.metrics.so.n)}.</p><details><summary>Valores da tendência</summary>${table(['Data','SO móvel · n'],points.map(p=>row([esc(p.date.slice(0,10)),pct(p.so)+' · '+num(p.n)])))}</details>`}
 
 function teams(){
  const t=team();
  const select=selectors();
- if(!t)return heading('Equipes')+select+'<div class="card select-prompt">Selecione uma equipe para ver o perfil, as rotações e os atletas.</div>';
+ if(!t)return heading('Equipes')+select+'<div class="card select-prompt">Escolha uma equipe para ver o perfil, as rotações e o elenco.</div>';
  return select+heading(teamName(t.team),`${competitionLabel()} · ${seasonLabel(C().season)} · ${t.games} jogos · ${t.wins} vitórias · ${t.losses} derrotas`)
    +teamKpis(t)
    +`<div class="grid"><section class="card span-8"><h2>Perfil</h2>${profile(t)}</section><aside class="card span-4"><h2>Resumo</h2>${teamSummary(t)}</aside></div>
@@ -1916,14 +2336,14 @@ function model(a,b){
  const c=C(),m=c.model_matchups.find(m=>[m.team_a,m.team_b].includes(a.team)&&[m.team_a,m.team_b].includes(b.team));
  const ev=c.evaluation,p=m?(m.team_a===a.team?m.probability_a:1-m.probability_a):null;
  return `<details class="details-panel" id="projection"><summary>Ver projeção</summary><h2>Probabilidade de vitória ${badge('MODELADO')}</h2>
-   ${p!=null?`<div class="probabilities"><div class="prob-row"><span>${esc(teamName(a.team))}</span><strong>${pct(100*p)}</strong></div><div class="prob-row"><span>${esc(teamName(b.team))}</span><strong>${pct(100*(1-p))}</strong></div></div>`:'<p class="empty">Histórico insuficiente para este confronto.</p>'}
-   <p class="note">Intervalo: ainda não estimado.</p><p class="note">Amostra de avaliação: <span class="numeric">${ev.total_matches}</span> partidas · avaliado em <span class="numeric">${dateText(DATA.generated_at)}</span>.</p>
-   ${ev.total_matches===0?'<p class="notice">Modelo ainda sem avaliação fora da amostra neste recorte.</p>':''}
+   ${p!=null?`<div class="probabilities"><div class="prob-row"><span>${esc(teamName(a.team))}</span><strong>${pct(100*p)}</strong></div><div class="prob-row"><span>${esc(teamName(b.team))}</span><strong>${pct(100*(1-p))}</strong></div></div>`:'<p class="empty">Ainda não há histórico suficiente para este confronto.</p>'}
+   <p class="note">Intervalo da estimativa ainda não disponível.</p><p class="note">Amostra da avaliação: <span class="numeric">${ev.total_matches}</span> partidas · data da avaliação: <span class="numeric">${dateText(DATA.generated_at)}</span>.</p>
+   ${ev.total_matches===0?'<p class="notice">Ainda não há avaliação do modelo fora da amostra neste recorte.</p>':''}
    <details><summary>Detalhes da avaliação</summary>
      <p class="note">Avaliação temporal: usa apenas datas anteriores ao jogo. Jogos do mesmo dia são tratados em conjunto.</p>
      ${table(['Brier Score','Log loss','Erro de calibração','Acurácia'],[row([fmt(ev.brier_score,3),fmt(ev.log_loss,3),fmt(ev.calibration_error,3),pct(ev.accuracy_pct)])])}
      <details><summary>Calibração</summary>${calibration(ev)}${table(['Faixa','Amostra','Probabilidade média','Resultado observado'],Object.entries(ev.calibration).map(([k,v])=>row([esc(k),num(v.pred_count),v.mean_probability==null?'—':pct(100*v.mean_probability),v.observed_frequency==null?'—':pct(100*v.observed_frequency)])))}</details>
-     <p class="note">Regressão logística regularizada com dados anteriores de SO, BP, ataque por fase e campanha recente. Não há efeito de mando presumido nem intervalo preditivo validado.</p>
+     <p class="note">O modelo usa regressão logística regularizada com dados anteriores de SO, BP, ataque por fase e campanha recente. Não presume vantagem de mando e ainda não tem intervalo preditivo validado.</p>
    </details></details>`;
 }
 
@@ -1931,15 +2351,15 @@ function calibration(ev){const bins=Object.values(ev.calibration).filter(b=>b.pr
 
 function confrontation(){
  const a=team(),b=C().teams.find(t=>t.team===state.opponent);
- const top=heading('Selecionar confronto')+selectors(true);
- if(!a||!b)return top+'<div class="card select-prompt">Selecione duas equipes para comparar.</div>';
+ const top=heading('Comparar equipes')+selectors(true);
+ if(!a||!b)return top+'<div class="card select-prompt">Escolha duas equipes para comparar.</div>';
  const headers=['Métrica',esc(teamName(a.team)),esc(teamName(b.team))];
  const summary=[row(['Campanha',`${a.wins}–${a.losses}`,`${b.wins}–${b.losses}`]),...['so','bp','eff'].map(k=>row([esc(a.metrics[k].label),metricCell(a.metrics[k]),metricCell(b.metrics[k])]))];
- const phaseRows=[['pos_rec','K1+ Kill%'],['pos_rec_eff','K1+ Eff'],['neg_rec','K1− Kill%'],['neg_rec_eff','K1− Eff'],['trans','K2 Kill%'],['trans_eff','K2 Eff']].map(([k,label])=>{const av=a.metrics[k].value,bv=b.metrics[k].value,d=av==null||bv==null?null:av-bv;return row([label,metricCell(a.metrics[k]),metricCell(b.metrics[k]),`<span class="numeric ${d>0?'positive':d<0?'negative':''}">${d==null?'—':signed(d)+' pp'}</span>`])});
+ const phaseRows=[['pos_rec','K1+ Kill%'],['pos_rec_eff','K1+ eficiência'],['neg_rec','K1− Kill%'],['neg_rec_eff','K1− eficiência'],['trans','K2 Kill%'],['trans_eff','K2 eficiência']].map(([k,label])=>{const av=a.metrics[k].value,bv=b.metrics[k].value,d=av==null||bv==null?null:av-bv;return row([label,metricCell(a.metrics[k]),metricCell(b.metrics[k]),`<span class="numeric ${d>0?'positive':d<0?'negative':''}">${d==null?'—':signed(d)+' pp'}</span>`])});
  const rotationRows=a.rotations.map((r,i)=>row([r.rotation,pct(r.so),pct(b.rotations[i]?.so),pct(r.bp),pct(b.rotations[i]?.bp)]));
  return top+`<section class="card"><h2>Resumo</h2>${table(headers,summary)}</section>
    <section class="card block"><h2>Ataque por fase</h2>${table([...headers,'Diferença A − B'],phaseRows)}</section>
-   <section class="card block"><h2>Rotações</h2>${table(['Rotação','A SO','B SO','A BP','B BP'],rotationRows)}<p class="note">SO e BP por rotação não estão disponíveis na fonte atual.</p></section>`+model(a,b);
+   <section class="card block"><h2>Rotações</h2>${table(['Rotação','A SO','B SO','A BP','B BP'],rotationRows)}<p class="note">A fonte atual não informa SO e BP por rotação.</p></section>`+model(a,b);
 }
 
 function matchTable(matches){
@@ -1952,7 +2372,7 @@ function matchesPage(){
  const today=DATA.generated_at.slice(0,10);
  const source=state.sub==='Próximas'?c.upcoming.filter(m=>!completed.has(m.match_id)&&String(m.match_date||'')>=today):[...c.matches].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||b.match_id-a.match_id);
  const matches=source.filter(m=>normalized(`${m.home_team} ${m.away_team} ${m.match_id} ${m.date||m.match_date}`).includes(normalized(state.query)));
- return `<div class="card"><div class="toolbar narrow"><label>Buscar partida<input id="search" value="${esc(state.query)}" placeholder="Equipe, data ou ID"></label></div>${matchTable(matches)}${state.sub==='Próximas'?'<p class="note">Calendário armazenado. Consulte a CBV para alterações de data e horário.</p>':''}</div>`;
+ return `<div class="card"><div class="toolbar narrow"><label>Buscar partida<input id="search" value="${esc(state.query)}" placeholder="Equipe, data ou número da partida"></label></div>${matchTable(matches)}${state.sub==='Próximas'?'<p class="note">Datas e horários podem mudar. Consulte a CBV para confirmar o calendário.</p>':''}</div>`;
 }
 
 function dataPage(){
@@ -1963,13 +2383,13 @@ function dataPage(){
  const fetched=c.matches.map(m=>m.provenance?.fetched_at).filter(Boolean).sort().at(-1);
  return heading('Dados')+`<section class="card"><h2>Cobertura</h2><dl class="data-list"><dt>Partidas coletadas</dt><dd>${c.matches.length}</dd><dt>Partidas validadas</dt><dd>${valid}</dd><dt>Partidas com erro</dt><dd>${error}</dd><dt>Partidas com ressalvas</dt><dd>${warning}</dd><dt>Competições na base</dt><dd>${[...new Set(DATA.cohorts.map(x=>x.competition))].map(x=>x==='SUPERLIGA'?'Superliga':x).join(', ')}</dd><dt>Último registro no banco</dt><dd class="numeric">${dateText(lastUpdate())}</dd></dl><p class="note block">Indicadores incluem apenas partidas validadas do recorte selecionado.</p></section>
  <section class="card block"><h2>Métricas</h2>${table(['Métrica','Definição','Tipo'],[row(['Pontos de ataque','Contagem de ataques que terminam em ponto.',badge('OBSERVADO')],[1,2]),row(['Aces','Pontos diretos de saque registrados no relatório.',badge('OBSERVADO')],[1,2]),...metricKeys.map(k=>{const m=c.metrics[k];return row([esc(m.label),esc(m.formula),badge(m.metric_class)],[1,2])}),row(['Probabilidade de vitória','Estimativa do modelo a partir do histórico anterior de partidas.',badge('MODELADO')],[1,2])],[1,2])}
- <details class="block"><summary>Qualidade dos dados e detalhes estatísticos</summary><p class="note">Partidas sem data: ${c.matches.filter(m=>!m.date).length}. Falhas de download sem registro não são contabilizadas.</p>${table(['Métrica','Registros disponíveis','Amostra'],metricKeys.map(k=>{const m=c.metrics[k];return row([esc(m.label),`${m.covered_matches} / ${m.total_matches}`,num(m.n)])}))}<p class="note">Percentuais de passe e kills por fase podem ser reconstruídos de valores arredondados da fonte. Intervalos e ajustes ficam indisponíveis quando faltam contagens adequadas.</p><p class="note">Wilson 95%, deltas, percentis, ajuste beta-binomial e validação temporal permanecem nos cálculos. Consulte o detalhe de cada indicador para amostra e intervalo. Os rótulos de amostra são apenas orientações de leitura.</p><p class="note">SO/BP por rotação e métricas de sequência exigem eventos por rally, ausentes da base atual.</p></details></section>
+ <details class="block"><summary>Qualidade dos dados e detalhes estatísticos</summary><p class="note">Partidas sem data: ${c.matches.filter(m=>!m.date).length}. Falhas de download sem registro não são contabilizadas.</p>${table(['Métrica','Registros disponíveis','Amostra'],metricKeys.map(k=>{const m=c.metrics[k];return row([esc(m.label),`${m.covered_matches} / ${m.total_matches}`,num(m.n)])}))}<p class="note">Alguns percentuais de passe e kills por fase são estimados a partir de valores arredondados da fonte. Sem contagens suficientes, não calculamos intervalos nem ajustes.</p><p class="note">O Atlas calcula intervalo de Wilson a 95%, deltas, percentis, ajuste beta-binomial e validação temporal. Abra cada indicador para consultar a amostra e o intervalo. O tamanho da amostra ajuda a interpretar o resultado.</p><p class="note">Para calcular SO/BP por rotação e métricas de sequência, são necessários eventos por rally, que não estão disponíveis na base atual.</p></details></section>
  <section class="card block"><h2>Atualização</h2><dl class="data-list"><dt>Versão do banco</dt><dd>${esc(DATA.data_version)}</dd><dt>Parser</dt><dd>${esc(parser.join(', ')||'Não registrado no legado')}</dd><dt>Última coleta na fonte</dt><dd class="numeric">${dateText(fetched)}</dd><dt>Página gerada em</dt><dd class="numeric">${dateText(DATA.generated_at)}</dd></dl>
  <details class="block"><summary>Atualizar dados</summary><label>URL da competição<input id="sync-url" type="url" placeholder="https://cbv.com.br/..."></label><p class="block"><button id="sync">Sincronizar dados</button> <button id="export">Exportar dados</button></p><p id="operation-status" role="status"></p><p class="note">Disponível no servidor local. No site, a coleta é executada pela rotina diária.</p></details></section>
  <details class="details-panel"><summary>Experimental</summary><h2>Distribuição estimada ${badge('EXPERIMENTAL')}</h2><p>Estimativa baseada no modelo atual. Não representa frequência observada de levantamentos.</p><p class="note">Disponível na área experimental do servidor local.</p><a href="http://127.0.0.1:8000/experimental" target="_blank" rel="noopener">Abrir distribuição estimada</a></details>`;
 }
 
-function dateText(value){return value?new Date(value).toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo'}):'não registrado'}
+function dateText(value){return value?new Date(value).toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo'}):'sem registro'}
 function lastUpdate(){return [C()?.edition_source?.verified_at,...(C()?.matches||[]).map(m=>m.created_at),...(C()?.source_snapshots||[]).map(s=>s.fetched_at)].filter(Boolean).sort().at(-1)}
 function seasonLabel(value){return String(value||'').replace(/(\d{4})-(\d{2})(\d{2})/,'$1–$3')}
 function competitionLabel(c=C()){if(!c)return 'Vôlei BR';return (c.competition==='SUPERLIGA'?'Superliga':c.competition+' '+String(c.category||'').replace('sub','Sub-'))+' '+(c.gender==='feminino'?'Feminina':'Masculina')}
@@ -1984,7 +2404,7 @@ function globalSearch(){
  results.querySelectorAll('button').forEach(button=>button.onclick=()=>{input.value='';results.hidden=true;input.setAttribute('aria-expanded','false');openTeam(button.dataset.searchTeam)});
 }
 function signed(value){return value==null?'—':(value>0?'+':'')+fmt(value)}
-function matchDate(value){const date=String(value||'').slice(0,10);return /^\d{4}-\d{2}-\d{2}$/.test(date)?date.split('-').reverse().join('/'):'Sem data'}
+function matchDate(value){const date=String(value||'').slice(0,10);return /^\d{4}-\d{2}-\d{2}$/.test(date)?date.split('-').reverse().join('/'):'Data não informada'}
 function topRanking(key,title){
   const items=C().teams.filter(t=>t.metrics[key].value!=null).sort((a,b)=>b.metrics[key].value-a.metrics[key].value).slice(0,5);
   return `<section class="ranking"><h2>${esc(title)}</h2><ol class="rank-list">${items.map((t,i)=>`<li><span class="place">${i+1}.</span>${teamLink(t.team)}<span class="numeric" title="n=${num(t.metrics[key].n)}">${pct(t.metrics[key].value)}</span></li>`).join('')}</ol></section>`;
@@ -2009,7 +2429,7 @@ function teamSummary(t){
  const phases=['pos_rec_eff','neg_rec_eff','trans_eff'].map(k=>({key:k,value:t.metrics[k].value})).filter(m=>m.value!=null).sort((a,b)=>b.value-a.value);
  const rotations=t.rotations.filter(r=>r.covered_matches>0).sort((a,b)=>b.observed_balance-a.observed_balance);
  const phase=m=>m?phaseName(m.key.replace('_eff','')):'Sem dados';
- return `<ul class="summary-list"><li><span>Melhor fase</span>${esc(phase(phases[0]))}</li><li><span>Maior dificuldade</span>${esc(phase(phases.at(-1)))}</li><li><span>Melhor rotação por saldo</span>${rotations[0]?.rotation||'Sem dados'}</li><li><span>Rotação mais fraca por saldo</span>${rotations.at(-1)?.rotation||'Sem dados'}</li></ul><details><summary class="note">Como o resumo é calculado</summary><p class="note">Fases: maior/menor eficiência observada. Rotações: maior/menor saldo acumulado, sem ajuste por exposição. Em empate, exibe a primeira posição; não implica superioridade.</p></details>`;
+ return `<ul class="summary-list"><li><span>Maior eficiência</span>${esc(phase(phases[0]))}</li><li><span>Menor eficiência</span>${esc(phase(phases.at(-1)))}</li><li><span>Maior saldo de rotação</span>${rotations[0]?.rotation||'Sem dados'}</li><li><span>Menor saldo de rotação</span>${rotations.at(-1)?.rotation||'Sem dados'}</li></ul><details><summary class="note">Como calculamos o resumo</summary><p class="note">Fases: maior e menor eficiência observada. Rotações: maior e menor saldo acumulado, sem ajuste pelo número de oportunidades. Em caso de empate, aparece a primeira posição. Os resultados não indicam superioridade.</p></details>`;
 }
 function restoreInput(id,key,event){state[key]=event.target.value;const position=event.target.selectionStart;render();const input=$('#'+id);input.focus();input.setSelectionRange(position,position)}
 
@@ -2020,13 +2440,13 @@ function matchPage(){
  const detail=c.match_details?.[String(m.match_id)],a=detail?.teams[m.home_team],b=detail?.teams[m.away_team];
  const am=detailMetrics(a?.metrics),bm=detailMetrics(b?.metrics);
  const title=`${teamName(m.home_team)} ${m.home_sets==null?'×':m.home_sets+' × '+m.away_sets} ${teamName(m.away_team)}`;
- const top=`<p><button class="text-button" data-back-matches>Voltar para partidas</button></p>`+heading(title,matchDate(m.date||m.match_date)+' · '+competitionLabel());
- if(!detail||!a||!b)return top+'<div class="card"><p>Estatísticas ainda não disponíveis.</p><a href="https://cbv.com.br/jogo/'+encodeURIComponent(m.match_id)+'" target="_blank" rel="noopener">Ver na CBV</a></div>';
+ const top=`<p><button class="text-button" data-back-matches>Voltar às partidas</button></p>`+heading(title,matchDate(m.date||m.match_date)+' · '+competitionLabel());
+ if(!detail||!a||!b)return top+'<div class="card"><p>As estatísticas desta partida ainda não estão disponíveis.</p><a href="https://cbv.com.br/jogo/'+encodeURIComponent(m.match_id)+'" target="_blank" rel="noopener">Ver na CBV</a></div>';
  const headers=['Métrica',esc(teamName(m.home_team)),esc(teamName(m.away_team))];
  const overviewRows=[...['so','bp','eff'].map(k=>row([esc(am[k].label),metricCell(am[k]),metricCell(bm[k])])),row(['Aces',num(a.aces),num(b.aces)]),row(['Erros de saque',num(a.serve_errors),num(b.serve_errors)]),row(['Bloqueios',num(a.blocks),num(b.blocks)])];
- const phaseRows=[['pos_rec','K1+ Kill%'],['pos_rec_eff','K1+ Eff'],['neg_rec','K1− Kill%'],['neg_rec_eff','K1− Eff'],['trans','K2 Kill%'],['trans_eff','K2 Eff']].map(([k,label])=>row([label,metricCell(am[k]),metricCell(bm[k])]));
+ const phaseRows=[['pos_rec','K1+ Kill%'],['pos_rec_eff','K1+ eficiência'],['neg_rec','K1− Kill%'],['neg_rec_eff','K1− eficiência'],['trans','K2 Kill%'],['trans_eff','K2 eficiência']].map(([k,label])=>row([label,metricCell(am[k]),metricCell(bm[k])]));
  const playerRows=detail.players.map(p=>{const mm=detailMetrics(p.metrics);return row([esc(teamName(p.name)),esc(teamName(p.team)),num(p.points),num(mm.kill.n),metricCell(mm.kill),metricCell(mm.eff),num(p.receptions),metricCell(mm.positive),metricCell(mm.rec_error)],[1])});
- return top+`${m.validation_status!=='VALID'?'<p class="notice">Partida com ressalvas de validação. Os registros abaixo não entram nos indicadores consolidados.</p>':''}
+ return top+`${m.validation_status!=='VALID'?'<p class="notice">Esta partida tem ressalvas de validação. Seus registros não entram nos indicadores consolidados.</p>':''}
  <section class="card"><h2>Comparação geral</h2>${table(headers,overviewRows)}</section>
  <section class="card block"><h2>Sets</h2>${table(['Set',esc(teamName(m.home_team)),esc(teamName(m.away_team))],detail.sets.map(s=>row([num(s.set_number),num(s.home_points),num(s.away_points)])))}</section>
  <section class="card block"><h2>Ataque por fase</h2>${table(headers,phaseRows)}</section>
@@ -2349,12 +2769,12 @@ function openMetricSheet(metricKey, contextVal = null) {
 
   const name = reg.name || m.label || metricKey;
   const cls = reg.metric_class || m.metric_class || 'DERIVADO';
-  const formula = reg.formula || m.formula || 'Fórmula definida no Caderno Metodológico';
-  const desc = reg.description || 'Indicador tático de voleibol.';
-  const limitations = reg.limitations || m.limitations || 'Amostra sujeita a cobertura das fontes e rotação observada.';
-  const literature = reg.literature_basis || 'Definição operacional canônica do Atlas do Vôlei.';
+  const formula = reg.formula || m.formula || 'Fórmula não cadastrada.';
+  const desc = reg.description || 'Sem descrição disponível para este indicador.';
+  const limitations = reg.limitations || m.limitations || 'A interpretação depende da cobertura das fontes e das rotações registradas.';
+  const literature = reg.literature_basis || 'Consulte as referências metodológicas do Atlas.';
   const sample = (m.numerator != null && m.n != null) ? `${m.numerator} / ${m.n} ações` : `${num(m.n || 0)} ações registradas`;
-  const ci = m.ci ? `${fmt(m.ci[0])}% a ${fmt(m.ci[1])}% (Wilson 95%)` : 'Não aplicável nesta amostra';
+  const ci = m.ci ? `${fmt(m.ci[0])}% a ${fmt(m.ci[1])}% (Wilson 95%)` : 'Não disponível nesta amostra';
 
   const html = `
     <div class="metric-explainer-sheet">
@@ -2370,7 +2790,7 @@ function openMetricSheet(metricKey, contextVal = null) {
       <dl class="data-list" style="margin:16px 0;">
         <dt>Amostra</dt>
         <dd>${esc(sample)}</dd>
-        <dt>Intervalo de Confiança</dt>
+        <dt>Intervalo de confiança</dt>
         <dd>${esc(ci)}</dd>
         <dt>Classificação</dt>
         <dd>${esc(cls)}</dd>
@@ -2388,7 +2808,7 @@ function openMetricSheet(metricKey, contextVal = null) {
   `;
 
   BottomSheet.open({
-    title: 'Definição Estatística',
+    title: 'Detalhes do indicador',
     subtitle: `${name} · ${cls}`,
     contentHtml: html
   });
@@ -2437,7 +2857,7 @@ function openSyncHealthSheet() {
         <span class="status-dot ${dotClass}" style="width:12px;height:12px;"></span>
         <div>
           <h2 style="margin:0;font:900 18px var(--cond);">${statusLabel}</h2>
-          <small style="color:var(--text-muted);font-family:var(--mono);">Sync: ${dateText(h.finished_at)}</small>
+          <small style="color:var(--text-muted);font-family:var(--mono);">Última atualização: ${dateText(h.finished_at)}</small>
         </div>
       </div>
 
@@ -2461,14 +2881,14 @@ function openSyncHealthSheet() {
       <p class="note">Os rallies e as rotações desta base são reconstruídos das súmulas oficiais.</p>
 
       <div class="note">
-        Pipeline com isolamento staging, travas de concorrência e rollback automático. Partidas passam por quality gate antes da publicação.
+        A atualização roda em uma área temporária, evita execuções simultâneas e reverte mudanças se algo falhar. Só publica partidas aprovadas na validação.
       </div>
     </div>
   `;
 
   BottomSheet.open({
-    title: 'Saúde das Fontes de Dados',
-    subtitle: `Atlas do Vôlei · ${status}`,
+    title: 'Status das fontes e da atualização',
+    subtitle: `Atlas do Vôlei · ${statusLabel}`,
     contentHtml: html
   });
 }
@@ -2593,7 +3013,7 @@ function renderHomeFeed() {
 
       <!-- Rail 1: Jogos Recentes -->
       <div class="section-head">
-        <h2>Jogos Recentes</h2>
+        <h2>Jogos recentes</h2>
         <span class="rule"></span>
         <small>${num(recentCompleted.length)} partidas</small>
       </div>
@@ -2626,7 +3046,7 @@ function renderHomeFeed() {
       <!-- Rail 2: Próximos Jogos -->
       ${upcomingList.length ? `
         <div class="section-head">
-          <h2>Próximos Jogos</h2>
+          <h2>Próximos jogos</h2>
           <span class="rule"></span>
           <small>calendário oficial</small>
         </div>
@@ -2642,7 +3062,7 @@ function renderHomeFeed() {
                   <span class="name">${esc(teamAbbr(u.home_team))}</span>
                   <span class="sub">${esc(teamName(u.home_team))}</span>
                 </div>
-                <div class="match-score" style="font-size:14px;">VS</div>
+                <div class="match-score" style="font-size:14px;">×</div>
                 <div class="match-team away">
                   <span class="name">${esc(teamAbbr(u.away_team))}</span>
                   <span class="sub">${esc(teamName(u.away_team))}</span>
@@ -2657,11 +3077,11 @@ function renderHomeFeed() {
         </div>
       ` : ''}
 
-      <!-- Rail 3: Em Destaque (Atletas) -->
+      <!-- Atletas com mais pontos -->
       <div class="section-head">
-        <h2>Em Destaque</h2>
+        <h2>Atletas com mais pontos</h2>
         <span class="rule"></span>
-        <small>top pontuadoras e eficiência</small>
+        <small>Pontos, Kill% e eficiência</small>
       </div>
       <div class="rail-container">
         ${featuredAthletes.map(a => `
@@ -2684,7 +3104,7 @@ function renderHomeFeed() {
               </div>
               <div>
                 <div class="val">${pct(a.eff || a.metrics?.eff?.value)}</div>
-                <div class="lbl">Eff</div>
+                <div class="lbl">Eficiência</div>
               </div>
             </div>
             <div class="card-action-bar">
@@ -2697,9 +3117,9 @@ function renderHomeFeed() {
 
       <!-- Rail 4: Times da Temporada -->
       <div class="section-head">
-        <h2>Times</h2>
+        <h2>Times da temporada</h2>
         <span class="rule"></span>
-        <small>toque para abrir perfil</small>
+        <small>Selecione uma equipe para abrir o perfil</small>
       </div>
       <div class="rail-container">
         ${teams.map(t => `
@@ -2729,11 +3149,11 @@ function renderHomeFeed() {
         `).join('')}
       </div>
 
-      <!-- Explore os Dados Section -->
+      <!-- Análises táticas -->
       <div class="section-head">
-        <h2>Explore os Dados</h2>
+        <h2>Análises táticas</h2>
         <span class="rule"></span>
-        <small>scouting avançado</small>
+        <small>Rotação e ataque</small>
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:14px;margin-bottom:24px;">
         <div class="rail-card" style="max-width:none;cursor:pointer;" onclick="navigateTo('Times');">
@@ -2743,8 +3163,8 @@ function renderHomeFeed() {
         </div>
         <div class="rail-card" style="max-width:none;cursor:pointer;" onclick="navigateTo('Atletas');">
           <h3>Matriz Usage × Eficiência</h3>
-          <p style="font-size:12px;color:var(--text-soft);margin:4px 0 12px 0;">Volume de bolas recebidas contra aproveitamento de finalização de cada atacante.</p>
-          <span style="color:var(--blue);font-weight:700;font-size:12px;">Ver Atletas →</span>
+          <p style="font-size:12px;color:var(--text-soft);margin:4px 0 12px 0;">Volume de ataques de cada atacante e aproveitamento nas finalizações.</p>
+          <span style="color:var(--blue);font-weight:700;font-size:12px;">Ver atletas →</span>
         </div>
       </div>
     </div>
@@ -2794,15 +3214,15 @@ function renderMatchesPage() {
                 <span class="name">${esc(teamName(m.home_team))}</span>
                 <span class="sub">Mandante</span>
               </div>
-              <div class="match-score">${m.home_sets != null ? `${m.home_sets} × ${m.away_sets}` : 'VS'}</div>
+              <div class="match-score">${m.home_sets != null ? `${m.home_sets} × ${m.away_sets}` : '×'}</div>
               <div class="match-team away">
                 <span class="name">${esc(teamName(m.away_team))}</span>
                 <span class="sub">Visitante</span>
               </div>
             </div>
             <div class="match-meta-footer">
-              <span class="source-tag ${m.validation_status === 'VALID' ? 'observado' : 'derivado'}">${m.validation_status || 'AGENDADO'}</span>
-              <span style="color:var(--blue);font-weight:700;">Abrir estatísticas →</span>
+              <span class="source-tag ${m.validation_status === 'VALID' ? 'observado' : 'derivado'}">${validationStatusLabel(m.validation_status)}</span>
+              <span style="color:var(--blue);font-weight:700;">Ver estatísticas →</span>
             </div>
           </div>
         `).join('') || '<p class="empty">Nenhuma partida encontrada neste filtro.</p>'}
@@ -2832,7 +3252,7 @@ function renderSingleMatchPage() {
             <span style="font:800 11px var(--mono);color:var(--palette-ff4540bf);">${matchDate(m.date || m.match_date)}, jogo #${m.match_id}</span>
             <h1 style="margin:4px 0;">${esc(teamName(m.home_team))} × ${esc(teamName(m.away_team))}</h1>
           </div>
-          <div class="record-badge">${m.home_sets != null ? `${m.home_sets} × ${m.away_sets}` : 'VS'}</div>
+          <div class="record-badge">${m.home_sets != null ? `${m.home_sets} × ${m.away_sets}` : '×'}</div>
         </div>
       </div>
 
@@ -2864,7 +3284,7 @@ function renderSingleMatchPage() {
 
         <!-- Comparative Metrics -->
         <div class="rotation-widget-box">
-          <h3>Estatísticas Técnicas do Confronto</h3>
+          <h3>Indicadores da partida</h3>
           <div class="identity-metrics-grid" style="grid-template-columns:1fr 1fr;">
             <div class="identity-card" style="background:var(--surface-alt);border-color:var(--border);" onclick="openMetricSheet('so');">
               <span class="lbl" style="color:var(--text-muted);">${esc(teamName(m.home_team))} SO</span>
@@ -2887,7 +3307,7 @@ function renderSingleMatchPage() {
 
         <!-- Athletes in Match -->
         <div class="rotation-widget-box">
-          <h3>Desempenho Individual na Partida</h3>
+          <h3>Estatísticas individuais</h3>
           <div class="table-wrap">
             <table class="responsive-table">
               <thead>
@@ -2917,8 +3337,8 @@ function renderSingleMatchPage() {
         </div>
       ` : `
         <div class="rotation-widget-box" style="text-align:center;padding:32px;">
-          <p style="color:var(--text-muted);margin-bottom:16px;">Carregando dados detalhados da partida...</p>
-          <button type="button" class="btn-primary" onclick="loadMatchDetails('${m.match_id}');">Carregar Relatório Completo</button>
+          <p style="color:var(--text-muted);margin-bottom:16px;">Carregando os dados da partida...</p>
+          <button type="button" class="btn-primary" onclick="loadMatchDetails('${m.match_id}');">Carregar dados da partida</button>
         </div>
       `}
     </div>
@@ -3041,7 +3461,7 @@ function renderTeamsPage() {
           <div class="identity-card" onclick="openMetricSheet('neg_rec');">
             <div class="lbl">K1− Kill%</div>
             <div class="val">${pct(t.metrics.neg_rec?.value)}</div>
-            <div class="delta">Fora sist.</div>
+            <div class="delta">Fora do sistema</div>
           </div>
           <div class="identity-card" onclick="openMetricSheet('trans');">
             <div class="lbl">Transição</div>
@@ -3244,12 +3664,12 @@ function renderTeamRotations(t, at) {
           <div class="stat-box" onclick="openMetricSheet('so');">
             <span class="lbl">Side-Out</span>
             <span class="val">${pct(rot.so?.value)}</span>
-            <span class="pct-pill">${signed(rot.so_delta_team)} pp vs time</span>
+            <span class="pct-pill">${signed(rot.so_delta_team)} pp vs média da equipe</span>
           </div>
           <div class="stat-box" onclick="openMetricSheet('bp');">
             <span class="lbl">Break Point</span>
             <span class="val">${pct(rot.bp?.value)}</span>
-            <span class="pct-pill">${signed(rot.bp_delta_team)} pp vs time</span>
+            <span class="pct-pill">${signed(rot.bp_delta_team)} pp vs média da equipe</span>
           </div>
           <div class="stat-box">
             <span class="lbl">Volume</span>
@@ -3257,12 +3677,12 @@ function renderTeamRotations(t, at) {
             <span class="pct-pill">rallies em recepção</span>
           </div>
           <div class="stat-box">
-            <span class="lbl">Δ Liga</span>
+            <span class="lbl">Δ Competição</span>
             <span class="val">${signed(rot.so_delta_competition)} pp</span>
-            <span class="pct-pill">vs média da liga</span>
+            <span class="pct-pill">vs média da competição</span>
           </div>
         </div>
-      ` : '<p class="empty">Dados detalhados desta passagem indisponíveis nesta amostra.</p>'}
+      ` : '<p class="empty">Sem dados suficientes para esta passagem.</p>'}
     </div>
   `;
 }
@@ -3351,8 +3771,8 @@ function renderTeamAthletes(t) {
   return `
     <div class="rotation-widget-box">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-        <h3>Atletas da Equipe</h3>
-        <button type="button" class="btn-chip" onclick="loadAllTeamAthletes('${esc(t.team)}');">Carregar Elenco Completo</button>
+        <h3>Atletas da equipe</h3>
+        <button type="button" class="btn-chip" onclick="loadAllTeamAthletes('${esc(t.team)}');">Carregar elenco completo</button>
       </div>
       <div class="table-wrap">
         <table class="responsive-table">
@@ -3362,7 +3782,7 @@ function renderTeamAthletes(t) {
               <th class="num">Pontos</th>
               <th class="num">Kill%</th>
               <th class="num">Eficiência</th>
-              <th class="num">Ações</th>
+              <th class="num">Comparar</th>
             </tr>
           </thead>
           <tbody>
@@ -3374,7 +3794,7 @@ function renderTeamAthletes(t) {
                 <td data-label="Pontos" class="num numeric"><strong>${num(a.points || 0)}</strong></td>
                 <td data-label="Kill%" class="num">${pct(a.kill || a.metrics?.kill?.value)}</td>
                 <td data-label="Eficiência" class="num">${pct(a.eff || a.metrics?.eff?.value)}</td>
-                <td data-label="Ações" class="num">
+                <td data-label="Comparar" class="num">
                   <button type="button" class="btn-chip" data-add-compare-athlete="${esc(a.name)}" data-team="${esc(t.team)}">+ Comparar</button>
                 </td>
               </tr>
@@ -3440,7 +3860,7 @@ function renderAthletesPage() {
 
       <!-- Search Bar -->
       <div style="margin-bottom:16px;">
-        <input type="search" id="athlete-live-search" value="${esc(state.athleteQuery)}" placeholder="Buscar por nome da atleta ou equipe..." style="width:100%;height:44px;border:1px solid var(--border);border-radius:8px;padding:0 14px;background:var(--surface);">
+        <input type="search" id="athlete-live-search" value="${esc(state.athleteQuery)}" placeholder="Buscar atleta por nome ou equipe" style="width:100%;height:44px;border:1px solid var(--border);border-radius:8px;padding:0 14px;background:var(--surface);">
       </div>
 
       <!-- Featured / Selected Athlete Profile -->
@@ -3459,7 +3879,7 @@ function renderAthletesPage() {
                 <th class="num">Pontos</th>
                 <th class="num">Kill%</th>
                 <th class="num">Eficiência</th>
-                <th class="num">Ações</th>
+                <th class="num">Comparar</th>
               </tr>
             </thead>
             <tbody>
@@ -3470,7 +3890,7 @@ function renderAthletesPage() {
                   <td data-label="Pontos" class="num numeric"><strong>${num(a.points || 0)}</strong></td>
                   <td data-label="Kill%" class="num">${pct(a.kill || a.metrics?.kill?.value)}</td>
                   <td data-label="Eficiência" class="num">${pct(a.eff || a.metrics?.eff?.value)}</td>
-                  <td data-label="Ações" class="num">
+                  <td data-label="Comparar" class="num">
                     <button type="button" class="btn-chip" data-add-compare-athlete="${esc(a.name)}" data-team="${esc(a.teamName)}">+ Comparar</button>
                   </td>
                 </tr>
@@ -3495,16 +3915,16 @@ function renderAthleteProfile(a) {
         <div class="athlete-avatar" style="width:54px;height:54px;font-size:22px;">${esc(a.name?.charAt(0) || 'A')}</div>
         <div class="athlete-title">
           <h2 class="name" style="margin:0;">${esc(teamName(a.name))}</h2>
-          <span class="role">${esc(teamName(a.teamName || a.team))} · ${num(a.games || 1)} jogos disputados</span>
+          <span class="role">${esc(teamName(a.teamName || a.team))} · ${num(a.games || 1)} jogos</span>
         </div>
       </div>
 
       <!-- Grande Destaque -->
       <div class="athlete-big-stats">
         <div class="stat-box" onclick="openMetricSheet('kill');">
-          <span class="lbl">Pontos / Jogo</span>
+          <span class="lbl">Pontos por jogo</span>
           <span class="val">${fmt((a.points || 0) / Math.max(1, a.games || 1))}</span>
-          <span class="pct-pill">${num(a.points || 0)} pts totais</span>
+          <span class="pct-pill">${num(a.points || 0)} pontos no total</span>
         </div>
         <div class="stat-box" onclick="openMetricSheet('eff');">
           <span class="lbl">Eficiência</span>
@@ -3520,9 +3940,9 @@ function renderAthleteProfile(a) {
 
       <!-- Horizontal Metrics Carousel (Draggable) -->
       <div class="section-head" style="margin-top:16px;">
-        <h3>Fundamentos Técnicos</h3>
+        <h3>Indicadores de desempenho</h3>
         <span class="rule"></span>
-        <small>toque no card para ver cálculo</small>
+        <small>Selecione um indicador para ver o cálculo</small>
       </div>
       <div class="metric-carousel">
         <div class="metric-card-interactive" onclick="openMetricSheet('kill');">
@@ -3580,22 +4000,22 @@ function openAthleteComparison(a, b) {
           </thead>
           <tbody>
             <tr>
-              <td>Pontos Totais</td>
+              <td>Pontos no total</td>
               <td class="num numeric"><strong>${num(a.points || 0)}</strong></td>
               <td class="num numeric"><strong>${num(b.points || 0)}</strong></td>
             </tr>
             <tr>
-              <td>Kill% de Ataque</td>
+              <td>Kill%</td>
               <td class="num">${pct(a.kill || a.metrics?.kill?.value)}</td>
               <td class="num">${pct(b.kill || b.metrics?.kill?.value)}</td>
             </tr>
             <tr>
-              <td>Eficiência Ofensiva</td>
+              <td>Eficiência de ataque</td>
               <td class="num">${pct(a.eff || a.metrics?.eff?.value)}</td>
               <td class="num">${pct(b.eff || b.metrics?.eff?.value)}</td>
             </tr>
             <tr>
-              <td>Passe Positivo</td>
+              <td>Passe positivo</td>
               <td class="num">${pct(a.positive || a.metrics?.positive?.value)}</td>
               <td class="num">${pct(b.positive || b.metrics?.positive?.value)}</td>
             </tr>
@@ -3606,7 +4026,7 @@ function openAthleteComparison(a, b) {
   `;
 
   BottomSheet.open({
-    title: 'Comparação de Atletas',
+    title: 'Comparação entre atletas',
     subtitle: `${teamName(a.name)} × ${teamName(b.name)}`,
     contentHtml: html
   });
@@ -3714,7 +4134,7 @@ function setupGlobalSearch() {
             <strong>${esc(r.label)}</strong>
             ${r.sub ? `<span style="font-size:11px;color:var(--text-muted);display:block;">${esc(r.sub)}</span>` : ''}
           </div>
-          <span class="type-badge ${r.type}">${r.type}</span>
+          <span class="type-badge ${r.type}">${({ team: 'Equipe', athlete: 'Atleta', match: 'Jogo' })[r.type] || r.type}</span>
         </button>
       `).join('');
 
@@ -3772,11 +4192,309 @@ function selectQuickCompetition(competition, gender) {
   return true;
 }
 
+function validationStatusLabel(status) {
+  return ({
+    VALID: 'Validada',
+    WARNING: 'Com ressalvas',
+    INVALID: 'Inválida',
+    VALID_WITH_WARNINGS: 'Com ressalvas',
+    PENDING: 'Pendente'
+  })[status] || status || 'Agendada';
+}
+
 // 12. RENDER PIPELINE
+// CHRONOS-2 PREVISÕES PAGE
+const CHRONOS_WEIGHTS = { so: 1.2, bp: 1.2, eff: 0.8 };
+const CHRONOS_KPI_LABELS = {
+  so: 'Side-Out (SO%)',
+  bp: 'Break-Point (BP%)',
+  eff: 'Eficiência Ataque (EFF%)',
+};
+
+function chronosTeamProb(teamAObj, teamBObj) {
+  let logit = 0;
+  let used = 0;
+  for (const [k, w] of Object.entries(CHRONOS_WEIGHTS)) {
+    const a1 = teamAObj?.forecasts?.[k]?.[0]?.q50;
+    const b1 = teamBObj?.forecasts?.[k]?.[0]?.q50;
+    if (a1 != null && b1 != null) {
+      logit += w * ((a1 - b1) / 20.0);
+      used += 1;
+    }
+  }
+  if (!used) return 0.5;
+  const clipped = Math.max(-30, Math.min(30, logit));
+  return 1 / (1 + Math.exp(-clipped));
+}
+
+function chronosFormatDate(iso) {
+  if (!iso) return 'Não informado';
+  try {
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return String(iso);
+    return d.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
+  } catch (e) {
+    return String(iso);
+  }
+}
+
+function chronosRangeTrackHtml(metric, step) {
+  if (!step) return '';
+  const minBound = metric === 'eff' ? -20 : 0;
+  const maxBound = metric === 'eff' ? 60 : 100;
+  const span = maxBound - minBound;
+  const clampPct = v => Math.max(0, Math.min(100, ((v - minBound) / span) * 100));
+  const left = clampPct(step.q10);
+  const right = clampPct(step.q90);
+  const med = clampPct(step.q50);
+  return `
+    <div class="chronos-range-row" title="Intervalo 80% no próximo jogo: ${step.q10.toFixed(1)}% a ${step.q90.toFixed(1)}% (mediana ${step.q50.toFixed(1)}%)">
+      <span>${step.q10.toFixed(1)}%</span>
+      <div class="chronos-range-track">
+        <div class="chronos-range-band" style="left:${left.toFixed(1)}%;width:${Math.max(2, right - left).toFixed(1)}%;"></div>
+        <div class="chronos-range-dot" style="left:${med.toFixed(1)}%;"></div>
+      </div>
+      <span style="text-align:right;">${step.q90.toFixed(1)}%</span>
+    </div>
+  `;
+}
+
+function renderPredictionsPage() {
+  const cf = DATA.chronos_forecasts;
+  if (!cf || !Array.isArray(cf.teams) || cf.teams.length === 0) {
+    return `
+      <div class="chronos-page">
+        <section class="chronos-hero">
+          <div class="chronos-hero-top">
+            <span class="chronos-badge"><span class="chronos-badge-dot"></span> Chronos-2 · Local</span>
+          </div>
+          <h1>Previsões Chronos-2</h1>
+          <p>Ainda não há previsões exportadas nesta sessão. Execute <code>python scripts/daily_chronos.py</code> para gerar <code>exports/chronos_forecasts.json</code>.</p>
+        </section>
+      </div>
+    `;
+  }
+
+  const c = C();
+  const cohortTeams = cf.teams.filter(t =>
+    c &&
+    t.cohort?.competition === c.competition &&
+    t.cohort?.gender === c.gender &&
+    String(t.cohort?.season || '') === String(c.season || '')
+  );
+  const pool = cohortTeams.length >= 2 ? cohortTeams : cf.teams;
+  const sortedNames = [...pool].sort((a, b) => a.team.localeCompare(b.team, 'pt-BR'));
+
+  let selA = state.chronosTeamA && pool.some(t => t.team === state.chronosTeamA) ? state.chronosTeamA : sortedNames[0]?.team;
+  let selB = state.chronosTeamB && pool.some(t => t.team === state.chronosTeamB) ? state.chronosTeamB : sortedNames[Math.min(1, sortedNames.length - 1)]?.team;
+  if (selA === selB && sortedNames.length > 1) {
+    selB = sortedNames.find(t => t.team !== selA)?.team || selB;
+  }
+  state.chronosTeamA = selA;
+  state.chronosTeamB = selB;
+
+  const objA = pool.find(t => t.team === selA);
+  const objB = pool.find(t => t.team === selB);
+  const pA = chronosTeamProb(objA, objB);
+  const pB = 1 - pA;
+  const pctA = (100 * pA).toFixed(1);
+  const pctB = (100 * pB).toFixed(1);
+  const fav = pA >= 0.5 ? selA : selB;
+
+  const baselineMatchup = c?.model_matchups?.find(
+    m => (m.team_a === selA && m.team_b === selB) || (m.team_a === selB && m.team_b === selA)
+  );
+  const baselineText = baselineMatchup
+    ? `Baseline L2 (${c.evaluation?.model_version || 'logistic-l2-v1'}): ${(100 * (baselineMatchup.team_a === selA ? baselineMatchup.probability_a : 1 - baselineMatchup.probability_a)).toFixed(1)}% × ${(100 * (baselineMatchup.team_a === selA ? 1 - baselineMatchup.probability_a : baselineMatchup.probability_a)).toFixed(1)}%`
+    : 'Baseline L2 indisponível para este recorte';
+
+  const edgeCardsHtml = ['so', 'bp', 'eff'].map(k => {
+    const fa = objA?.forecasts?.[k]?.[0];
+    const fb = objB?.forecasts?.[k]?.[0];
+    if (!fa || !fb) return '';
+    const diff = fa.q50 - fb.q50;
+    const sign = diff >= 0 ? '+' : '';
+    return `
+      <div class="chronos-edge-card">
+        <div class="chronos-edge-title">
+          <span>${CHRONOS_KPI_LABELS[k] || k.toUpperCase()}</span>
+          <span class="chronos-edge-delta ${diff < 0 ? 'neg' : ''}">${sign}${diff.toFixed(1)} pp</span>
+        </div>
+        <div class="chronos-edge-vals">
+          <span>${fa.q50.toFixed(1)}%</span>
+          <span>${fb.q50.toFixed(1)}%</span>
+        </div>
+        <div class="chronos-edge-ci">
+          <span>[${fa.q10.toFixed(1)}–${fa.q90.toFixed(1)}]</span>
+          <span>[${fb.q10.toFixed(1)}–${fb.q90.toFixed(1)}]</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  const query = (state.chronosQuery || '').trim().toLowerCase();
+  const sortBy = state.chronosSort || 'eff';
+  const filteredTeams = pool
+    .filter(t => !query || t.team.toLowerCase().includes(query))
+    .sort((a, b) => {
+      if (sortBy === 'name') return a.team.localeCompare(b.team, 'pt-BR');
+      const va = a.forecasts?.[sortBy]?.[0]?.q50 ?? -999;
+      const vb = b.forecasts?.[sortBy]?.[0]?.q50 ?? -999;
+      return vb - va;
+    });
+
+  const teamCardsHtml = filteredTeams.map(t => {
+    const kpiBlocks = ['so', 'bp', 'eff'].map(k => {
+      const steps = t.forecasts?.[k] || [];
+      if (!steps.length) return '';
+      return `
+        <div class="chronos-kpi-block">
+          <div class="chronos-kpi-top">
+            <span class="chronos-kpi-label">${k.toUpperCase()}</span>
+            <div class="chronos-kpi-steps">
+              ${steps.map((s, idx) => `<span class="chronos-step-pill ${idx === 0 ? 'lead' : ''}">+${s.step}: ${s.q50.toFixed(1)}%</span>`).join('')}
+            </div>
+          </div>
+          ${chronosRangeTrackHtml(k, steps[0])}
+        </div>
+      `;
+    }).join('');
+
+    return `
+      <article class="chronos-team-card">
+        <div class="chronos-team-head">
+          <div>
+            <button type="button" class="chronos-team-name" data-team="${esc(t.team)}">${esc(t.team)}</button>
+            <div class="chronos-team-sub">${esc(t.cohort?.competition || '')} ${esc(t.cohort?.gender || '')} · ${esc(seasonLabel(t.cohort?.season))}</div>
+          </div>
+          <span class="source-tag experimental">CHRONOS-2</span>
+        </div>
+        <div class="chronos-team-sub" style="margin-top:-6px;">Base: ${t.context_matches} jogos (até ${esc(t.last_match_date || '—')})</div>
+        ${kpiBlocks}
+      </article>
+    `;
+  }).join('');
+
+  const upcomingHtml = (cf.upcoming_matchups || []).length ? `
+    <section class="chronos-card">
+      <div class="chronos-section-head">
+        <h2>Próximos Jogos Agendados</h2>
+        <span class="source-tag experimental">${cf.upcoming_matchups.length} confrontos</span>
+      </div>
+      <div class="chronos-edge-grid">
+        ${cf.upcoming_matchups.map(u => `
+          <div class="chronos-edge-card">
+            <div class="chronos-edge-title">
+              <span>${esc(u.match_date || 'Data a definir')}</span>
+              <span class="chronos-edge-delta">Fav: ${esc(u.favorite)}</span>
+            </div>
+            <div class="chronos-edge-vals">
+              <span>${esc(u.home_team)}</span>
+              <span>${u.probabilities?.[u.home_team] ?? '—'}%</span>
+            </div>
+            <div class="chronos-edge-vals" style="margin-top:4px;color:var(--text-soft);">
+              <span>${esc(u.away_team)}</span>
+              <span>${u.probabilities?.[u.away_team] ?? '—'}%</span>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </section>
+  ` : '';
+
+  return `
+    <div class="chronos-page">
+      <section class="chronos-hero">
+        <div class="chronos-hero-top">
+          <span class="chronos-badge"><span class="chronos-badge-dot"></span> ${esc(cf.model_id || 'amazon/chronos-2')} · Execução Local</span>
+          <span class="source-tag experimental">${esc(cf.metric_class || 'EXPERIMENTAL')}</span>
+        </div>
+        <h1>Previsões & Tendências — Chronos-2</h1>
+        <p>Projeções probabilísticas zero-shot para os próximos ${cf.horizon || 3} jogos de cada equipe (mediana <code>q50</code> e intervalo preditivo de 80% <code>q10–q90</code>) calculadas localmente sobre o histórico oficial da CBV.</p>
+        <div class="chronos-meta-row">
+          <span class="chronos-meta-pill">Equipes no painel: ${pool.length} (total ${cf.teams_count})</span>
+          <span class="chronos-meta-pill">Mínimo de contexto: ${cf.min_context} jogos</span>
+          <span class="chronos-meta-pill">Atualizado: ${esc(chronosFormatDate(cf.generated_at))}</span>
+        </div>
+      </section>
+
+      <section class="chronos-card">
+        <div class="chronos-section-head">
+          <h2>Simulador de Confronto (Próximo Jogo)</h2>
+          <span class="chronos-team-sub">Comparativo Chronos-2 × Baseline L2</span>
+        </div>
+        <div class="chronos-sim-controls">
+          <div class="chronos-select-group">
+            <label for="chronos-team-a">Equipe A</label>
+            <select id="chronos-team-a" class="chronos-select">
+              ${sortedNames.map(t => `<option value="${esc(t.team)}" ${t.team === selA ? 'selected' : ''}>${esc(t.team)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="chronos-vs-pill">VS</div>
+          <div class="chronos-select-group">
+            <label for="chronos-team-b">Equipe B</label>
+            <select id="chronos-team-b" class="chronos-select">
+              ${sortedNames.map(t => `<option value="${esc(t.team)}" ${t.team === selB ? 'selected' : ''}>${esc(t.team)}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+
+        <div class="chronos-prob-box">
+          <div class="chronos-prob-labels">
+            <div class="chronos-prob-team">
+              <span class="chronos-prob-name">${esc(selA)}</span>
+              <span class="chronos-prob-pct" style="color:var(--blue);">${pctA}%</span>
+            </div>
+            <div class="chronos-prob-team right">
+              <span class="chronos-prob-name">${esc(selB)}</span>
+              <span class="chronos-prob-pct" style="color:var(--red);">${pctB}%</span>
+            </div>
+          </div>
+          <div class="chronos-prob-track" role="img" aria-label="Probabilidade prevista: ${esc(selA)} ${pctA}% contra ${esc(selB)} ${pctB}%">
+            <div class="chronos-prob-fill-a" style="width:${pctA}%;"></div>
+          </div>
+          <div class="chronos-prob-sub">
+            <span>Favorito Chronos-2: <strong>${esc(fav)}</strong></span>
+            <span>${esc(baselineText)}</span>
+          </div>
+        </div>
+
+        <div class="chronos-edge-grid">
+          ${edgeCardsHtml}
+        </div>
+      </section>
+
+      ${upcomingHtml}
+
+      <section class="chronos-card">
+        <div class="chronos-section-head">
+          <h2>Tendência Individual das Equipes (+3 Jogos)</h2>
+          <div class="chronos-toolbar">
+            <input id="chronos-search" class="chronos-input" type="search" placeholder="Filtrar equipe..." value="${esc(state.chronosQuery || '')}">
+            <select id="chronos-sort" class="chronos-select">
+              <option value="eff" ${sortBy === 'eff' ? 'selected' : ''}>Ordenar por Eficiência (EFF)</option>
+              <option value="so" ${sortBy === 'so' ? 'selected' : ''}>Ordenar por Side-Out (SO)</option>
+              <option value="bp" ${sortBy === 'bp' ? 'selected' : ''}>Ordenar por Break-Point (BP)</option>
+              <option value="name" ${sortBy === 'name' ? 'selected' : ''}>Ordenar A–Z</option>
+            </select>
+          </div>
+        </div>
+        <div class="chronos-teams-grid">
+          ${teamCardsHtml}
+        </div>
+      </section>
+
+      <div class="chronos-note">
+        <strong>Nota metodológica:</strong> As faixas exibem o intervalo de 80% (<code>q10</code> a <code>q90</code>) e a mediana (<code>q50</code>) gerados localmente pelo modelo fundacional de séries temporais <strong>Chronos-2</strong> sem mistura entre temporadas. Classificado como <strong>EXPERIMENTAL</strong> para apoio tático; o modelo oficial de referência segue sendo o <code>logistic-l2-v1</code>.
+      </div>
+    </div>
+  `;
+}
+
 function render() {
   const c = C();
   if (!c) {
-    $('#main').innerHTML = '<h1>Sem coortes disponíveis</h1>';
+    $('#main').innerHTML = '<h1>Ainda não há dados para este recorte.</h1>';
     return;
   }
 
@@ -3821,6 +4539,8 @@ function render() {
     main.innerHTML = renderAthletesPage();
   } else if (state.page === 'Análises') {
     main.innerHTML = renderAnalysesPage();
+  } else if (state.page === 'Previsões') {
+    main.innerHTML = renderPredictionsPage();
   } else if (state.page === 'Confrontos') {
     main.innerHTML = confrontation();
   } else {
@@ -3937,6 +4657,39 @@ function bindInteractions() {
       render();
     };
   });
+
+  // Chronos-2 predictions controls
+  const cTeamA = $('#chronos-team-a');
+  if (cTeamA) {
+    cTeamA.onchange = e => {
+      state.chronosTeamA = e.target.value;
+      render();
+    };
+  }
+  const cTeamB = $('#chronos-team-b');
+  if (cTeamB) {
+    cTeamB.onchange = e => {
+      state.chronosTeamB = e.target.value;
+      render();
+    };
+  }
+  const cSort = $('#chronos-sort');
+  if (cSort) {
+    cSort.onchange = e => {
+      state.chronosSort = e.target.value;
+      render();
+    };
+  }
+  const cSearch = $('#chronos-search');
+  if (cSearch) {
+    cSearch.oninput = e => {
+      state.chronosQuery = e.target.value;
+      const pos = e.target.selectionStart;
+      render();
+      const cur = $('#chronos-search');
+      if (cur) { cur.focus(); cur.setSelectionRange(pos, pos); }
+    };
+  }
 }
 
 // INITIALIZATION
@@ -3944,6 +4697,17 @@ document.addEventListener('DOMContentLoaded', () => {
   BottomSheet.init();
   CompareManager.init();
   setupGlobalSearch();
+  if (!DATA.chronos_forecasts && location.protocol !== 'file:') {
+    fetch('exports/chronos_forecasts.json')
+      .then(r => (r.ok ? r.json() : null))
+      .then(cf => {
+        if (cf) {
+          DATA.chronos_forecasts = cf;
+          if (state.page === 'Previsões') render();
+        }
+      })
+      .catch(() => {});
+  }
   render();
 });
 

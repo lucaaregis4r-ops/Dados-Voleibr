@@ -240,12 +240,12 @@ function openMetricSheet(metricKey, contextVal = null) {
 
   const name = reg.name || m.label || metricKey;
   const cls = reg.metric_class || m.metric_class || 'DERIVADO';
-  const formula = reg.formula || m.formula || 'Fórmula definida no Caderno Metodológico';
-  const desc = reg.description || 'Indicador tático de voleibol.';
-  const limitations = reg.limitations || m.limitations || 'Amostra sujeita a cobertura das fontes e rotação observada.';
-  const literature = reg.literature_basis || 'Definição operacional canônica do Atlas do Vôlei.';
+  const formula = reg.formula || m.formula || 'Fórmula não cadastrada.';
+  const desc = reg.description || 'Sem descrição disponível para este indicador.';
+  const limitations = reg.limitations || m.limitations || 'A interpretação depende da cobertura das fontes e das rotações registradas.';
+  const literature = reg.literature_basis || 'Consulte as referências metodológicas do Atlas.';
   const sample = (m.numerator != null && m.n != null) ? `${m.numerator} / ${m.n} ações` : `${num(m.n || 0)} ações registradas`;
-  const ci = m.ci ? `${fmt(m.ci[0])}% a ${fmt(m.ci[1])}% (Wilson 95%)` : 'Não aplicável nesta amostra';
+  const ci = m.ci ? `${fmt(m.ci[0])}% a ${fmt(m.ci[1])}% (Wilson 95%)` : 'Não disponível nesta amostra';
 
   const html = `
     <div class="metric-explainer-sheet">
@@ -261,7 +261,7 @@ function openMetricSheet(metricKey, contextVal = null) {
       <dl class="data-list" style="margin:16px 0;">
         <dt>Amostra</dt>
         <dd>${esc(sample)}</dd>
-        <dt>Intervalo de Confiança</dt>
+        <dt>Intervalo de confiança</dt>
         <dd>${esc(ci)}</dd>
         <dt>Classificação</dt>
         <dd>${esc(cls)}</dd>
@@ -279,7 +279,7 @@ function openMetricSheet(metricKey, contextVal = null) {
   `;
 
   BottomSheet.open({
-    title: 'Definição Estatística',
+    title: 'Detalhes do indicador',
     subtitle: `${name} · ${cls}`,
     contentHtml: html
   });
@@ -328,7 +328,7 @@ function openSyncHealthSheet() {
         <span class="status-dot ${dotClass}" style="width:12px;height:12px;"></span>
         <div>
           <h2 style="margin:0;font:900 18px var(--cond);">${statusLabel}</h2>
-          <small style="color:var(--text-muted);font-family:var(--mono);">Sync: ${dateText(h.finished_at)}</small>
+          <small style="color:var(--text-muted);font-family:var(--mono);">Última atualização: ${dateText(h.finished_at)}</small>
         </div>
       </div>
 
@@ -352,14 +352,14 @@ function openSyncHealthSheet() {
       <p class="note">Os rallies e as rotações desta base são reconstruídos das súmulas oficiais.</p>
 
       <div class="note">
-        Pipeline com isolamento staging, travas de concorrência e rollback automático. Partidas passam por quality gate antes da publicação.
+        A atualização roda em uma área temporária, evita execuções simultâneas e reverte mudanças se algo falhar. Só publica partidas aprovadas na validação.
       </div>
     </div>
   `;
 
   BottomSheet.open({
-    title: 'Saúde das Fontes de Dados',
-    subtitle: `Atlas do Vôlei · ${status}`,
+    title: 'Status das fontes e da atualização',
+    subtitle: `Atlas do Vôlei · ${statusLabel}`,
     contentHtml: html
   });
 }
@@ -484,7 +484,7 @@ function renderHomeFeed() {
 
       <!-- Rail 1: Jogos Recentes -->
       <div class="section-head">
-        <h2>Jogos Recentes</h2>
+        <h2>Jogos recentes</h2>
         <span class="rule"></span>
         <small>${num(recentCompleted.length)} partidas</small>
       </div>
@@ -517,7 +517,7 @@ function renderHomeFeed() {
       <!-- Rail 2: Próximos Jogos -->
       ${upcomingList.length ? `
         <div class="section-head">
-          <h2>Próximos Jogos</h2>
+          <h2>Próximos jogos</h2>
           <span class="rule"></span>
           <small>calendário oficial</small>
         </div>
@@ -533,7 +533,7 @@ function renderHomeFeed() {
                   <span class="name">${esc(teamAbbr(u.home_team))}</span>
                   <span class="sub">${esc(teamName(u.home_team))}</span>
                 </div>
-                <div class="match-score" style="font-size:14px;">VS</div>
+                <div class="match-score" style="font-size:14px;">×</div>
                 <div class="match-team away">
                   <span class="name">${esc(teamAbbr(u.away_team))}</span>
                   <span class="sub">${esc(teamName(u.away_team))}</span>
@@ -548,11 +548,11 @@ function renderHomeFeed() {
         </div>
       ` : ''}
 
-      <!-- Rail 3: Em Destaque (Atletas) -->
+      <!-- Atletas com mais pontos -->
       <div class="section-head">
-        <h2>Em Destaque</h2>
+        <h2>Atletas com mais pontos</h2>
         <span class="rule"></span>
-        <small>top pontuadoras e eficiência</small>
+        <small>Pontos, Kill% e eficiência</small>
       </div>
       <div class="rail-container">
         ${featuredAthletes.map(a => `
@@ -575,7 +575,7 @@ function renderHomeFeed() {
               </div>
               <div>
                 <div class="val">${pct(a.eff || a.metrics?.eff?.value)}</div>
-                <div class="lbl">Eff</div>
+                <div class="lbl">Eficiência</div>
               </div>
             </div>
             <div class="card-action-bar">
@@ -588,9 +588,9 @@ function renderHomeFeed() {
 
       <!-- Rail 4: Times da Temporada -->
       <div class="section-head">
-        <h2>Times</h2>
+        <h2>Times da temporada</h2>
         <span class="rule"></span>
-        <small>toque para abrir perfil</small>
+        <small>Selecione uma equipe para abrir o perfil</small>
       </div>
       <div class="rail-container">
         ${teams.map(t => `
@@ -620,11 +620,11 @@ function renderHomeFeed() {
         `).join('')}
       </div>
 
-      <!-- Explore os Dados Section -->
+      <!-- Análises táticas -->
       <div class="section-head">
-        <h2>Explore os Dados</h2>
+        <h2>Análises táticas</h2>
         <span class="rule"></span>
-        <small>scouting avançado</small>
+        <small>Rotação e ataque</small>
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:14px;margin-bottom:24px;">
         <div class="rail-card" style="max-width:none;cursor:pointer;" onclick="navigateTo('Times');">
@@ -634,8 +634,8 @@ function renderHomeFeed() {
         </div>
         <div class="rail-card" style="max-width:none;cursor:pointer;" onclick="navigateTo('Atletas');">
           <h3>Matriz Usage × Eficiência</h3>
-          <p style="font-size:12px;color:var(--text-soft);margin:4px 0 12px 0;">Volume de bolas recebidas contra aproveitamento de finalização de cada atacante.</p>
-          <span style="color:var(--blue);font-weight:700;font-size:12px;">Ver Atletas →</span>
+          <p style="font-size:12px;color:var(--text-soft);margin:4px 0 12px 0;">Volume de ataques de cada atacante e aproveitamento nas finalizações.</p>
+          <span style="color:var(--blue);font-weight:700;font-size:12px;">Ver atletas →</span>
         </div>
       </div>
     </div>
@@ -685,15 +685,15 @@ function renderMatchesPage() {
                 <span class="name">${esc(teamName(m.home_team))}</span>
                 <span class="sub">Mandante</span>
               </div>
-              <div class="match-score">${m.home_sets != null ? `${m.home_sets} × ${m.away_sets}` : 'VS'}</div>
+              <div class="match-score">${m.home_sets != null ? `${m.home_sets} × ${m.away_sets}` : '×'}</div>
               <div class="match-team away">
                 <span class="name">${esc(teamName(m.away_team))}</span>
                 <span class="sub">Visitante</span>
               </div>
             </div>
             <div class="match-meta-footer">
-              <span class="source-tag ${m.validation_status === 'VALID' ? 'observado' : 'derivado'}">${m.validation_status || 'AGENDADO'}</span>
-              <span style="color:var(--blue);font-weight:700;">Abrir estatísticas →</span>
+              <span class="source-tag ${m.validation_status === 'VALID' ? 'observado' : 'derivado'}">${validationStatusLabel(m.validation_status)}</span>
+              <span style="color:var(--blue);font-weight:700;">Ver estatísticas →</span>
             </div>
           </div>
         `).join('') || '<p class="empty">Nenhuma partida encontrada neste filtro.</p>'}
@@ -723,7 +723,7 @@ function renderSingleMatchPage() {
             <span style="font:800 11px var(--mono);color:var(--palette-ff4540bf);">${matchDate(m.date || m.match_date)}, jogo #${m.match_id}</span>
             <h1 style="margin:4px 0;">${esc(teamName(m.home_team))} × ${esc(teamName(m.away_team))}</h1>
           </div>
-          <div class="record-badge">${m.home_sets != null ? `${m.home_sets} × ${m.away_sets}` : 'VS'}</div>
+          <div class="record-badge">${m.home_sets != null ? `${m.home_sets} × ${m.away_sets}` : '×'}</div>
         </div>
       </div>
 
@@ -755,7 +755,7 @@ function renderSingleMatchPage() {
 
         <!-- Comparative Metrics -->
         <div class="rotation-widget-box">
-          <h3>Estatísticas Técnicas do Confronto</h3>
+          <h3>Indicadores da partida</h3>
           <div class="identity-metrics-grid" style="grid-template-columns:1fr 1fr;">
             <div class="identity-card" style="background:var(--surface-alt);border-color:var(--border);" onclick="openMetricSheet('so');">
               <span class="lbl" style="color:var(--text-muted);">${esc(teamName(m.home_team))} SO</span>
@@ -778,7 +778,7 @@ function renderSingleMatchPage() {
 
         <!-- Athletes in Match -->
         <div class="rotation-widget-box">
-          <h3>Desempenho Individual na Partida</h3>
+          <h3>Estatísticas individuais</h3>
           <div class="table-wrap">
             <table class="responsive-table">
               <thead>
@@ -808,8 +808,8 @@ function renderSingleMatchPage() {
         </div>
       ` : `
         <div class="rotation-widget-box" style="text-align:center;padding:32px;">
-          <p style="color:var(--text-muted);margin-bottom:16px;">Carregando dados detalhados da partida...</p>
-          <button type="button" class="btn-primary" onclick="loadMatchDetails('${m.match_id}');">Carregar Relatório Completo</button>
+          <p style="color:var(--text-muted);margin-bottom:16px;">Carregando os dados da partida...</p>
+          <button type="button" class="btn-primary" onclick="loadMatchDetails('${m.match_id}');">Carregar dados da partida</button>
         </div>
       `}
     </div>
@@ -932,7 +932,7 @@ function renderTeamsPage() {
           <div class="identity-card" onclick="openMetricSheet('neg_rec');">
             <div class="lbl">K1− Kill%</div>
             <div class="val">${pct(t.metrics.neg_rec?.value)}</div>
-            <div class="delta">Fora sist.</div>
+            <div class="delta">Fora do sistema</div>
           </div>
           <div class="identity-card" onclick="openMetricSheet('trans');">
             <div class="lbl">Transição</div>
@@ -1135,12 +1135,12 @@ function renderTeamRotations(t, at) {
           <div class="stat-box" onclick="openMetricSheet('so');">
             <span class="lbl">Side-Out</span>
             <span class="val">${pct(rot.so?.value)}</span>
-            <span class="pct-pill">${signed(rot.so_delta_team)} pp vs time</span>
+            <span class="pct-pill">${signed(rot.so_delta_team)} pp vs média da equipe</span>
           </div>
           <div class="stat-box" onclick="openMetricSheet('bp');">
             <span class="lbl">Break Point</span>
             <span class="val">${pct(rot.bp?.value)}</span>
-            <span class="pct-pill">${signed(rot.bp_delta_team)} pp vs time</span>
+            <span class="pct-pill">${signed(rot.bp_delta_team)} pp vs média da equipe</span>
           </div>
           <div class="stat-box">
             <span class="lbl">Volume</span>
@@ -1148,12 +1148,12 @@ function renderTeamRotations(t, at) {
             <span class="pct-pill">rallies em recepção</span>
           </div>
           <div class="stat-box">
-            <span class="lbl">Δ Liga</span>
+            <span class="lbl">Δ Competição</span>
             <span class="val">${signed(rot.so_delta_competition)} pp</span>
-            <span class="pct-pill">vs média da liga</span>
+            <span class="pct-pill">vs média da competição</span>
           </div>
         </div>
-      ` : '<p class="empty">Dados detalhados desta passagem indisponíveis nesta amostra.</p>'}
+      ` : '<p class="empty">Sem dados suficientes para esta passagem.</p>'}
     </div>
   `;
 }
@@ -1242,8 +1242,8 @@ function renderTeamAthletes(t) {
   return `
     <div class="rotation-widget-box">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-        <h3>Atletas da Equipe</h3>
-        <button type="button" class="btn-chip" onclick="loadAllTeamAthletes('${esc(t.team)}');">Carregar Elenco Completo</button>
+        <h3>Atletas da equipe</h3>
+        <button type="button" class="btn-chip" onclick="loadAllTeamAthletes('${esc(t.team)}');">Carregar elenco completo</button>
       </div>
       <div class="table-wrap">
         <table class="responsive-table">
@@ -1253,7 +1253,7 @@ function renderTeamAthletes(t) {
               <th class="num">Pontos</th>
               <th class="num">Kill%</th>
               <th class="num">Eficiência</th>
-              <th class="num">Ações</th>
+              <th class="num">Comparar</th>
             </tr>
           </thead>
           <tbody>
@@ -1265,7 +1265,7 @@ function renderTeamAthletes(t) {
                 <td data-label="Pontos" class="num numeric"><strong>${num(a.points || 0)}</strong></td>
                 <td data-label="Kill%" class="num">${pct(a.kill || a.metrics?.kill?.value)}</td>
                 <td data-label="Eficiência" class="num">${pct(a.eff || a.metrics?.eff?.value)}</td>
-                <td data-label="Ações" class="num">
+                <td data-label="Comparar" class="num">
                   <button type="button" class="btn-chip" data-add-compare-athlete="${esc(a.name)}" data-team="${esc(t.team)}">+ Comparar</button>
                 </td>
               </tr>
@@ -1331,7 +1331,7 @@ function renderAthletesPage() {
 
       <!-- Search Bar -->
       <div style="margin-bottom:16px;">
-        <input type="search" id="athlete-live-search" value="${esc(state.athleteQuery)}" placeholder="Buscar por nome da atleta ou equipe..." style="width:100%;height:44px;border:1px solid var(--border);border-radius:8px;padding:0 14px;background:var(--surface);">
+        <input type="search" id="athlete-live-search" value="${esc(state.athleteQuery)}" placeholder="Buscar atleta por nome ou equipe" style="width:100%;height:44px;border:1px solid var(--border);border-radius:8px;padding:0 14px;background:var(--surface);">
       </div>
 
       <!-- Featured / Selected Athlete Profile -->
@@ -1350,7 +1350,7 @@ function renderAthletesPage() {
                 <th class="num">Pontos</th>
                 <th class="num">Kill%</th>
                 <th class="num">Eficiência</th>
-                <th class="num">Ações</th>
+                <th class="num">Comparar</th>
               </tr>
             </thead>
             <tbody>
@@ -1361,7 +1361,7 @@ function renderAthletesPage() {
                   <td data-label="Pontos" class="num numeric"><strong>${num(a.points || 0)}</strong></td>
                   <td data-label="Kill%" class="num">${pct(a.kill || a.metrics?.kill?.value)}</td>
                   <td data-label="Eficiência" class="num">${pct(a.eff || a.metrics?.eff?.value)}</td>
-                  <td data-label="Ações" class="num">
+                  <td data-label="Comparar" class="num">
                     <button type="button" class="btn-chip" data-add-compare-athlete="${esc(a.name)}" data-team="${esc(a.teamName)}">+ Comparar</button>
                   </td>
                 </tr>
@@ -1386,16 +1386,16 @@ function renderAthleteProfile(a) {
         <div class="athlete-avatar" style="width:54px;height:54px;font-size:22px;">${esc(a.name?.charAt(0) || 'A')}</div>
         <div class="athlete-title">
           <h2 class="name" style="margin:0;">${esc(teamName(a.name))}</h2>
-          <span class="role">${esc(teamName(a.teamName || a.team))} · ${num(a.games || 1)} jogos disputados</span>
+          <span class="role">${esc(teamName(a.teamName || a.team))} · ${num(a.games || 1)} jogos</span>
         </div>
       </div>
 
       <!-- Grande Destaque -->
       <div class="athlete-big-stats">
         <div class="stat-box" onclick="openMetricSheet('kill');">
-          <span class="lbl">Pontos / Jogo</span>
+          <span class="lbl">Pontos por jogo</span>
           <span class="val">${fmt((a.points || 0) / Math.max(1, a.games || 1))}</span>
-          <span class="pct-pill">${num(a.points || 0)} pts totais</span>
+          <span class="pct-pill">${num(a.points || 0)} pontos no total</span>
         </div>
         <div class="stat-box" onclick="openMetricSheet('eff');">
           <span class="lbl">Eficiência</span>
@@ -1411,9 +1411,9 @@ function renderAthleteProfile(a) {
 
       <!-- Horizontal Metrics Carousel (Draggable) -->
       <div class="section-head" style="margin-top:16px;">
-        <h3>Fundamentos Técnicos</h3>
+        <h3>Indicadores de desempenho</h3>
         <span class="rule"></span>
-        <small>toque no card para ver cálculo</small>
+        <small>Selecione um indicador para ver o cálculo</small>
       </div>
       <div class="metric-carousel">
         <div class="metric-card-interactive" onclick="openMetricSheet('kill');">
@@ -1471,22 +1471,22 @@ function openAthleteComparison(a, b) {
           </thead>
           <tbody>
             <tr>
-              <td>Pontos Totais</td>
+              <td>Pontos no total</td>
               <td class="num numeric"><strong>${num(a.points || 0)}</strong></td>
               <td class="num numeric"><strong>${num(b.points || 0)}</strong></td>
             </tr>
             <tr>
-              <td>Kill% de Ataque</td>
+              <td>Kill%</td>
               <td class="num">${pct(a.kill || a.metrics?.kill?.value)}</td>
               <td class="num">${pct(b.kill || b.metrics?.kill?.value)}</td>
             </tr>
             <tr>
-              <td>Eficiência Ofensiva</td>
+              <td>Eficiência de ataque</td>
               <td class="num">${pct(a.eff || a.metrics?.eff?.value)}</td>
               <td class="num">${pct(b.eff || b.metrics?.eff?.value)}</td>
             </tr>
             <tr>
-              <td>Passe Positivo</td>
+              <td>Passe positivo</td>
               <td class="num">${pct(a.positive || a.metrics?.positive?.value)}</td>
               <td class="num">${pct(b.positive || b.metrics?.positive?.value)}</td>
             </tr>
@@ -1497,7 +1497,7 @@ function openAthleteComparison(a, b) {
   `;
 
   BottomSheet.open({
-    title: 'Comparação de Atletas',
+    title: 'Comparação entre atletas',
     subtitle: `${teamName(a.name)} × ${teamName(b.name)}`,
     contentHtml: html
   });
@@ -1605,7 +1605,7 @@ function setupGlobalSearch() {
             <strong>${esc(r.label)}</strong>
             ${r.sub ? `<span style="font-size:11px;color:var(--text-muted);display:block;">${esc(r.sub)}</span>` : ''}
           </div>
-          <span class="type-badge ${r.type}">${r.type}</span>
+          <span class="type-badge ${r.type}">${({ team: 'Equipe', athlete: 'Atleta', match: 'Jogo' })[r.type] || r.type}</span>
         </button>
       `).join('');
 
@@ -1663,11 +1663,309 @@ function selectQuickCompetition(competition, gender) {
   return true;
 }
 
+function validationStatusLabel(status) {
+  return ({
+    VALID: 'Validada',
+    WARNING: 'Com ressalvas',
+    INVALID: 'Inválida',
+    VALID_WITH_WARNINGS: 'Com ressalvas',
+    PENDING: 'Pendente'
+  })[status] || status || 'Agendada';
+}
+
 // 12. RENDER PIPELINE
+// CHRONOS-2 PREVISÕES PAGE
+const CHRONOS_WEIGHTS = { so: 1.2, bp: 1.2, eff: 0.8 };
+const CHRONOS_KPI_LABELS = {
+  so: 'Side-Out (SO%)',
+  bp: 'Break-Point (BP%)',
+  eff: 'Eficiência Ataque (EFF%)',
+};
+
+function chronosTeamProb(teamAObj, teamBObj) {
+  let logit = 0;
+  let used = 0;
+  for (const [k, w] of Object.entries(CHRONOS_WEIGHTS)) {
+    const a1 = teamAObj?.forecasts?.[k]?.[0]?.q50;
+    const b1 = teamBObj?.forecasts?.[k]?.[0]?.q50;
+    if (a1 != null && b1 != null) {
+      logit += w * ((a1 - b1) / 20.0);
+      used += 1;
+    }
+  }
+  if (!used) return 0.5;
+  const clipped = Math.max(-30, Math.min(30, logit));
+  return 1 / (1 + Math.exp(-clipped));
+}
+
+function chronosFormatDate(iso) {
+  if (!iso) return 'Não informado';
+  try {
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return String(iso);
+    return d.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
+  } catch (e) {
+    return String(iso);
+  }
+}
+
+function chronosRangeTrackHtml(metric, step) {
+  if (!step) return '';
+  const minBound = metric === 'eff' ? -20 : 0;
+  const maxBound = metric === 'eff' ? 60 : 100;
+  const span = maxBound - minBound;
+  const clampPct = v => Math.max(0, Math.min(100, ((v - minBound) / span) * 100));
+  const left = clampPct(step.q10);
+  const right = clampPct(step.q90);
+  const med = clampPct(step.q50);
+  return `
+    <div class="chronos-range-row" title="Intervalo 80% no próximo jogo: ${step.q10.toFixed(1)}% a ${step.q90.toFixed(1)}% (mediana ${step.q50.toFixed(1)}%)">
+      <span>${step.q10.toFixed(1)}%</span>
+      <div class="chronos-range-track">
+        <div class="chronos-range-band" style="left:${left.toFixed(1)}%;width:${Math.max(2, right - left).toFixed(1)}%;"></div>
+        <div class="chronos-range-dot" style="left:${med.toFixed(1)}%;"></div>
+      </div>
+      <span style="text-align:right;">${step.q90.toFixed(1)}%</span>
+    </div>
+  `;
+}
+
+function renderPredictionsPage() {
+  const cf = DATA.chronos_forecasts;
+  if (!cf || !Array.isArray(cf.teams) || cf.teams.length === 0) {
+    return `
+      <div class="chronos-page">
+        <section class="chronos-hero">
+          <div class="chronos-hero-top">
+            <span class="chronos-badge"><span class="chronos-badge-dot"></span> Chronos-2 · Local</span>
+          </div>
+          <h1>Previsões Chronos-2</h1>
+          <p>Ainda não há previsões exportadas nesta sessão. Execute <code>python scripts/daily_chronos.py</code> para gerar <code>exports/chronos_forecasts.json</code>.</p>
+        </section>
+      </div>
+    `;
+  }
+
+  const c = C();
+  const cohortTeams = cf.teams.filter(t =>
+    c &&
+    t.cohort?.competition === c.competition &&
+    t.cohort?.gender === c.gender &&
+    String(t.cohort?.season || '') === String(c.season || '')
+  );
+  const pool = cohortTeams.length >= 2 ? cohortTeams : cf.teams;
+  const sortedNames = [...pool].sort((a, b) => a.team.localeCompare(b.team, 'pt-BR'));
+
+  let selA = state.chronosTeamA && pool.some(t => t.team === state.chronosTeamA) ? state.chronosTeamA : sortedNames[0]?.team;
+  let selB = state.chronosTeamB && pool.some(t => t.team === state.chronosTeamB) ? state.chronosTeamB : sortedNames[Math.min(1, sortedNames.length - 1)]?.team;
+  if (selA === selB && sortedNames.length > 1) {
+    selB = sortedNames.find(t => t.team !== selA)?.team || selB;
+  }
+  state.chronosTeamA = selA;
+  state.chronosTeamB = selB;
+
+  const objA = pool.find(t => t.team === selA);
+  const objB = pool.find(t => t.team === selB);
+  const pA = chronosTeamProb(objA, objB);
+  const pB = 1 - pA;
+  const pctA = (100 * pA).toFixed(1);
+  const pctB = (100 * pB).toFixed(1);
+  const fav = pA >= 0.5 ? selA : selB;
+
+  const baselineMatchup = c?.model_matchups?.find(
+    m => (m.team_a === selA && m.team_b === selB) || (m.team_a === selB && m.team_b === selA)
+  );
+  const baselineText = baselineMatchup
+    ? `Baseline L2 (${c.evaluation?.model_version || 'logistic-l2-v1'}): ${(100 * (baselineMatchup.team_a === selA ? baselineMatchup.probability_a : 1 - baselineMatchup.probability_a)).toFixed(1)}% × ${(100 * (baselineMatchup.team_a === selA ? 1 - baselineMatchup.probability_a : baselineMatchup.probability_a)).toFixed(1)}%`
+    : 'Baseline L2 indisponível para este recorte';
+
+  const edgeCardsHtml = ['so', 'bp', 'eff'].map(k => {
+    const fa = objA?.forecasts?.[k]?.[0];
+    const fb = objB?.forecasts?.[k]?.[0];
+    if (!fa || !fb) return '';
+    const diff = fa.q50 - fb.q50;
+    const sign = diff >= 0 ? '+' : '';
+    return `
+      <div class="chronos-edge-card">
+        <div class="chronos-edge-title">
+          <span>${CHRONOS_KPI_LABELS[k] || k.toUpperCase()}</span>
+          <span class="chronos-edge-delta ${diff < 0 ? 'neg' : ''}">${sign}${diff.toFixed(1)} pp</span>
+        </div>
+        <div class="chronos-edge-vals">
+          <span>${fa.q50.toFixed(1)}%</span>
+          <span>${fb.q50.toFixed(1)}%</span>
+        </div>
+        <div class="chronos-edge-ci">
+          <span>[${fa.q10.toFixed(1)}–${fa.q90.toFixed(1)}]</span>
+          <span>[${fb.q10.toFixed(1)}–${fb.q90.toFixed(1)}]</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  const query = (state.chronosQuery || '').trim().toLowerCase();
+  const sortBy = state.chronosSort || 'eff';
+  const filteredTeams = pool
+    .filter(t => !query || t.team.toLowerCase().includes(query))
+    .sort((a, b) => {
+      if (sortBy === 'name') return a.team.localeCompare(b.team, 'pt-BR');
+      const va = a.forecasts?.[sortBy]?.[0]?.q50 ?? -999;
+      const vb = b.forecasts?.[sortBy]?.[0]?.q50 ?? -999;
+      return vb - va;
+    });
+
+  const teamCardsHtml = filteredTeams.map(t => {
+    const kpiBlocks = ['so', 'bp', 'eff'].map(k => {
+      const steps = t.forecasts?.[k] || [];
+      if (!steps.length) return '';
+      return `
+        <div class="chronos-kpi-block">
+          <div class="chronos-kpi-top">
+            <span class="chronos-kpi-label">${k.toUpperCase()}</span>
+            <div class="chronos-kpi-steps">
+              ${steps.map((s, idx) => `<span class="chronos-step-pill ${idx === 0 ? 'lead' : ''}">+${s.step}: ${s.q50.toFixed(1)}%</span>`).join('')}
+            </div>
+          </div>
+          ${chronosRangeTrackHtml(k, steps[0])}
+        </div>
+      `;
+    }).join('');
+
+    return `
+      <article class="chronos-team-card">
+        <div class="chronos-team-head">
+          <div>
+            <button type="button" class="chronos-team-name" data-team="${esc(t.team)}">${esc(t.team)}</button>
+            <div class="chronos-team-sub">${esc(t.cohort?.competition || '')} ${esc(t.cohort?.gender || '')} · ${esc(seasonLabel(t.cohort?.season))}</div>
+          </div>
+          <span class="source-tag experimental">CHRONOS-2</span>
+        </div>
+        <div class="chronos-team-sub" style="margin-top:-6px;">Base: ${t.context_matches} jogos (até ${esc(t.last_match_date || '—')})</div>
+        ${kpiBlocks}
+      </article>
+    `;
+  }).join('');
+
+  const upcomingHtml = (cf.upcoming_matchups || []).length ? `
+    <section class="chronos-card">
+      <div class="chronos-section-head">
+        <h2>Próximos Jogos Agendados</h2>
+        <span class="source-tag experimental">${cf.upcoming_matchups.length} confrontos</span>
+      </div>
+      <div class="chronos-edge-grid">
+        ${cf.upcoming_matchups.map(u => `
+          <div class="chronos-edge-card">
+            <div class="chronos-edge-title">
+              <span>${esc(u.match_date || 'Data a definir')}</span>
+              <span class="chronos-edge-delta">Fav: ${esc(u.favorite)}</span>
+            </div>
+            <div class="chronos-edge-vals">
+              <span>${esc(u.home_team)}</span>
+              <span>${u.probabilities?.[u.home_team] ?? '—'}%</span>
+            </div>
+            <div class="chronos-edge-vals" style="margin-top:4px;color:var(--text-soft);">
+              <span>${esc(u.away_team)}</span>
+              <span>${u.probabilities?.[u.away_team] ?? '—'}%</span>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </section>
+  ` : '';
+
+  return `
+    <div class="chronos-page">
+      <section class="chronos-hero">
+        <div class="chronos-hero-top">
+          <span class="chronos-badge"><span class="chronos-badge-dot"></span> ${esc(cf.model_id || 'amazon/chronos-2')} · Execução Local</span>
+          <span class="source-tag experimental">${esc(cf.metric_class || 'EXPERIMENTAL')}</span>
+        </div>
+        <h1>Previsões & Tendências — Chronos-2</h1>
+        <p>Projeções probabilísticas zero-shot para os próximos ${cf.horizon || 3} jogos de cada equipe (mediana <code>q50</code> e intervalo preditivo de 80% <code>q10–q90</code>) calculadas localmente sobre o histórico oficial da CBV.</p>
+        <div class="chronos-meta-row">
+          <span class="chronos-meta-pill">Equipes no painel: ${pool.length} (total ${cf.teams_count})</span>
+          <span class="chronos-meta-pill">Mínimo de contexto: ${cf.min_context} jogos</span>
+          <span class="chronos-meta-pill">Atualizado: ${esc(chronosFormatDate(cf.generated_at))}</span>
+        </div>
+      </section>
+
+      <section class="chronos-card">
+        <div class="chronos-section-head">
+          <h2>Simulador de Confronto (Próximo Jogo)</h2>
+          <span class="chronos-team-sub">Comparativo Chronos-2 × Baseline L2</span>
+        </div>
+        <div class="chronos-sim-controls">
+          <div class="chronos-select-group">
+            <label for="chronos-team-a">Equipe A</label>
+            <select id="chronos-team-a" class="chronos-select">
+              ${sortedNames.map(t => `<option value="${esc(t.team)}" ${t.team === selA ? 'selected' : ''}>${esc(t.team)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="chronos-vs-pill">VS</div>
+          <div class="chronos-select-group">
+            <label for="chronos-team-b">Equipe B</label>
+            <select id="chronos-team-b" class="chronos-select">
+              ${sortedNames.map(t => `<option value="${esc(t.team)}" ${t.team === selB ? 'selected' : ''}>${esc(t.team)}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+
+        <div class="chronos-prob-box">
+          <div class="chronos-prob-labels">
+            <div class="chronos-prob-team">
+              <span class="chronos-prob-name">${esc(selA)}</span>
+              <span class="chronos-prob-pct" style="color:var(--blue);">${pctA}%</span>
+            </div>
+            <div class="chronos-prob-team right">
+              <span class="chronos-prob-name">${esc(selB)}</span>
+              <span class="chronos-prob-pct" style="color:var(--red);">${pctB}%</span>
+            </div>
+          </div>
+          <div class="chronos-prob-track" role="img" aria-label="Probabilidade prevista: ${esc(selA)} ${pctA}% contra ${esc(selB)} ${pctB}%">
+            <div class="chronos-prob-fill-a" style="width:${pctA}%;"></div>
+          </div>
+          <div class="chronos-prob-sub">
+            <span>Favorito Chronos-2: <strong>${esc(fav)}</strong></span>
+            <span>${esc(baselineText)}</span>
+          </div>
+        </div>
+
+        <div class="chronos-edge-grid">
+          ${edgeCardsHtml}
+        </div>
+      </section>
+
+      ${upcomingHtml}
+
+      <section class="chronos-card">
+        <div class="chronos-section-head">
+          <h2>Tendência Individual das Equipes (+3 Jogos)</h2>
+          <div class="chronos-toolbar">
+            <input id="chronos-search" class="chronos-input" type="search" placeholder="Filtrar equipe..." value="${esc(state.chronosQuery || '')}">
+            <select id="chronos-sort" class="chronos-select">
+              <option value="eff" ${sortBy === 'eff' ? 'selected' : ''}>Ordenar por Eficiência (EFF)</option>
+              <option value="so" ${sortBy === 'so' ? 'selected' : ''}>Ordenar por Side-Out (SO)</option>
+              <option value="bp" ${sortBy === 'bp' ? 'selected' : ''}>Ordenar por Break-Point (BP)</option>
+              <option value="name" ${sortBy === 'name' ? 'selected' : ''}>Ordenar A–Z</option>
+            </select>
+          </div>
+        </div>
+        <div class="chronos-teams-grid">
+          ${teamCardsHtml}
+        </div>
+      </section>
+
+      <div class="chronos-note">
+        <strong>Nota metodológica:</strong> As faixas exibem o intervalo de 80% (<code>q10</code> a <code>q90</code>) e a mediana (<code>q50</code>) gerados localmente pelo modelo fundacional de séries temporais <strong>Chronos-2</strong> sem mistura entre temporadas. Classificado como <strong>EXPERIMENTAL</strong> para apoio tático; o modelo oficial de referência segue sendo o <code>logistic-l2-v1</code>.
+      </div>
+    </div>
+  `;
+}
+
 function render() {
   const c = C();
   if (!c) {
-    $('#main').innerHTML = '<h1>Sem coortes disponíveis</h1>';
+    $('#main').innerHTML = '<h1>Ainda não há dados para este recorte.</h1>';
     return;
   }
 
@@ -1712,6 +2010,8 @@ function render() {
     main.innerHTML = renderAthletesPage();
   } else if (state.page === 'Análises') {
     main.innerHTML = renderAnalysesPage();
+  } else if (state.page === 'Previsões') {
+    main.innerHTML = renderPredictionsPage();
   } else if (state.page === 'Confrontos') {
     main.innerHTML = confrontation();
   } else {
@@ -1828,6 +2128,39 @@ function bindInteractions() {
       render();
     };
   });
+
+  // Chronos-2 predictions controls
+  const cTeamA = $('#chronos-team-a');
+  if (cTeamA) {
+    cTeamA.onchange = e => {
+      state.chronosTeamA = e.target.value;
+      render();
+    };
+  }
+  const cTeamB = $('#chronos-team-b');
+  if (cTeamB) {
+    cTeamB.onchange = e => {
+      state.chronosTeamB = e.target.value;
+      render();
+    };
+  }
+  const cSort = $('#chronos-sort');
+  if (cSort) {
+    cSort.onchange = e => {
+      state.chronosSort = e.target.value;
+      render();
+    };
+  }
+  const cSearch = $('#chronos-search');
+  if (cSearch) {
+    cSearch.oninput = e => {
+      state.chronosQuery = e.target.value;
+      const pos = e.target.selectionStart;
+      render();
+      const cur = $('#chronos-search');
+      if (cur) { cur.focus(); cur.setSelectionRange(pos, pos); }
+    };
+  }
 }
 
 // INITIALIZATION
@@ -1835,5 +2168,16 @@ document.addEventListener('DOMContentLoaded', () => {
   BottomSheet.init();
   CompareManager.init();
   setupGlobalSearch();
+  if (!DATA.chronos_forecasts && location.protocol !== 'file:') {
+    fetch('exports/chronos_forecasts.json')
+      .then(r => (r.ok ? r.json() : null))
+      .then(cf => {
+        if (cf) {
+          DATA.chronos_forecasts = cf;
+          if (state.page === 'Previsões') render();
+        }
+      })
+      .catch(() => {});
+  }
   render();
 });

@@ -26,6 +26,10 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+chronos = [
+    "torch>=2.0.0",
+    "chronos-forecasting>=2.0.0",
+]
 dev = [
     "pytest>=7.4.0",
 ]

@@ -171,11 +171,46 @@ def compare_cmd(
 def predict_cmd(
     team_a: str = typer.Argument(..., help="Primeira equipe do confronto"),
     team_b: str = typer.Argument(..., help="Segunda equipe do confronto"),
+    model: str = typer.Option("logistic", "--model", "-m", help="Modelo: 'logistic' (baseline) ou 'chronos2' (local)"),
+    season: Optional[str] = typer.Option(None, "--season", "-s", help="Temporada específica (ex: 2025-2026)"),
+    cross_season: bool = typer.Option(False, "--cross-season", help="Usa histórico entre temporadas (apenas chronos2)"),
 ):
     """Gera previsão tática probabilística e diretrizes pré-jogo para a Comissão Técnica."""
+    if model.casefold() in ("chronos2", "chronos-2", "chronos"):
+        from cbv.analysis.chronos_forecast import display_chronos_matchup
+
+        display_chronos_matchup(team_a, team_b, season=season, cross_season=cross_season)
+        return
+
     from cbv.analysis.predictions import display_match_prediction
 
     display_match_prediction(team_a, team_b)
+
+
+@app.command("chronos-forecast")
+def chronos_forecast_cmd(
+    team: str = typer.Argument(..., help="Nome ou sigla da equipe"),
+    horizon: int = typer.Option(3, "--horizon", "-n", min=1, max=10, help="Número de próximos jogos a prever"),
+    season: Optional[str] = typer.Option(None, "--season", "-s", help="Temporada específica (ex: 2025-2026)"),
+    cross_season: bool = typer.Option(False, "--cross-season", help="Usa histórico completo entre temporadas"),
+):
+    """Prevê tendência dos próximos jogos de uma equipe (SO%, BP%, Eficiência) rodando Chronos-2 localmente."""
+    from cbv.analysis.chronos_forecast import display_chronos_team_forecast
+
+    display_chronos_team_forecast(team, horizon=horizon, season=season, cross_season=cross_season)
+
+
+@app.command("chronos-eval")
+def chronos_eval_cmd(
+    season: Optional[str] = typer.Option(None, "--season", "-s", help="Filtrar por temporada"),
+    competition: Optional[str] = typer.Option(None, "--competition", "-c", help="Filtrar por competição"),
+    gender: Optional[str] = typer.Option(None, "--gender", "-g", help="Filtrar por gênero"),
+    record: bool = typer.Option(False, "--record", help="Registrar execução na tabela model_runs do DuckDB"),
+):
+    """Executa backtest walk-forward do Chronos-2 local nos dados históricos do DuckDB."""
+    from cbv.analysis.chronos_forecast import display_chronos_evaluation
+
+    display_chronos_evaluation(season=season, competition=competition, gender=gender, record_to_db=record)
 
 
 @app.command("sync")
