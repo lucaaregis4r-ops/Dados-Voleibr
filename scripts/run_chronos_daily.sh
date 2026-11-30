@@ -11,6 +11,12 @@ mkdir -p "$DIR/logs"
 
 echo "=== [$(date -Iseconds)] Iniciando Chronos-2 diário ==="
 
+if ! git pull --rebase --autostash origin main; then
+    echo "ERRO: conflito ao sincronizar com origin/main antes do Chronos-2; abortando."
+    git rebase --abort || true
+    exit 1
+fi
+
 "$PYTHON_BIN" "$DIR/scripts/daily_chronos.py"
 
 FILES=("exports/chronos_forecasts.json")

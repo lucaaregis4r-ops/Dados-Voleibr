@@ -17,6 +17,34 @@ from cbv.database.repository import default_repo
 
 DEFAULT_MODEL_ID = "amazon/chronos-2"
 DEFAULT_METRICS: Tuple[str, ...] = ("so", "bp", "eff")
+EXPORT_METRICS: Tuple[str, ...] = (
+    "so",
+    "bp",
+    "eff",
+    "kill",
+    "positive",
+    "excellent",
+    "pos_rec",
+    "neg_rec",
+    "trans",
+    "ace",
+    "error",
+    "rec_error",
+)
+METRIC_LABELS: Dict[str, str] = {
+    "so": "Side-Out (SO%)",
+    "bp": "Break-Point (BP%)",
+    "eff": "Eficiência Ataque (EFF%)",
+    "kill": "Attack Kill%",
+    "positive": "Recepção Positiva (%)",
+    "excellent": "Recepção Excelente (%)",
+    "pos_rec": "K1 / Passe + (Kill%)",
+    "neg_rec": "K1 / Passe − (Kill%)",
+    "trans": "K2 / Transição (Kill%)",
+    "ace": "Ace (%)",
+    "error": "Erro de Saque (%)",
+    "rec_error": "Erro de Recepção (%)",
+}
 QUANTILE_LEVELS: List[float] = [0.1, 0.5, 0.9]
 MIN_CONTEXT = 4
 
@@ -31,6 +59,9 @@ METRIC_BOUNDS: Dict[str, Tuple[float, float]] = {
     "kill": (0.0, 100.0),
     "positive": (0.0, 100.0),
     "excellent": (0.0, 100.0),
+    "ace": (0.0, 100.0),
+    "error": (0.0, 100.0),
+    "rec_error": (0.0, 100.0),
 }
 
 # Weights for converting forecasted KPI edges (so, bp, eff) into matchup win log-odds.

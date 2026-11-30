@@ -4209,6 +4209,21 @@ const CHRONOS_KPI_LABELS = {
   so: 'Side-Out (SO%)',
   bp: 'Break-Point (BP%)',
   eff: 'Eficiência Ataque (EFF%)',
+  kill: 'Attack Kill%',
+  positive: 'Recepção Positiva (%)',
+  excellent: 'Recepção Excelente (%)',
+  pos_rec: 'K1 / Passe + (Kill%)',
+  neg_rec: 'K1 / Passe − (Kill%)',
+  trans: 'K2 / Transição (Kill%)',
+  ace: 'Ace (%)',
+  error: 'Erro de Saque (%)',
+  rec_error: 'Erro de Recepção (%)',
+};
+const CHRONOS_METRIC_GROUPS = {
+  core: { label: 'Principais (SO, BP, EFF)', keys: ['so', 'bp', 'eff'] },
+  attack: { label: 'Ataque (EFF, Kill%, K1+, K1−, K2)', keys: ['eff', 'kill', 'pos_rec', 'neg_rec', 'trans'] },
+  serve_rec: { label: 'Recepção & Saque', keys: ['positive', 'excellent', 'ace', 'error', 'rec_error'] },
+  all: { label: 'Todas as variáveis (12)', keys: ['so', 'bp', 'eff', 'kill', 'positive', 'excellent', 'pos_rec', 'neg_rec', 'trans', 'ace', 'error', 'rec_error'] },
 };
 
 function chronosTeamProb(teamAObj, teamBObj) {
@@ -4236,6 +4251,12 @@ function chronosFormatDate(iso) {
   } catch (e) {
     return String(iso);
   }
+}
+
+function chronosShortDate(isoDate) {
+  if (!isoDate) return 'A definir';
+  const parts = String(isoDate).slice(0, 10).split('-');
+  return parts.length === 3 ? `${parts[2]}/${parts[1]}` : String(isoDate);
 }
 
 function chronosRangeTrackHtml(metric, step) {
@@ -4308,7 +4329,10 @@ function renderPredictionsPage() {
     ? `Baseline L2 (${c.evaluation?.model_version || 'logistic-l2-v1'}): ${(100 * (baselineMatchup.team_a === selA ? baselineMatchup.probability_a : 1 - baselineMatchup.probability_a)).toFixed(1)}% × ${(100 * (baselineMatchup.team_a === selA ? 1 - baselineMatchup.probability_a : baselineMatchup.probability_a)).toFixed(1)}%`
     : 'Baseline L2 indisponível para este recorte';
 
-  const edgeCardsHtml = ['so', 'bp', 'eff'].map(k => {
+  const groupKey = state.chronosMetricGroup && CHRONOS_METRIC_GROUPS[state.chronosMetricGroup] ? state.chronosMetricGroup : 'core';
+  const activeMetrics = CHRONOS_METRIC_GROUPS[groupKey].keys;
+
+  const edgeCardsHtml = activeMetrics.map(k => {
     const fa = objA?.forecasts?.[k]?.[0];
     const fb = objB?.forecasts?.[k]?.[0];
     if (!fa || !fb) return '';
@@ -4317,7 +4341,7 @@ function renderPredictionsPage() {
     return `
       <div class="chronos-edge-card">
         <div class="chronos-edge-title">
-          <span>${CHRONOS_KPI_LABELS[k] || k.toUpperCase()}</span>
+          <span>${esc(CHRONOS_KPI_LABELS[k] || k.toUpperCase())}</span>
           <span class="chronos-edge-delta ${diff < 0 ? 'neg' : ''}">${sign}${diff.toFixed(1)} pp</span>
         </div>
         <div class="chronos-edge-vals">
@@ -4344,15 +4368,15 @@ function renderPredictionsPage() {
     });
 
   const teamCardsHtml = filteredTeams.map(t => {
-    const kpiBlocks = ['so', 'bp', 'eff'].map(k => {
+    const kpiBlocks = activeMetrics.map(k => {
       const steps = t.forecasts?.[k] || [];
       if (!steps.length) return '';
       return `
         <div class="chronos-kpi-block">
           <div class="chronos-kpi-top">
-            <span class="chronos-kpi-label">${k.toUpperCase()}</span>
+            <span class="chronos-kpi-label">${esc(CHRONOS_KPI_LABELS[k] || k.toUpperCase())}</span>
             <div class="chronos-kpi-steps">
-              ${steps.map((s, idx) => `<span class="chronos-step-pill ${idx === 0 ? 'lead' : ''}">+${s.step}: ${s.q50.toFixed(1)}%</span>`).join('')}
+              ${steps.slice(0, 3).map((s, idx) => `<span class="chronos-step-pill ${idx === 0 ? 'lead' : ''}">+${s.step}: ${s.q50.toFixed(1)}%</span>`).join('')}
             </div>
           </div>
           ${chronosRangeTrackHtml(k, steps[0])}
@@ -4370,37 +4394,84 @@ function renderPredictionsPage() {
           <span class="source-tag experimental">CHRONOS-2</span>
         </div>
         <div class="chronos-team-sub" style="margin-top:-6px;">Base: ${t.context_matches} jogos (até ${esc(t.last_match_date || '—')})</div>
-        ${kpiBlocks}
+        ${kpiBlocks || '<p class="note">Sem amostras suficientes neste grupo de variáveis.</p>'}
       </article>
     `;
   }).join('');
 
-  const upcomingHtml = (cf.upcoming_matchups || []).length ? `
+  const allCohortUpcoming = (cf.upcoming_matchups || []).filter(u =>
+    c &&
+    u.cohort?.competition === c.competition &&
+    u.cohort?.gender === c.gender &&
+    String(u.cohort?.season || '') === String(c.season || '')
+  );
+  const calTeamFilter = state.chronosCalendarTeam || '';
+  const filteredUpcoming = allCohortUpcoming.filter(u =>
+    !calTeamFilter || u.home_team === calTeamFilter || u.away_team === calTeamFilter
+  );
+  const showAllUpcoming = Boolean(state.chronosShowAllUpcoming);
+  const visibleUpcoming = showAllUpcoming ? filteredUpcoming : filteredUpcoming.slice(0, 12);
+
+  const upcomingHtml = allCohortUpcoming.length ? `
     <section class="chronos-card">
       <div class="chronos-section-head">
-        <h2>Próximos Jogos Agendados</h2>
-        <span class="source-tag experimental">${cf.upcoming_matchups.length} confrontos</span>
+        <div>
+          <h2>Calendário & Previsões dos Próximos Jogos</h2>
+          <span class="chronos-team-sub">Previsões calculadas com o passo exato de cada equipe na agenda oficial (${allCohortUpcoming.length} jogos agendados)</span>
+        </div>
+        <div class="chronos-toolbar">
+          <select id="chronos-calendar-team" class="chronos-select" aria-label="Filtrar calendário por equipe">
+            <option value="">Todas as equipes (${allCohortUpcoming.length})</option>
+            ${sortedNames.map(t => `<option value="${esc(t.team)}" ${t.team === calTeamFilter ? 'selected' : ''}>${esc(t.team)}</option>`).join('')}
+          </select>
+        </div>
       </div>
       <div class="chronos-edge-grid">
-        ${cf.upcoming_matchups.map(u => `
+        ${visibleUpcoming.map(u => {
+          const pHome = u.probabilities?.[u.home_team] ?? 50;
+          const pAway = u.probabilities?.[u.away_team] ?? 50;
+          const kpiChips = ['so', 'bp', 'eff', 'kill'].map(k => {
+            const pair = u.expected_kpis?.[k];
+            if (!pair || (pair.home == null && pair.away == null)) return '';
+            const hStr = pair.home != null ? `${Number(pair.home).toFixed(0)}%` : '—';
+            const aStr = pair.away != null ? `${Number(pair.away).toFixed(0)}%` : '—';
+            return `<span class="chronos-step-pill">${k.toUpperCase()}: ${hStr} × ${aStr}</span>`;
+          }).filter(Boolean).join('');
+          return `
           <div class="chronos-edge-card">
             <div class="chronos-edge-title">
-              <span>${esc(u.match_date || 'Data a definir')}</span>
+              <span>${esc(chronosShortDate(u.match_date))}${u.match_time ? ` · ${esc(u.match_time)}` : ''}</span>
               <span class="chronos-edge-delta">Fav: ${esc(u.favorite)}</span>
             </div>
             <div class="chronos-edge-vals">
-              <span>${esc(u.home_team)}</span>
-              <span>${u.probabilities?.[u.home_team] ?? '—'}%</span>
+              <span>${esc(u.home_team)} <small style="font-weight:400;color:var(--text-muted);">#${u.home_step || 1}</small></span>
+              <span style="color:${pHome >= pAway ? 'var(--blue)' : 'var(--text-soft)'};">${pHome}%</span>
             </div>
             <div class="chronos-edge-vals" style="margin-top:4px;color:var(--text-soft);">
-              <span>${esc(u.away_team)}</span>
-              <span>${u.probabilities?.[u.away_team] ?? '—'}%</span>
+              <span>${esc(u.away_team)} <small style="font-weight:400;color:var(--text-muted);">#${u.away_step || 1}</small></span>
+              <span style="color:${pAway > pHome ? 'var(--blue)' : 'var(--text-soft)'};">${pAway}%</span>
             </div>
-          </div>
-        `).join('')}
+            ${kpiChips ? `<div class="chronos-kpi-steps" style="margin-top:8px;flex-wrap:wrap;">${kpiChips}</div>` : ''}
+            <div style="margin-top:8px;display:flex;justify-content:flex-end;">
+              <button type="button" class="btn-chip" data-chronos-sim-home="${esc(u.home_team)}" data-chronos-sim-away="${esc(u.away_team)}">Simular confronto</button>
+            </div>
+          </div>`;
+        }).join('')}
       </div>
+      ${filteredUpcoming.length > 12 ? `
+        <div style="margin-top:12px;text-align:center;">
+          <button type="button" id="chronos-toggle-upcoming" class="btn-chip">${showAllUpcoming ? 'Mostrar apenas os próximos 12' : `Ver todos os ${filteredUpcoming.length} jogos do calendário`}</button>
+        </div>
+      ` : ''}
     </section>
   ` : '';
+
+  const sortOptionsHtml = [
+    ...Object.entries(CHRONOS_KPI_LABELS).map(([k, lbl]) =>
+      `<option value="${k}" ${sortBy === k ? 'selected' : ''}>Ordenar por ${esc(lbl)}</option>`
+    ),
+    `<option value="name" ${sortBy === 'name' ? 'selected' : ''}>Ordenar A–Z</option>`
+  ].join('');
 
   return `
     <div class="chronos-page">
@@ -4410,18 +4481,28 @@ function renderPredictionsPage() {
           <span class="source-tag experimental">${esc(cf.metric_class || 'EXPERIMENTAL')}</span>
         </div>
         <h1>Previsões & Tendências — Chronos-2</h1>
-        <p>Projeções probabilísticas zero-shot para os próximos ${cf.horizon || 3} jogos de cada equipe (mediana <code>q50</code> e intervalo preditivo de 80% <code>q10–q90</code>) calculadas localmente sobre o histórico oficial da CBV.</p>
+        <p>Projeções probabilísticas zero-shot para os próximos ${cf.horizon || 5} jogos de cada equipe da <strong>${esc(competitionLabel(c))}</strong> (mediana <code>q50</code> e intervalo preditivo de 80% <code>q10–q90</code>), integradas ao calendário oficial da CBV.</p>
         <div class="chronos-meta-row">
           <span class="chronos-meta-pill">Equipes no painel: ${pool.length} (total ${cf.teams_count})</span>
-          <span class="chronos-meta-pill">Mínimo de contexto: ${cf.min_context} jogos</span>
+          <span class="chronos-meta-pill">Agenda futura: ${allCohortUpcoming.length} jogos</span>
+          <span class="chronos-meta-pill">Variáveis: ${Object.keys(CHRONOS_KPI_LABELS).length} KPIs</span>
           <span class="chronos-meta-pill">Atualizado: ${esc(chronosFormatDate(cf.generated_at))}</span>
         </div>
       </section>
 
-      <section class="chronos-card">
+      ${upcomingHtml}
+
+      <section class="chronos-card" id="chronos-simulator-card">
         <div class="chronos-section-head">
-          <h2>Simulador de Confronto (Próximo Jogo)</h2>
-          <span class="chronos-team-sub">Comparativo Chronos-2 × Baseline L2</span>
+          <div>
+            <h2>Simulador de Confronto (Próximo Jogo)</h2>
+            <span class="chronos-team-sub">Comparativo Chronos-2 × Baseline L2</span>
+          </div>
+          <div class="chronos-toolbar">
+            <select id="chronos-metric-group" class="chronos-select" aria-label="Selecionar variáveis exibidas">
+              ${Object.entries(CHRONOS_METRIC_GROUPS).map(([gk, gv]) => `<option value="${gk}" ${gk === groupKey ? 'selected' : ''}>${esc(gv.label)}</option>`).join('')}
+            </select>
+          </div>
         </div>
         <div class="chronos-sim-controls">
           <div class="chronos-select-group">
@@ -4464,18 +4545,13 @@ function renderPredictionsPage() {
         </div>
       </section>
 
-      ${upcomingHtml}
-
       <section class="chronos-card">
         <div class="chronos-section-head">
           <h2>Tendência Individual das Equipes (+3 Jogos)</h2>
           <div class="chronos-toolbar">
             <input id="chronos-search" class="chronos-input" type="search" placeholder="Filtrar equipe..." value="${esc(state.chronosQuery || '')}">
             <select id="chronos-sort" class="chronos-select">
-              <option value="eff" ${sortBy === 'eff' ? 'selected' : ''}>Ordenar por Eficiência (EFF)</option>
-              <option value="so" ${sortBy === 'so' ? 'selected' : ''}>Ordenar por Side-Out (SO)</option>
-              <option value="bp" ${sortBy === 'bp' ? 'selected' : ''}>Ordenar por Break-Point (BP)</option>
-              <option value="name" ${sortBy === 'name' ? 'selected' : ''}>Ordenar A–Z</option>
+              ${sortOptionsHtml}
             </select>
           </div>
         </div>
@@ -4673,6 +4749,36 @@ function bindInteractions() {
       render();
     };
   }
+  const cMetricGroup = $('#chronos-metric-group');
+  if (cMetricGroup) {
+    cMetricGroup.onchange = e => {
+      state.chronosMetricGroup = e.target.value;
+      render();
+    };
+  }
+  const cCalTeam = $('#chronos-calendar-team');
+  if (cCalTeam) {
+    cCalTeam.onchange = e => {
+      state.chronosCalendarTeam = e.target.value;
+      state.chronosShowAllUpcoming = false;
+      render();
+    };
+  }
+  const cToggleUp = $('#chronos-toggle-upcoming');
+  if (cToggleUp) {
+    cToggleUp.onclick = () => {
+      state.chronosShowAllUpcoming = !state.chronosShowAllUpcoming;
+      render();
+    };
+  }
+  document.querySelectorAll('[data-chronos-sim-home]').forEach(btn => {
+    btn.onclick = () => {
+      state.chronosTeamA = btn.dataset.chronosSimHome;
+      state.chronosTeamB = btn.dataset.chronosSimAway;
+      render();
+      $('#chronos-simulator-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+  });
   const cSort = $('#chronos-sort');
   if (cSort) {
     cSort.onchange = e => {
