@@ -1,8 +1,8 @@
 {
   "status": "HEALTHY",
-  "started_at": "2026-11-30T21:58:12.944070-03:00",
-  "finished_at": "2026-11-30T21:58:46.874702-03:00",
-  "last_full_success": "2026-11-30T21:58:46.874702-03:00",
+  "started_at": "2026-12-01T03:52:40.856709-03:00",
+  "finished_at": "2026-12-01T03:53:14.758246-03:00",
+  "last_full_success": "2026-12-01T03:53:14.758246-03:00",
   "database_match_count": 680,
   "new_matches": 0,
   "updated_matches": 0,
@@ -38,64 +38,64 @@
       "message": "Sincronizada com sucesso"
     },
     "cbs_m": {
-      "status": "PENDING",
+      "status": "HEALTHY",
       "severity": "OPTIONAL",
       "description": "CBS Masculino tournament matches",
-      "attempted": 0,
-      "successful": 0,
+      "attempted": 1,
+      "successful": 1,
       "failed": 0,
       "latest_source_date": null,
-      "message": "Aguardando execução"
+      "message": "Sincronizada"
     },
     "cbs_f": {
-      "status": "PENDING",
+      "status": "HEALTHY",
       "severity": "OPTIONAL",
       "description": "CBS Feminino tournament matches",
-      "attempted": 0,
-      "successful": 0,
+      "attempted": 1,
+      "successful": 1,
       "failed": 0,
       "latest_source_date": null,
-      "message": "Aguardando execução"
+      "message": "Sincronizada"
     },
     "scoresheets": {
       "status": "HEALTHY",
       "severity": "OPTIONAL",
       "description": "Official match scoresheets",
-      "attempted": 61,
-      "successful": 53,
+      "attempted": 680,
+      "successful": 659,
       "failed": 0,
       "latest_source_date": null,
-      "message": "53/61 registros"
+      "message": "659/680 registros"
     },
     "match_reports": {
       "status": "HEALTHY",
       "severity": "CRITICAL",
       "description": "Official technical match reports",
-      "attempted": 61,
-      "successful": 58,
+      "attempted": 680,
+      "successful": 675,
       "failed": 0,
       "latest_source_date": null,
-      "message": "58/61 registros"
+      "message": "675/680 registros"
     },
     "libero_reports": {
       "status": "HEALTHY",
       "severity": "OPTIONAL",
       "description": "Libero control sheets",
-      "attempted": 61,
-      "successful": 54,
+      "attempted": 680,
+      "successful": 416,
       "failed": 0,
       "latest_source_date": null,
-      "message": "54/61 registros"
+      "message": "416/680 registros"
     },
     "play_by_play": {
       "status": "UNAVAILABLE",
       "severity": "OPTIONAL",
       "description": "Play-by-play (sequência lance a lance)",
-      "attempted": 61,
+      "attempted": 680,
       "successful": 0,
       "failed": 0,
       "latest_source_date": null,
-      "message": "0/61 registros · Provedor bloqueou o acesso ao lance a lance"
+      "message": "0/680 registros · Provedor bloqueou o acesso ao lance a lance"
     },
     "cbi_sub16_feminino": {
       "status": "HEALTHY",
@@ -122,8 +122,8 @@
     "valid_matches": 635,
     "valid_with_warnings": 45,
     "failed": 0,
-    "rallies": 80724,
-    "high_confidence_rotations": 27256,
-    "high_confidence_lineups": 34892
+    "rallies": 81048,
+    "high_confidence_rotations": 27382,
+    "high_confidence_lineups": 34991
   }
 }
