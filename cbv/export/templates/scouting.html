@@ -650,6 +650,7 @@ if($('#team-search')){
   document.addEventListener('click',e=>{if(!e.target.closest('.global-search')){if($('#team-results'))$('#team-results').hidden=true;$('#team-search')?.setAttribute('aria-expanded','false')}});
 }
 for(const id of ['competition','gender','season']){if($('#'+id))$('#'+id).onchange=e=>chooseFilter(id,e.target.value);}
+__STANDINGS_JS__
 __ATLAS_JS__
 render();
 </script></body></html>

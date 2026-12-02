@@ -68,6 +68,28 @@ def _resolve_cohort_team(raw_name: str, cohort_teams: List[str]) -> Optional[str
     return best_team if best_score >= 0.45 else None
 
 
+def _deduplicate_finished_matches(
+    matches: List[Dict[str, Any]], records: List[Dict[str, Any]]
+) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+    """Discard duplicate CBV match IDs for the same result before model training."""
+    seen: set[tuple] = set()
+    unique: List[Dict[str, Any]] = []
+    for match in sorted(matches, key=lambda row: (str(row.get("date") or ""), int(row.get("match_id") or 0))):
+        key = (
+            match.get("competition"), match.get("category"), match.get("gender"), match.get("season"),
+            str(match.get("date") or "")[:10],
+            normalize_team_name(str(match.get("home_team") or "")).casefold(),
+            normalize_team_name(str(match.get("away_team") or "")).casefold(),
+            match.get("home_sets"), match.get("away_sets"),
+        )
+        if key in seen:
+            continue
+        seen.add(key)
+        unique.append(match)
+    ids = {match.get("match_id") for match in unique}
+    return unique, [record for record in records if record.get("match_id") in ids]
+
+
 def generate_chronos_export(
     horizon: int = DEFAULT_HORIZON,
     min_context: int = DEFAULT_MIN_TEAM_MATCHES,
@@ -75,7 +97,7 @@ def generate_chronos_export(
     include_finished: bool = False,
 ) -> Dict[str, Any]:
     """Run local Chronos-2 forecasts for active Superliga teams and calendar matchups."""
-    matches, records = _load_matches_and_records()
+    matches, records = _deduplicate_finished_matches(*_load_matches_and_records())
     with default_repo.get_connection() as conn:
         upcoming_df = conn.execute(
             """
@@ -298,10 +320,15 @@ def main() -> None:
     if docs_exports.exists():
         targets.append(docs_exports / "chronos_forecasts.json")
 
+    forecast_json = json.dumps(payload, ensure_ascii=False, indent=2, allow_nan=False)
+    forecast_js = json.dumps(payload, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+    forecast_js = forecast_js.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
     for target in targets:
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-        print(f"Exported {payload['teams_count']} teams / {payload['upcoming_count']} upcoming -> {target}")
+        target.write_text(forecast_json, encoding="utf-8")
+        js_target = target.with_suffix(".js")
+        js_target.write_text(f"window.__ATLAS_CHRONOS_FORECASTS__={forecast_js};\n", encoding="utf-8")
+        print(f"Exported {payload['teams_count']} teams / {payload['upcoming_count']} upcoming -> {target} and {js_target}")
 
 
 if __name__ == "__main__":

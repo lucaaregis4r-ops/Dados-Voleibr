@@ -6,6 +6,7 @@ from zoneinfo import ZoneInfo
 import json
 import base64
 import os
+import shutil
 from cbv.config import BASE_DIR
 from cbv.database.repository import default_repo
 from cbv.analysis.scouting import aggregate_cohort, metric_values, enrich_record, METRICS, VERSION
@@ -382,7 +383,11 @@ def build_dashboard_html(data, external_data=False):
         )
     else:
         template = template.replace('__SCOUTING_DATA__', payload)
-    return template.replace('__FONT_CSS__', ''.join(fonts)).replace('__ATLAS_CSS__', (Path(__file__).parent / 'templates/atlas.css').read_text()).replace('__ATLAS_JS__', (Path(__file__).parent / 'templates/atlas.js').read_text())
+    template_dir = Path(__file__).parent / 'templates'
+    return (template.replace('__FONT_CSS__', ''.join(fonts))
+            .replace('__ATLAS_CSS__', (template_dir / 'atlas.css').read_text())
+            .replace('__STANDINGS_JS__', (template_dir / 'superliga-standings.js').read_text())
+            .replace('__ATLAS_JS__', (template_dir / 'atlas.js').read_text()))
 
 
 def export_dashboard_html(target_file=DEFAULT_HTML_PATH, data=None):
@@ -475,7 +480,10 @@ def export_dashboard_html(target_file=DEFAULT_HTML_PATH, data=None):
         export_atlas(data, exports_dir, conn)
     dashboard_html = html.replace('src="./exports/atlas-bootstrap.js"', 'src="./atlas-bootstrap.js"') if target_file.resolve() == (exports_dir / 'dashboard.html').resolve() else html
     target_file.write_text(dashboard_html, encoding='utf-8')
+    badge_source = Path(__file__).parent / 'templates' / 'team-badges'
     if target_file.resolve() == DEFAULT_HTML_PATH.resolve():
+        badge_target = exports_dir / 'team-badges'
+        shutil.copytree(badge_source, badge_target, dirs_exist_ok=True)
         for p in (PUBLISH_DIR / 'index.html', PUBLISH_DIR / 'docs' / 'index.html'):
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_text(html, encoding='utf-8')
@@ -483,8 +491,9 @@ def export_dashboard_html(target_file=DEFAULT_HTML_PATH, data=None):
         (PUBLISH_DIR / 'docs' / '.nojekyll').touch(exist_ok=True)
         docs_exports = PUBLISH_DIR / 'docs' / 'exports'
         docs_exports.mkdir(parents=True, exist_ok=True)
-        import shutil
+        shutil.copytree(badge_source, docs_exports / 'team-badges', dirs_exist_ok=True)
         for f in list(exports_dir.glob('*.json')) + list(exports_dir.glob('atlas-bootstrap.js')):
             shutil.copy2(f, docs_exports / f.name)
+    else:
+        shutil.copytree(badge_source, target_file.parent / 'exports' / 'team-badges', dirs_exist_ok=True)
     return target_file
-

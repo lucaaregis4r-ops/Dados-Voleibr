@@ -1739,6 +1739,70 @@ function chronosCohortKey(cohort) {
   ]);
 }
 
+function renderSuperligaStandings(cohort, forecasts) {
+  const projection = SuperligaStandings.build(cohort, forecasts);
+  if (!projection) return '';
+  const {rows, horizon, completed, fiveSetRate} = projection;
+  const selected = rows.find(row => row.id === state.standingsFocusId) || rows[0];
+  state.standingsFocusId = selected.id;
+  const script = [...document.scripts].find(item => item.src.includes('atlas-bootstrap.js'));
+  const badgeBase = script
+    ? new URL('./team-badges/', script.src).href
+    : new URL('./exports/team-badges/', document.baseURI).href;
+  const badge = row => `${badgeBase}${row.id}.png`;
+  const colors = ['#2059B4','#D54535','#0F8F74','#9C59AE','#CE8B1C','#247D9C','#B34D77','#6A8A2D','#8862D3','#9D623B','#3D6A82','#677589'];
+  const colorById = new Map(rows.map((row, index) => [row.id, colors[index]]));
+  const width = 860, height = 342, left = 54, right = 26, top = 22, bottom = 39;
+  const plotW = width - left - right, plotH = height - top - bottom;
+  const x = step => left + plotW * step / horizon;
+  const y = position => top + plotH * (position - 1) / (rows.length - 1);
+  const grid = [1, 3, 5, 7, 9, 12].filter(value => value <= rows.length).map(value => `
+    <line x1="${left}" y1="${y(value)}" x2="${width-right}" y2="${y(value)}" class="standings-grid-line" />
+    <text x="${left-13}" y="${y(value)+4}" text-anchor="end" class="standings-axis-label">${value}º</text>
+  `).join('');
+  const ticks = Array.from({length: horizon + 1}, (_, step) => `
+    <text x="${x(step)}" y="${height-12}" text-anchor="middle" class="standings-axis-label">${step === 0 ? 'Hoje' : `+${step}`}</text>
+  `).join('');
+  const lines = [...rows].sort((a, b) => Number(a.id === selected.id) - Number(b.id === selected.id)).map(row => {
+    const active = row.id === selected.id;
+    const points = row.positions.map((position, step) => `${x(step)},${y(position)}`).join(' ');
+    const endX = x(horizon), endY = y(row.positions[horizon]);
+    return `<g class="standings-series ${active ? 'active' : 'muted'}" style="--series-color:${colorById.get(row.id)}">
+      <polyline points="${points}" fill="none" />
+      ${active ? `<circle cx="${endX}" cy="${endY}" r="6" /><text x="${endX-10}" y="${endY-10}" text-anchor="end" class="standings-end-label">${row.positions[horizon]}º</text>` : ''}
+      <title>${esc(row.name)}: ${row.positions[0]}º hoje, ${row.positions[horizon]}º após ${horizon} jogos</title>
+    </g>`;
+  }).join('');
+  const tableRows = rows.map(row => {
+    const current = row.positions[0], expected = row.positions[horizon];
+    const move = current - expected;
+    const moveHtml = move > 0 ? `<span class="standings-move up">▲ ${move}</span>` : move < 0 ? `<span class="standings-move down">▼ ${Math.abs(move)}</span>` : '<span class="standings-move flat">—</span>';
+    return `<tr class="${row.id === selected.id ? 'selected' : ''}">
+      <td class="standings-rank">${expected}º</td>
+      <td><button type="button" class="standings-team-button" data-standings-team="${row.id}" aria-pressed="${row.id === selected.id}"><span class="standings-swatch" style="--series-color:${colorById.get(row.id)}"></span><img src="${badge(row)}" alt="" width="34" height="34" loading="lazy"><span>${esc(row.name)}</span></button></td>
+      <td class="standings-number">${current}º</td>
+      <td class="standings-number">${row.currentPoints}</td>
+      <td class="standings-number expected">${row.expectedPoints.toFixed(1)}</td>
+      <td class="standings-number">${moveHtml}</td>
+      <td class="standings-number coverage">${row.modelGames}/${row.schedule.length}</td>
+    </tr>`;
+  }).join('');
+  const neutral = rows.filter(row => row.modelGames < row.schedule.length).length;
+  return `<section class="chronos-card standings-card" aria-labelledby="standings-title">
+    <div class="chronos-section-head standings-heading">
+      <div><span class="chronos-trend-kicker">Superliga ${cohort.gender === 'feminino' ? 'feminina' : 'masculina'} · ${esc(seasonLabel(cohort.season))}</span><h2 id="standings-title">Classificação esperada</h2><p>Posição projetada após os próximos ${horizon} jogos de cada equipe.</p></div>
+      <span class="source-tag experimental">PROJEÇÃO</span>
+    </div>
+    <div class="standings-focus"><img src="${badge(selected)}" alt="" width="36" height="36"><span><strong>${esc(selected.name)}</strong><small>${selected.positions[0]}º hoje → ${selected.positions[horizon]}º esperado</small></span></div>
+    <p class="standings-scroll-hint">Arraste o gráfico e a tabela para ver todos os jogos e pontos.</p>
+    <div class="standings-chart-wrap"><svg class="standings-chart" viewBox="0 0 ${width} ${height}" role="img" aria-label="Evolução da posição esperada das 12 equipes ao longo dos próximos ${horizon} jogos; selecione uma equipe na tabela para destacá-la">
+      ${grid}${ticks}${lines}
+    </svg></div>
+    <div class="standings-table-wrap" tabindex="0" aria-label="Tabela de classificação esperada com rolagem horizontal em telas pequenas"><table class="standings-table"><thead><tr><th>Pos. esp.</th><th>Equipe</th><th>Hoje</th><th>Pts hoje</th><th>Pts esp.</th><th>Variação</th><th>Prev.</th></tr></thead><tbody>${tableRows}</tbody></table></div>
+    <p class="standings-method">${completed} partidas únicas válidas · pontos pela regra 3–2–1–0 · desempate por vitórias e média de sets atual · chance de cinco sets estimada em ${(fiveSetRate*100).toFixed(0)}% a partir desta edição. Confrontos sem probabilidade Chronos usam 50% neutro${neutral ? ` (${neutral} equipes afetadas)` : ''}. <a href="https://cbv.com.br/volei-de-quadra/superliga-a-${cohort.gender === 'feminino' ? 'feminina' : 'masculina'}/classificacao" target="_blank" rel="noopener noreferrer">Escudos e referência: CBV</a>.</p>
+  </section>`;
+}
+
 function chronosTrendChartHtml(metric, pointsA, pointsB, teamA, teamB, horizon) {
   const chart = {
     so: { label: 'Side-Out (SO%)', min: 0, max: 100, ticks: [0, 25, 50, 75, 100] },
@@ -2194,6 +2258,7 @@ function renderPredictionsPage() {
         </div>
       </section>
 
+      ${renderSuperligaStandings((DATA.cohorts || []).find(cohort => chronosCohortKey(cohort) === selectedCohortKey), cf)}
       ${trendHtml}
       ${upcomingHtml}
 
@@ -2317,6 +2382,9 @@ function render() {
 
 // BIND INTERACTIVE ACTIONS
 function bindInteractions() {
+  document.querySelectorAll('[data-standings-team]').forEach(button => {
+    button.onclick = () => { state.standingsFocusId = button.dataset.standingsTeam; render(); };
+  });
   // Navigation tabs
   document.querySelectorAll('[data-nav]').forEach(btn => {
     btn.onclick = () => navigateTo(btn.dataset.nav);
@@ -2511,8 +2579,18 @@ document.addEventListener('DOMContentLoaded', () => {
   BottomSheet.init();
   CompareManager.init();
   setupGlobalSearch();
+  const bootstrapScript = [...document.scripts].find(script => script.src.includes('atlas-bootstrap.js'));
+  const forecastJsonUrl = bootstrapScript
+    ? new URL('./chronos_forecasts.json', bootstrapScript.src).href
+    : new URL('./exports/chronos_forecasts.json', document.baseURI).href;
+  const forecastJsUrl = bootstrapScript
+    ? new URL('./chronos_forecasts.js', bootstrapScript.src).href
+    : new URL('./exports/chronos_forecasts.js', document.baseURI).href;
+  if (!DATA.chronos_forecasts && window.__ATLAS_CHRONOS_FORECASTS__) {
+    DATA.chronos_forecasts = window.__ATLAS_CHRONOS_FORECASTS__;
+  }
   if (!DATA.chronos_forecasts && location.protocol !== 'file:') {
-    fetch('exports/chronos_forecasts.json')
+    fetch(forecastJsonUrl)
       .then(r => (r.ok ? r.json() : null))
       .then(cf => {
         if (cf) {
@@ -2521,6 +2599,15 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       })
       .catch(() => {});
+  } else if (!DATA.chronos_forecasts && location.protocol === 'file:') {
+    const forecastScript = document.createElement('script');
+    forecastScript.src = forecastJsUrl;
+    forecastScript.onload = () => {
+      if (!window.__ATLAS_CHRONOS_FORECASTS__) return;
+      DATA.chronos_forecasts = window.__ATLAS_CHRONOS_FORECASTS__;
+      if (state.page === 'Previsões') render();
+    };
+    document.head.appendChild(forecastScript);
   }
   render();
 });

@@ -2086,38 +2086,34 @@ h3 {
 
 .chronos-teams-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr));
   gap: 14px;
 }
 
 .chronos-team-card {
+  min-width: 0;
+  padding: 16px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  transition: border-color 0.15s, box-shadow 0.15s;
-}
-
-.chronos-team-card:hover {
-  border-color: var(--border-strong);
-  box-shadow: 0 6px 18px rgba(7, 26, 47, 0.08);
+  border-radius: 10px;
 }
 
 .chronos-team-head {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 10px;
+  margin-bottom: 12px;
 }
 
 .chronos-team-name {
-  font: 800 15px/1.2 var(--sans);
-  color: var(--navy);
-  text-align: left;
+  display: inline-block;
   padding: 0;
+  color: var(--navy);
+  background: transparent;
+  border: 0;
+  font: 700 15px/1.3 var(--sans);
+  text-align: left;
+  overflow-wrap: anywhere;
 }
 
 .chronos-team-name:hover {
@@ -2125,85 +2121,81 @@ h3 {
   text-decoration: underline;
 }
 
-.chronos-team-sub {
-  font: 600 11px/1.3 var(--mono);
+.chronos-team-sub,
+.chronos-team-context {
+  margin: 3px 0 0;
   color: var(--text-muted);
-  margin-top: 3px;
+  font: 400 12px/1.4 var(--sans);
 }
 
-.chronos-kpi-block {
-  border-top: 1px solid var(--surface-alt);
-  padding-top: 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+.chronos-team-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
 }
 
-.chronos-kpi-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
+.chronos-team-table-wrap:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
 }
 
-.chronos-kpi-label {
-  font: 800 11px/1 var(--mono);
+.chronos-team-table {
+  width: 100%;
+  min-width: 450px;
+  border-collapse: collapse;
+  font: 400 12px/1.35 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.chronos-team-table th,
+.chronos-team-table td {
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+  vertical-align: middle;
+}
+
+.chronos-team-table thead th {
+  color: var(--text-muted);
+  font: 600 11px/1.3 var(--sans);
+}
+
+.chronos-team-table thead th:first-child,
+.chronos-team-table tbody th {
+  text-align: left;
+}
+
+.chronos-team-table tbody th {
+  min-width: 104px;
   color: var(--text-soft);
-  text-transform: uppercase;
+  font: 600 12px/1.35 var(--sans);
 }
 
-.chronos-kpi-steps {
-  display: flex;
-  gap: 6px;
-  font: 700 11px/1 var(--mono);
-}
+.chronos-team-table tbody tr:last-child th,
+.chronos-team-table tbody tr:last-child td { border-bottom: 0; }
 
-.chronos-step-pill {
-  padding: 3px 6px;
-  border-radius: 6px;
-  background: var(--surface-alt);
+.chronos-forecast-cell strong {
+  display: block;
   color: var(--navy);
+  font: 700 13px/1.3 var(--sans);
 }
 
-.chronos-step-pill.lead {
-  background: var(--blue-soft);
-  color: var(--blue);
-}
-
-.chronos-range-row {
-  display: grid;
-  grid-template-columns: 44px 1fr 44px;
-  align-items: center;
-  gap: 8px;
-  font: 600 10.5px/1 var(--mono);
+.chronos-forecast-cell small {
+  display: block;
+  margin-top: 2px;
   color: var(--text-muted);
+  font: 400 10.5px/1.3 var(--sans);
+  white-space: nowrap;
 }
 
-.chronos-range-track {
-  position: relative;
-  height: 8px;
-  border-radius: 999px;
-  background: var(--surface-alt);
+.chronos-teams-grid .chronos-team-card:hover {
+  border-color: var(--border-strong);
 }
 
-.chronos-range-band {
-  position: absolute;
-  top: 1px;
-  height: 6px;
-  border-radius: 999px;
-  background: rgba(37, 99, 235, 0.28);
-}
-
-.chronos-range-dot {
-  position: absolute;
-  top: -1px;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--blue);
-  border: 2px solid #FFF;
-  transform: translateX(-50%);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+@media (max-width: 680px) {
+  .chronos-teams-grid { grid-template-columns: minmax(0, 1fr); }
+  .chronos-team-card { padding: 14px 12px; }
 }
 
 .chronos-note {
@@ -2223,6 +2215,12 @@ h3 {
   .chronos-vs-pill {
     justify-self: start;
   }
+}
+
+@media (max-width: 380px) {
+  .chronos-card { padding: 14px 12px; }
+  .chronos-team-card { padding: 12px 10px; }
+  .chronos-fixture-sim { padding-right: 10px; padding-left: 10px; }
 }
 
 /* PRINT & ACCESSIBILITY */
@@ -2646,6 +2644,51 @@ input { caret-color: var(--red); }
   .chronos-chart-step { font-size: 10px; }
   .chronos-trend-legend-item,
   .chronos-trend-legend-note { font-size: 11px; }
+}
+
+/* Superliga classification projection */
+.standings-card { overflow: hidden; }
+.standings-heading { align-items: start; }
+.standings-heading p { margin: 6px 0 0; color: var(--text-muted); font: 400 13px/1.45 var(--sans); }
+.standings-focus { display: flex; align-items: center; gap: 11px; margin: 4px 0 8px; }
+.standings-focus img { width: 36px; height: 36px; object-fit: contain; }
+.standings-focus span { display: grid; gap: 2px; }
+.standings-focus strong { color: var(--navy); font: 700 13px/1.3 var(--sans); }
+.standings-focus small { color: var(--text-muted); font: 500 11px/1.3 var(--sans); }
+.standings-scroll-hint { display: none; color: var(--text-muted); font: 500 11px/1.35 var(--sans); }
+.standings-chart-wrap { overflow-x: auto; margin: 0 -3px 17px; }
+.standings-chart { display: block; width: 100%; min-width: 620px; height: auto; }
+.standings-grid-line { stroke: var(--border); stroke-width: 1; stroke-dasharray: 4 4; }
+.standings-axis-label { fill: var(--text-muted); font: 500 11px var(--sans); }
+.standings-series polyline { stroke: var(--series-color); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.standings-series.muted { opacity: .24; }
+.standings-series.active polyline { stroke-width: 4; }
+.standings-series circle { fill: var(--series-color); stroke: var(--surface); stroke-width: 2; }
+.standings-end-label { fill: var(--series-color); font: 800 12px var(--sans); }
+.standings-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+.standings-table { width: 100%; min-width: 725px; border-collapse: collapse; font: 500 12px/1.35 var(--sans); }
+.standings-table th { background: var(--surface-alt); color: var(--text-muted); font: 700 10px/1.2 var(--sans); letter-spacing: .04em; text-align: right; text-transform: uppercase; white-space: nowrap; }
+.standings-table th:nth-child(2) { text-align: left; }
+.standings-table td, .standings-table th { padding: 9px 11px; border-bottom: 1px solid var(--border); }
+.standings-table tr:last-child td { border-bottom: 0; }
+.standings-table tbody tr:hover, .standings-table tbody tr.selected { background: var(--primary-soft); }
+.standings-rank { width: 55px; color: var(--navy); font: 800 16px/1.2 var(--cond); text-align: right; }
+.standings-number { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.standings-number.expected { color: var(--navy); font-weight: 800; }
+.standings-number.coverage { color: var(--text-muted); }
+.standings-team-button { display: flex; align-items: center; gap: 9px; width: 100%; padding: 0; border: 0; background: none; color: var(--text); font: 700 12px/1.3 var(--sans); text-align: left; cursor: pointer; }
+.standings-team-button:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
+.standings-team-button img { flex: none; width: 34px; height: 34px; object-fit: contain; }
+.standings-swatch { flex: none; width: 4px; height: 27px; border-radius: 5px; background: var(--series-color); }
+.standings-move.up { color: var(--success); font-weight: 800; }
+.standings-move.down { color: var(--danger); font-weight: 800; }
+.standings-move.flat { color: var(--text-muted); }
+.standings-method { margin: 11px 0 0; color: var(--text-muted); font: 400 11px/1.55 var(--sans); }
+.standings-method a { color: var(--blue); text-decoration: underline; }
+@media (max-width: 760px) {
+  .standings-card { padding: 16px 12px; }
+  .standings-table td, .standings-table th { padding: 8px 9px; }
+  .standings-scroll-hint { display: block; margin: 5px 0 7px; }
 }
 
 </style></head>
@@ -3081,6 +3124,164 @@ if($('#team-search')){
   document.addEventListener('click',e=>{if(!e.target.closest('.global-search')){if($('#team-results'))$('#team-results').hidden=true;$('#team-search')?.setAttribute('aria-expanded','false')}});
 }
 for(const id of ['competition','gender','season']){if($('#'+id))$('#'+id).onchange=e=>chooseFilter(id,e.target.value);}
+// Official 2026/27 club names and badge IDs from the CBV classification pages.
+// The badge files are local copies of assets.volleystation.com/website/teams/{id}/badge.png.
+const SuperligaStandings = (() => {
+  const clubs = {
+    feminino: [
+      ['2253032', 'SESC RJ Flamengo', 'SESC'],
+      ['2253036', 'Dentil Praia Clube', 'DENTIL'],
+      ['2253037', 'Sesi Vôlei Bauru', 'SESI'],
+      ['2253028', 'Gerdau Minas', 'GERDAU'],
+      ['2253029', 'Osasco São Cristóvão Saúde', 'OSASCO'],
+      ['2253030', 'Brusque Vôlei', 'BRUSQUE'],
+      ['2253034', 'E.C. Pinheiros', 'PINHEIROS'],
+      ['2253035', 'Batavo Mackenzie', 'MACKENZIE'],
+      ['2258076', 'Fluminense F.C.', 'FLUMINENSE'],
+      ['2253026', 'Paulistano Barueri', 'BARUERI'],
+      ['2253033', 'Sancor Seguros Vôlei', 'SANCOR'],
+      ['2253027', 'Brasília Vôlei / BRB', 'BRASILIA'],
+    ],
+    masculino: [
+      ['2253014', 'Vôlei Renata', 'RENATA'],
+      ['2253015', 'Sada Cruzeiro Vôlei', 'SADA'],
+      ['2253017', 'Itambé Minas', 'ITAMBE'],
+      ['2253022', 'Sesi Bauru', 'SESI'],
+      ['2253016', 'Praia Clube Uberlândia Vôlei', 'PRAIA CLUBE'],
+      ['2253020', 'Suzano Vôlei', 'SUZANO'],
+      ['2253023', 'Viapol Vôlei São José', 'VIAPOL'],
+      ['2253705', 'Montes Claros Vôlei', 'MONTES CLAROS'],
+      ['2253018', 'Azulim / Sicoob Monte Carmelo', 'AZULIM'],
+      ['2253025', 'Norde Vôlei', 'NORDE'],
+      ['2253021', 'SIL Vôlei Guarulhos', 'GUARULHOS'],
+      ['2253024', 'Saneago Goiás Vôlei', 'SANEAGO'],
+    ],
+  };
+
+  function normalize(value) {
+    return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
+  }
+
+  function clubId(name, gender) {
+    const value = normalize(name);
+    const row = (clubs[gender] || []).find(club => value.includes(club[2]));
+    return row ? row[0] : null;
+  }
+
+  function dateBrt(iso) {
+    const date = new Date(iso || Date.now());
+    if (Number.isNaN(date.getTime())) return '';
+    return new Intl.DateTimeFormat('sv-SE', {timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit'}).format(date);
+  }
+
+  function rank(rows, pointsKey, winsKey, rankKey) {
+    rows.sort((a, b) => b[pointsKey] - a[pointsKey] || b[winsKey] - a[winsKey] || b.setAverage - a.setAverage || b.setDiff - a.setDiff || a.name.localeCompare(b.name, 'pt-BR'));
+    rows.forEach((row, index) => { row[rankKey] = index + 1; });
+  }
+
+  function build(cohort, forecasts, options = {}) {
+    if (!cohort || cohort.competition !== 'SUPERLIGA' || cohort.category !== 'A' || cohort.season !== '2026-2027') return null;
+    const roster = clubs[cohort.gender];
+    if (!roster) return null;
+    const horizon = Math.max(1, Math.min(5, Number(forecasts?.horizon) || 5));
+    const rows = roster.map(([id, name]) => ({id, name, currentPoints: 0, currentWins: 0, setsFor: 0, setsAgainst: 0, setDiff: 0, played: 0, schedule: [], positions: [], modelGames: 0}));
+    const byId = new Map(rows.map(row => [row.id, row]));
+    const seenResults = new Set();
+    const completedIds = new Set();
+    const completedFixtures = new Set();
+    let completed = 0;
+    let fiveSet = 0;
+
+    for (const match of cohort.matches || []) {
+      if (match.validation_status !== 'VALID' || match.home_sets == null || match.away_sets == null || match.home_sets === match.away_sets) continue;
+      const homeId = clubId(match.home_team, cohort.gender);
+      const awayId = clubId(match.away_team, cohort.gender);
+      if (!homeId || !awayId || homeId === awayId) continue;
+      const date = String(match.date || '').slice(0, 10);
+      const fixtureKey = `${date}|${homeId}|${awayId}`;
+      const resultKey = `${fixtureKey}|${match.home_sets}|${match.away_sets}`;
+      completedIds.add(String(match.match_id));
+      completedFixtures.add(fixtureKey);
+      if (seenResults.has(resultKey)) continue;
+      seenResults.add(resultKey);
+      const home = byId.get(homeId), away = byId.get(awayId);
+      const homeWin = match.home_sets > match.away_sets;
+      const close = Math.min(match.home_sets, match.away_sets) === 2;
+      home.currentPoints += homeWin ? (close ? 2 : 3) : (close ? 1 : 0);
+      away.currentPoints += homeWin ? (close ? 1 : 0) : (close ? 2 : 3);
+      home.currentWins += Number(homeWin);
+      away.currentWins += Number(!homeWin);
+      home.setDiff += match.home_sets - match.away_sets;
+      away.setDiff += match.away_sets - match.home_sets;
+      home.setsFor += match.home_sets;
+      home.setsAgainst += match.away_sets;
+      away.setsFor += match.away_sets;
+      away.setsAgainst += match.home_sets;
+      home.played += 1;
+      away.played += 1;
+      completed += 1;
+      fiveSet += Number(close);
+    }
+
+    const fiveSetRate = completed ? fiveSet / completed : 0.25;
+    const forecastById = new Map();
+    const forecastByFixture = new Map();
+    for (const match of forecasts?.upcoming_matchups || []) {
+      const scope = match.cohort || {};
+      if (scope.competition !== cohort.competition || scope.category !== cohort.category || scope.gender !== cohort.gender || scope.season !== cohort.season) continue;
+      const homeId = clubId(match.home_team, cohort.gender), awayId = clubId(match.away_team, cohort.gender);
+      if (!homeId || !awayId) continue;
+      const p = Number(match.probabilities?.[match.home_team]);
+      if (!Number.isFinite(p) || p < 0 || p > 100) continue;
+      const item = {p: p / 100, homeStep: Number(match.home_step), awayStep: Number(match.away_step)};
+      forecastById.set(String(match.match_id), item);
+      forecastByFixture.set(`${match.match_date}|${homeId}|${awayId}`, item);
+    }
+
+    const asOf = options.asOf || dateBrt(forecasts?.generated_at);
+    const seenFixtures = new Set();
+    for (const match of cohort.upcoming || []) {
+      const date = String(match.match_date || '').slice(0, 10);
+      const homeId = clubId(match.home_team, cohort.gender), awayId = clubId(match.away_team, cohort.gender);
+      if (!date || date < asOf || !homeId || !awayId || homeId === awayId) continue;
+      const fixtureKey = `${date}|${homeId}|${awayId}`;
+      if (completedIds.has(String(match.match_id)) || completedFixtures.has(fixtureKey) || seenFixtures.has(fixtureKey)) continue;
+      seenFixtures.add(fixtureKey);
+      const forecast = forecastById.get(String(match.match_id)) || forecastByFixture.get(fixtureKey);
+      const p = forecast ? forecast.p : 0.5;
+      const sortKey = `${date}|${String(match.match_time || '')}|${String(match.match_id || '')}`;
+      // A five-set result gives two points to the winner and one to the loser.
+      // Its observed cohort frequency is used for both possible winners.
+      byId.get(homeId).schedule.push({sortKey, probability: p, expectedPoints: fiveSetRate + (3 - 2 * fiveSetRate) * p, modeled: Boolean(forecast)});
+      byId.get(awayId).schedule.push({sortKey, probability: 1 - p, expectedPoints: fiveSetRate + (3 - 2 * fiveSetRate) * (1 - p), modeled: Boolean(forecast)});
+    }
+
+    rows.forEach(row => {
+      row.schedule.sort((a, b) => a.sortKey.localeCompare(b.sortKey));
+      row.schedule = row.schedule.slice(0, horizon);
+      row.modelGames = row.schedule.filter(game => game.modeled).length;
+    });
+    for (let step = 0; step <= horizon; step += 1) {
+      const snapshot = rows.map(row => ({
+        id: row.id, name: row.name, setDiff: row.setDiff,
+        setAverage: row.setsAgainst ? row.setsFor / row.setsAgainst : (row.setsFor ? Number.POSITIVE_INFINITY : 0),
+        points: row.currentPoints + row.schedule.slice(0, step).reduce((sum, game) => sum + game.expectedPoints, 0),
+        wins: row.currentWins + row.schedule.slice(0, step).reduce((sum, game) => sum + game.probability, 0),
+      }));
+      rank(snapshot, 'points', 'wins', 'position');
+      for (const item of snapshot) {
+        const row = byId.get(item.id);
+        row.positions.push(item.position);
+        if (step === horizon) row.expectedPoints = item.points;
+      }
+    }
+    rows.sort((a, b) => a.positions[horizon] - b.positions[horizon]);
+    return {rows, horizon, completed, fiveSetRate, asOf, modeledGames: rows.reduce((sum, row) => sum + row.modelGames, 0) / 2};
+  }
+
+  return {build, clubId, clubs};
+})();
+
 // Atlas do Vôlei — Mobile-First Statistical Atlas & Scouting Engine
 'use strict';
 
@@ -4822,6 +5023,70 @@ function chronosCohortKey(cohort) {
   ]);
 }
 
+function renderSuperligaStandings(cohort, forecasts) {
+  const projection = SuperligaStandings.build(cohort, forecasts);
+  if (!projection) return '';
+  const {rows, horizon, completed, fiveSetRate} = projection;
+  const selected = rows.find(row => row.id === state.standingsFocusId) || rows[0];
+  state.standingsFocusId = selected.id;
+  const script = [...document.scripts].find(item => item.src.includes('atlas-bootstrap.js'));
+  const badgeBase = script
+    ? new URL('./team-badges/', script.src).href
+    : new URL('./exports/team-badges/', document.baseURI).href;
+  const badge = row => `${badgeBase}${row.id}.png`;
+  const colors = ['#2059B4','#D54535','#0F8F74','#9C59AE','#CE8B1C','#247D9C','#B34D77','#6A8A2D','#8862D3','#9D623B','#3D6A82','#677589'];
+  const colorById = new Map(rows.map((row, index) => [row.id, colors[index]]));
+  const width = 860, height = 342, left = 54, right = 26, top = 22, bottom = 39;
+  const plotW = width - left - right, plotH = height - top - bottom;
+  const x = step => left + plotW * step / horizon;
+  const y = position => top + plotH * (position - 1) / (rows.length - 1);
+  const grid = [1, 3, 5, 7, 9, 12].filter(value => value <= rows.length).map(value => `
+    <line x1="${left}" y1="${y(value)}" x2="${width-right}" y2="${y(value)}" class="standings-grid-line" />
+    <text x="${left-13}" y="${y(value)+4}" text-anchor="end" class="standings-axis-label">${value}º</text>
+  `).join('');
+  const ticks = Array.from({length: horizon + 1}, (_, step) => `
+    <text x="${x(step)}" y="${height-12}" text-anchor="middle" class="standings-axis-label">${step === 0 ? 'Hoje' : `+${step}`}</text>
+  `).join('');
+  const lines = [...rows].sort((a, b) => Number(a.id === selected.id) - Number(b.id === selected.id)).map(row => {
+    const active = row.id === selected.id;
+    const points = row.positions.map((position, step) => `${x(step)},${y(position)}`).join(' ');
+    const endX = x(horizon), endY = y(row.positions[horizon]);
+    return `<g class="standings-series ${active ? 'active' : 'muted'}" style="--series-color:${colorById.get(row.id)}">
+      <polyline points="${points}" fill="none" />
+      ${active ? `<circle cx="${endX}" cy="${endY}" r="6" /><text x="${endX-10}" y="${endY-10}" text-anchor="end" class="standings-end-label">${row.positions[horizon]}º</text>` : ''}
+      <title>${esc(row.name)}: ${row.positions[0]}º hoje, ${row.positions[horizon]}º após ${horizon} jogos</title>
+    </g>`;
+  }).join('');
+  const tableRows = rows.map(row => {
+    const current = row.positions[0], expected = row.positions[horizon];
+    const move = current - expected;
+    const moveHtml = move > 0 ? `<span class="standings-move up">▲ ${move}</span>` : move < 0 ? `<span class="standings-move down">▼ ${Math.abs(move)}</span>` : '<span class="standings-move flat">—</span>';
+    return `<tr class="${row.id === selected.id ? 'selected' : ''}">
+      <td class="standings-rank">${expected}º</td>
+      <td><button type="button" class="standings-team-button" data-standings-team="${row.id}" aria-pressed="${row.id === selected.id}"><span class="standings-swatch" style="--series-color:${colorById.get(row.id)}"></span><img src="${badge(row)}" alt="" width="34" height="34" loading="lazy"><span>${esc(row.name)}</span></button></td>
+      <td class="standings-number">${current}º</td>
+      <td class="standings-number">${row.currentPoints}</td>
+      <td class="standings-number expected">${row.expectedPoints.toFixed(1)}</td>
+      <td class="standings-number">${moveHtml}</td>
+      <td class="standings-number coverage">${row.modelGames}/${row.schedule.length}</td>
+    </tr>`;
+  }).join('');
+  const neutral = rows.filter(row => row.modelGames < row.schedule.length).length;
+  return `<section class="chronos-card standings-card" aria-labelledby="standings-title">
+    <div class="chronos-section-head standings-heading">
+      <div><span class="chronos-trend-kicker">Superliga ${cohort.gender === 'feminino' ? 'feminina' : 'masculina'} · ${esc(seasonLabel(cohort.season))}</span><h2 id="standings-title">Classificação esperada</h2><p>Posição projetada após os próximos ${horizon} jogos de cada equipe.</p></div>
+      <span class="source-tag experimental">PROJEÇÃO</span>
+    </div>
+    <div class="standings-focus"><img src="${badge(selected)}" alt="" width="36" height="36"><span><strong>${esc(selected.name)}</strong><small>${selected.positions[0]}º hoje → ${selected.positions[horizon]}º esperado</small></span></div>
+    <p class="standings-scroll-hint">Arraste o gráfico e a tabela para ver todos os jogos e pontos.</p>
+    <div class="standings-chart-wrap"><svg class="standings-chart" viewBox="0 0 ${width} ${height}" role="img" aria-label="Evolução da posição esperada das 12 equipes ao longo dos próximos ${horizon} jogos; selecione uma equipe na tabela para destacá-la">
+      ${grid}${ticks}${lines}
+    </svg></div>
+    <div class="standings-table-wrap" tabindex="0" aria-label="Tabela de classificação esperada com rolagem horizontal em telas pequenas"><table class="standings-table"><thead><tr><th>Pos. esp.</th><th>Equipe</th><th>Hoje</th><th>Pts hoje</th><th>Pts esp.</th><th>Variação</th><th>Prev.</th></tr></thead><tbody>${tableRows}</tbody></table></div>
+    <p class="standings-method">${completed} partidas únicas válidas · pontos pela regra 3–2–1–0 · desempate por vitórias e média de sets atual · chance de cinco sets estimada em ${(fiveSetRate*100).toFixed(0)}% a partir desta edição. Confrontos sem probabilidade Chronos usam 50% neutro${neutral ? ` (${neutral} equipes afetadas)` : ''}. <a href="https://cbv.com.br/volei-de-quadra/superliga-a-${cohort.gender === 'feminino' ? 'feminina' : 'masculina'}/classificacao" target="_blank" rel="noopener noreferrer">Escudos e referência: CBV</a>.</p>
+  </section>`;
+}
+
 function chronosTrendChartHtml(metric, pointsA, pointsB, teamA, teamB, horizon) {
   const chart = {
     so: { label: 'Side-Out (SO%)', min: 0, max: 100, ticks: [0, 25, 50, 75, 100] },
@@ -5277,6 +5542,7 @@ function renderPredictionsPage() {
         </div>
       </section>
 
+      ${renderSuperligaStandings((DATA.cohorts || []).find(cohort => chronosCohortKey(cohort) === selectedCohortKey), cf)}
       ${trendHtml}
       ${upcomingHtml}
 
@@ -5400,6 +5666,9 @@ function render() {
 
 // BIND INTERACTIVE ACTIONS
 function bindInteractions() {
+  document.querySelectorAll('[data-standings-team]').forEach(button => {
+    button.onclick = () => { state.standingsFocusId = button.dataset.standingsTeam; render(); };
+  });
   // Navigation tabs
   document.querySelectorAll('[data-nav]').forEach(btn => {
     btn.onclick = () => navigateTo(btn.dataset.nav);
@@ -5594,8 +5863,18 @@ document.addEventListener('DOMContentLoaded', () => {
   BottomSheet.init();
   CompareManager.init();
   setupGlobalSearch();
+  const bootstrapScript = [...document.scripts].find(script => script.src.includes('atlas-bootstrap.js'));
+  const forecastJsonUrl = bootstrapScript
+    ? new URL('./chronos_forecasts.json', bootstrapScript.src).href
+    : new URL('./exports/chronos_forecasts.json', document.baseURI).href;
+  const forecastJsUrl = bootstrapScript
+    ? new URL('./chronos_forecasts.js', bootstrapScript.src).href
+    : new URL('./exports/chronos_forecasts.js', document.baseURI).href;
+  if (!DATA.chronos_forecasts && window.__ATLAS_CHRONOS_FORECASTS__) {
+    DATA.chronos_forecasts = window.__ATLAS_CHRONOS_FORECASTS__;
+  }
   if (!DATA.chronos_forecasts && location.protocol !== 'file:') {
-    fetch('exports/chronos_forecasts.json')
+    fetch(forecastJsonUrl)
       .then(r => (r.ok ? r.json() : null))
       .then(cf => {
         if (cf) {
@@ -5604,9 +5883,17 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       })
       .catch(() => {});
+  } else if (!DATA.chronos_forecasts && location.protocol === 'file:') {
+    const forecastScript = document.createElement('script');
+    forecastScript.src = forecastJsUrl;
+    forecastScript.onload = () => {
+      if (!window.__ATLAS_CHRONOS_FORECASTS__) return;
+      DATA.chronos_forecasts = window.__ATLAS_CHRONOS_FORECASTS__;
+      if (state.page === 'Previsões') render();
+    };
+    document.head.appendChild(forecastScript);
   }
   render();
 });
 
-render();
 </script></body></html>

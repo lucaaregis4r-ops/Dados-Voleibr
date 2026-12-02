@@ -19,9 +19,9 @@ fi
 
 "$PYTHON_BIN" "$DIR/scripts/daily_chronos.py"
 
-FILES=("exports/chronos_forecasts.json")
+FILES=("exports/chronos_forecasts.json" "exports/chronos_forecasts.js")
 if [ -f "$DIR/docs/exports/chronos_forecasts.json" ]; then
-    FILES+=("docs/exports/chronos_forecasts.json")
+    FILES+=("docs/exports/chronos_forecasts.json" "docs/exports/chronos_forecasts.js")
 fi
 
 git add "${FILES[@]}"

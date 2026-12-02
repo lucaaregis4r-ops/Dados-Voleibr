@@ -1868,38 +1868,34 @@ h3 {
 
 .chronos-teams-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr));
   gap: 14px;
 }
 
 .chronos-team-card {
+  min-width: 0;
+  padding: 16px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  transition: border-color 0.15s, box-shadow 0.15s;
-}
-
-.chronos-team-card:hover {
-  border-color: var(--border-strong);
-  box-shadow: 0 6px 18px rgba(7, 26, 47, 0.08);
+  border-radius: 10px;
 }
 
 .chronos-team-head {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 10px;
+  margin-bottom: 12px;
 }
 
 .chronos-team-name {
-  font: 800 15px/1.2 var(--sans);
-  color: var(--navy);
-  text-align: left;
+  display: inline-block;
   padding: 0;
+  color: var(--navy);
+  background: transparent;
+  border: 0;
+  font: 700 15px/1.3 var(--sans);
+  text-align: left;
+  overflow-wrap: anywhere;
 }
 
 .chronos-team-name:hover {
@@ -1907,85 +1903,81 @@ h3 {
   text-decoration: underline;
 }
 
-.chronos-team-sub {
-  font: 600 11px/1.3 var(--mono);
+.chronos-team-sub,
+.chronos-team-context {
+  margin: 3px 0 0;
   color: var(--text-muted);
-  margin-top: 3px;
+  font: 400 12px/1.4 var(--sans);
 }
 
-.chronos-kpi-block {
-  border-top: 1px solid var(--surface-alt);
-  padding-top: 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+.chronos-team-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
 }
 
-.chronos-kpi-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
+.chronos-team-table-wrap:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
 }
 
-.chronos-kpi-label {
-  font: 800 11px/1 var(--mono);
+.chronos-team-table {
+  width: 100%;
+  min-width: 450px;
+  border-collapse: collapse;
+  font: 400 12px/1.35 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.chronos-team-table th,
+.chronos-team-table td {
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+  vertical-align: middle;
+}
+
+.chronos-team-table thead th {
+  color: var(--text-muted);
+  font: 600 11px/1.3 var(--sans);
+}
+
+.chronos-team-table thead th:first-child,
+.chronos-team-table tbody th {
+  text-align: left;
+}
+
+.chronos-team-table tbody th {
+  min-width: 104px;
   color: var(--text-soft);
-  text-transform: uppercase;
+  font: 600 12px/1.35 var(--sans);
 }
 
-.chronos-kpi-steps {
-  display: flex;
-  gap: 6px;
-  font: 700 11px/1 var(--mono);
-}
+.chronos-team-table tbody tr:last-child th,
+.chronos-team-table tbody tr:last-child td { border-bottom: 0; }
 
-.chronos-step-pill {
-  padding: 3px 6px;
-  border-radius: 6px;
-  background: var(--surface-alt);
+.chronos-forecast-cell strong {
+  display: block;
   color: var(--navy);
+  font: 700 13px/1.3 var(--sans);
 }
 
-.chronos-step-pill.lead {
-  background: var(--blue-soft);
-  color: var(--blue);
-}
-
-.chronos-range-row {
-  display: grid;
-  grid-template-columns: 44px 1fr 44px;
-  align-items: center;
-  gap: 8px;
-  font: 600 10.5px/1 var(--mono);
+.chronos-forecast-cell small {
+  display: block;
+  margin-top: 2px;
   color: var(--text-muted);
+  font: 400 10.5px/1.3 var(--sans);
+  white-space: nowrap;
 }
 
-.chronos-range-track {
-  position: relative;
-  height: 8px;
-  border-radius: 999px;
-  background: var(--surface-alt);
+.chronos-teams-grid .chronos-team-card:hover {
+  border-color: var(--border-strong);
 }
 
-.chronos-range-band {
-  position: absolute;
-  top: 1px;
-  height: 6px;
-  border-radius: 999px;
-  background: rgba(37, 99, 235, 0.28);
-}
-
-.chronos-range-dot {
-  position: absolute;
-  top: -1px;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--blue);
-  border: 2px solid #FFF;
-  transform: translateX(-50%);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+@media (max-width: 680px) {
+  .chronos-teams-grid { grid-template-columns: minmax(0, 1fr); }
+  .chronos-team-card { padding: 14px 12px; }
 }
 
 .chronos-note {
@@ -2005,6 +1997,12 @@ h3 {
   .chronos-vs-pill {
     justify-self: start;
   }
+}
+
+@media (max-width: 380px) {
+  .chronos-card { padding: 14px 12px; }
+  .chronos-team-card { padding: 12px 10px; }
+  .chronos-fixture-sim { padding-right: 10px; padding-left: 10px; }
 }
 
 /* PRINT & ACCESSIBILITY */
@@ -2428,4 +2426,49 @@ input { caret-color: var(--red); }
   .chronos-chart-step { font-size: 10px; }
   .chronos-trend-legend-item,
   .chronos-trend-legend-note { font-size: 11px; }
+}
+
+/* Superliga classification projection */
+.standings-card { overflow: hidden; }
+.standings-heading { align-items: start; }
+.standings-heading p { margin: 6px 0 0; color: var(--text-muted); font: 400 13px/1.45 var(--sans); }
+.standings-focus { display: flex; align-items: center; gap: 11px; margin: 4px 0 8px; }
+.standings-focus img { width: 36px; height: 36px; object-fit: contain; }
+.standings-focus span { display: grid; gap: 2px; }
+.standings-focus strong { color: var(--navy); font: 700 13px/1.3 var(--sans); }
+.standings-focus small { color: var(--text-muted); font: 500 11px/1.3 var(--sans); }
+.standings-scroll-hint { display: none; color: var(--text-muted); font: 500 11px/1.35 var(--sans); }
+.standings-chart-wrap { overflow-x: auto; margin: 0 -3px 17px; }
+.standings-chart { display: block; width: 100%; min-width: 620px; height: auto; }
+.standings-grid-line { stroke: var(--border); stroke-width: 1; stroke-dasharray: 4 4; }
+.standings-axis-label { fill: var(--text-muted); font: 500 11px var(--sans); }
+.standings-series polyline { stroke: var(--series-color); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.standings-series.muted { opacity: .24; }
+.standings-series.active polyline { stroke-width: 4; }
+.standings-series circle { fill: var(--series-color); stroke: var(--surface); stroke-width: 2; }
+.standings-end-label { fill: var(--series-color); font: 800 12px var(--sans); }
+.standings-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+.standings-table { width: 100%; min-width: 725px; border-collapse: collapse; font: 500 12px/1.35 var(--sans); }
+.standings-table th { background: var(--surface-alt); color: var(--text-muted); font: 700 10px/1.2 var(--sans); letter-spacing: .04em; text-align: right; text-transform: uppercase; white-space: nowrap; }
+.standings-table th:nth-child(2) { text-align: left; }
+.standings-table td, .standings-table th { padding: 9px 11px; border-bottom: 1px solid var(--border); }
+.standings-table tr:last-child td { border-bottom: 0; }
+.standings-table tbody tr:hover, .standings-table tbody tr.selected { background: var(--primary-soft); }
+.standings-rank { width: 55px; color: var(--navy); font: 800 16px/1.2 var(--cond); text-align: right; }
+.standings-number { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.standings-number.expected { color: var(--navy); font-weight: 800; }
+.standings-number.coverage { color: var(--text-muted); }
+.standings-team-button { display: flex; align-items: center; gap: 9px; width: 100%; padding: 0; border: 0; background: none; color: var(--text); font: 700 12px/1.3 var(--sans); text-align: left; cursor: pointer; }
+.standings-team-button:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
+.standings-team-button img { flex: none; width: 34px; height: 34px; object-fit: contain; }
+.standings-swatch { flex: none; width: 4px; height: 27px; border-radius: 5px; background: var(--series-color); }
+.standings-move.up { color: var(--success); font-weight: 800; }
+.standings-move.down { color: var(--danger); font-weight: 800; }
+.standings-move.flat { color: var(--text-muted); }
+.standings-method { margin: 11px 0 0; color: var(--text-muted); font: 400 11px/1.55 var(--sans); }
+.standings-method a { color: var(--blue); text-decoration: underline; }
+@media (max-width: 760px) {
+  .standings-card { padding: 16px 12px; }
+  .standings-table td, .standings-table th { padding: 8px 9px; }
+  .standings-scroll-hint { display: block; margin: 5px 0 7px; }
 }
