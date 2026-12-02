@@ -8700,6 +8700,21 @@
     "season": "2026-2027"
   },
   {
+    "match_id": 2584901,
+    "date": "2026-12-01T00:00:00",
+    "time_str": "20:32",
+    "competition": "SUPERLIGA",
+    "category": "A",
+    "gender": "masculino",
+    "home_team": "SADA CRUZEIRO VOLEI",
+    "away_team": "SESI VÔLEI BAURU",
+    "home_sets": 0,
+    "away_sets": 3,
+    "validation_status": "VALID",
+    "created_at": "2026-12-02T15:20:33.124120",
+    "season": "2026-2027"
+  },
+  {
     "match_id": 2584917,
     "date": "2026-11-25T00:00:00",
     "time_str": "18:39",
@@ -9297,6 +9312,21 @@
     "away_sets": 3,
     "validation_status": "VALID",
     "created_at": "2026-11-26T02:51:26.601927",
+    "season": "2026-2027"
+  },
+  {
+    "match_id": 2585033,
+    "date": "2026-12-01T00:00:00",
+    "time_str": "18:30",
+    "competition": "SUPERLIGA",
+    "category": "A",
+    "gender": "feminino",
+    "home_team": "ABEL MODA BRUSQUE VÔLEI",
+    "away_team": "SANCOR SEGUROS VÔLEI",
+    "home_sets": 0,
+    "away_sets": 3,
+    "validation_status": "VALID",
+    "created_at": "2026-12-02T15:20:35.059340",
     "season": "2026-2027"
   },
   {
