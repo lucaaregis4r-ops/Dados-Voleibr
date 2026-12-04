@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T06:02:59.975742+00:00",
+  "generated_at": "2026-12-04T06:03:42.271567+00:00",
   "model_version": "chronos-2-local-v2",
   "model_id": "amazon/chronos-2",
   "metric_class": "EXPERIMENTAL",
@@ -58,7 +58,7 @@
     }
   ],
   "teams_count": 23,
-  "upcoming_count": 161,
+  "upcoming_count": 159,
   "teams": [
     {
       "team": "ABEL MODA BRUSQUE VÔLEI",
@@ -6273,8 +6273,8 @@
         "gender": "masculino",
         "season": "2026-2027"
       },
-      "context_matches": 6,
-      "last_match_date": "2026-11-27",
+      "context_matches": 7,
+      "last_match_date": "2026-12-02",
       "forecasts": {
         "so": [
           {
@@ -7733,8 +7733,8 @@
         "gender": "masculino",
         "season": "2026-2027"
       },
-      "context_matches": 6,
-      "last_match_date": "2026-11-27",
+      "context_matches": 7,
+      "last_match_date": "2026-12-02",
       "forecasts": {
         "so": [
           {
@@ -8458,90 +8458,6 @@
   ],
   "upcoming_matchups": [
     {
-      "match_id": 2584902,
-      "match_date": "2026-12-03",
-      "match_time": "01:00",
-      "home_team": "SANEAGO GOIÁS VÔLEI",
-      "away_team": "VIAPOL VÔLEI SÃO JOSÉ",
-      "home_step": 1,
-      "away_step": 1,
-      "cohort": {
-        "competition": "SUPERLIGA",
-        "category": "A",
-        "gender": "masculino",
-        "season": "2026-2027"
-      },
-      "probabilities": {
-        "SANEAGO GOIÁS VÔLEI": 51.0,
-        "VIAPOL VÔLEI SÃO JOSÉ": 49.0
-      },
-      "favorite": "SANEAGO GOIÁS VÔLEI",
-      "expected_kpis": {
-        "so": {
-          "home": 54.59,
-          "away": 55.52
-        },
-        "bp": {
-          "home": 25.42,
-          "away": 19.01
-        },
-        "eff": {
-          "home": 28.22,
-          "away": 35.42
-        },
-        "kill": {
-          "home": 50.3,
-          "away": 48.96
-        },
-        "positive": {
-          "home": 41.35,
-          "away": 54.06
-        }
-      }
-    },
-    {
-      "match_id": 2585037,
-      "match_date": "2026-12-03",
-      "match_time": "22:30",
-      "home_team": "SESC RJ FLAMENGO",
-      "away_team": "E.C. PINHEIROS",
-      "home_step": 1,
-      "away_step": 1,
-      "cohort": {
-        "competition": "SUPERLIGA",
-        "category": "A",
-        "gender": "feminino",
-        "season": "2026-2027"
-      },
-      "probabilities": {
-        "SESC RJ FLAMENGO": 75.5,
-        "E.C. PINHEIROS": 24.5
-      },
-      "favorite": "SESC RJ FLAMENGO",
-      "expected_kpis": {
-        "so": {
-          "home": 55.75,
-          "away": 59.09
-        },
-        "bp": {
-          "home": 34.83,
-          "away": 18.89
-        },
-        "eff": {
-          "home": 29.56,
-          "away": 20.31
-        },
-        "kill": {
-          "home": 44.76,
-          "away": 34.66
-        },
-        "positive": {
-          "home": 54.88,
-          "away": 43.58
-        }
-      }
-    },
-    {
       "match_id": 2584903,
       "match_date": "2026-12-04",
       "match_time": "01:00",
@@ -8799,7 +8715,7 @@
       "match_time": "15:00",
       "home_team": "VIAPOL VÔLEI SÃO JOSÉ",
       "away_team": "AZULIM/SICOOB/MONTE",
-      "home_step": 2,
+      "home_step": 1,
       "away_step": 1,
       "cohort": {
         "competition": "SUPERLIGA",
@@ -8808,29 +8724,29 @@
         "season": "2026-2027"
       },
       "probabilities": {
-        "VIAPOL VÔLEI SÃO JOSÉ": 65.7,
-        "AZULIM/SICOOB/MONTE": 34.3
+        "VIAPOL VÔLEI SÃO JOSÉ": 65.2,
+        "AZULIM/SICOOB/MONTE": 34.8
       },
       "favorite": "VIAPOL VÔLEI SÃO JOSÉ",
       "expected_kpis": {
         "so": {
-          "home": 55.87,
+          "home": 55.52,
           "away": 50.7
         },
         "bp": {
-          "home": 19.18,
+          "home": 19.01,
           "away": 18.37
         },
         "eff": {
-          "home": 35.17,
+          "home": 35.42,
           "away": 27.88
         },
         "kill": {
-          "home": 48.77,
+          "home": 48.96,
           "away": 44.81
         },
         "positive": {
-          "home": 53.85,
+          "home": 54.06,
           "away": 63.93
         }
       }
@@ -8842,7 +8758,7 @@
       "home_team": "SESI VÔLEI BAURU",
       "away_team": "SANEAGO GOIÁS VÔLEI",
       "home_step": 1,
-      "away_step": 2,
+      "away_step": 1,
       "cohort": {
         "competition": "SUPERLIGA",
         "category": "A",
@@ -8850,30 +8766,30 @@
         "season": "2026-2027"
       },
       "probabilities": {
-        "SESI VÔLEI BAURU": 88.1,
-        "SANEAGO GOIÁS VÔLEI": 11.9
+        "SESI VÔLEI BAURU": 86.8,
+        "SANEAGO GOIÁS VÔLEI": 13.2
       },
       "favorite": "SESI VÔLEI BAURU",
       "expected_kpis": {
         "so": {
           "home": 68.83,
-          "away": 53.31
+          "away": 54.59
         },
         "bp": {
           "home": 33.95,
-          "away": 24.89
+          "away": 25.42
         },
         "eff": {
           "home": 41.12,
-          "away": 27.98
+          "away": 28.22
         },
         "kill": {
           "home": 55.39,
-          "away": 51.31
+          "away": 50.3
         },
         "positive": {
           "home": 64.6,
-          "away": 41.84
+          "away": 41.35
         }
       }
     },
@@ -9010,7 +8926,7 @@
       "home_team": "BATAVO MACKENZIE",
       "away_team": "E.C. PINHEIROS",
       "home_step": 2,
-      "away_step": 2,
+      "away_step": 1,
       "cohort": {
         "competition": "SUPERLIGA",
         "category": "A",
@@ -9018,30 +8934,30 @@
         "season": "2026-2027"
       },
       "probabilities": {
-        "BATAVO MACKENZIE": 56.0,
-        "E.C. PINHEIROS": 44.0
+        "BATAVO MACKENZIE": 55.4,
+        "E.C. PINHEIROS": 44.6
       },
       "favorite": "BATAVO MACKENZIE",
       "expected_kpis": {
         "so": {
           "home": 46.39,
-          "away": 58.82
+          "away": 59.09
         },
         "bp": {
           "home": 35.41,
-          "away": 18.96
+          "away": 18.89
         },
         "eff": {
           "home": 20.05,
-          "away": 20.09
+          "away": 20.31
         },
         "kill": {
           "home": 39.58,
-          "away": 34.57
+          "away": 34.66
         },
         "positive": {
           "home": 47.67,
-          "away": 43.35
+          "away": 43.58
         }
       }
     },
@@ -9052,7 +8968,7 @@
       "home_team": "GERDAU MINAS",
       "away_team": "SESC RJ FLAMENGO",
       "home_step": 2,
-      "away_step": 2,
+      "away_step": 1,
       "cohort": {
         "competition": "SUPERLIGA",
         "category": "A",
@@ -9060,30 +8976,30 @@
         "season": "2026-2027"
       },
       "probabilities": {
-        "GERDAU MINAS": 59.2,
-        "SESC RJ FLAMENGO": 40.8
+        "GERDAU MINAS": 60.0,
+        "SESC RJ FLAMENGO": 40.0
       },
       "favorite": "GERDAU MINAS",
       "expected_kpis": {
         "so": {
           "home": 65.11,
-          "away": 56.19
+          "away": 55.75
         },
         "bp": {
           "home": 35.89,
-          "away": 34.73
+          "away": 34.83
         },
         "eff": {
           "home": 24.09,
-          "away": 29.94
+          "away": 29.56
         },
         "kill": {
           "home": 40.46,
-          "away": 44.37
+          "away": 44.76
         },
         "positive": {
           "home": 48.01,
-          "away": 55.52
+          "away": 54.88
         }
       }
     },
@@ -9178,7 +9094,7 @@
       "home_team": "SADA CRUZEIRO VOLEI",
       "away_team": "SANEAGO GOIÁS VÔLEI",
       "home_step": 1,
-      "away_step": 3,
+      "away_step": 2,
       "cohort": {
         "competition": "SUPERLIGA",
         "category": "A",
@@ -9186,30 +9102,30 @@
         "season": "2026-2027"
       },
       "probabilities": {
-        "SADA CRUZEIRO VOLEI": 22.7,
-        "SANEAGO GOIÁS VÔLEI": 77.3
+        "SADA CRUZEIRO VOLEI": 22.5,
+        "SANEAGO GOIÁS VÔLEI": 77.5
       },
       "favorite": "SANEAGO GOIÁS VÔLEI",
       "expected_kpis": {
         "so": {
           "home": 43.08,
-          "away": 52.81
+          "away": 53.31
         },
         "bp": {
           "home": 13.76,
-          "away": 25.12
+          "away": 24.89
         },
         "eff": {
           "home": 29.14,
-          "away": 28.19
+          "away": 27.98
         },
         "kill": {
           "home": 45.78,
-          "away": 52.21
+          "away": 51.31
         },
         "positive": {
           "home": 55.16,
-          "away": 42.4
+          "away": 41.84
         }
       }
     },
@@ -9346,7 +9262,7 @@
       "home_team": "SIL VÔLEI GUARULHOS",
       "away_team": "VIAPOL VÔLEI SÃO JOSÉ",
       "home_step": 3,
-      "away_step": 3,
+      "away_step": 2,
       "cohort": {
         "competition": "SUPERLIGA",
         "category": "A",
@@ -9361,23 +9277,23 @@
       "expected_kpis": {
         "so": {
           "home": 56.34,
-          "away": 56.33
+          "away": 55.87
         },
         "bp": {
           "home": 17.04,
-          "away": 18.78
+          "away": 19.18
         },
         "eff": {
           "home": 32.11,
-          "away": 35.02
+          "away": 35.17
         },
         "kill": {
           "home": 48.98,
-          "away": 48.7
+          "away": 48.77
         },
         "positive": {
           "home": 44.97,
-          "away": 53.56
+          "away": 53.85
         }
       }
     },
@@ -9387,7 +9303,7 @@
       "match_time": "01:00",
       "home_team": "E.C. PINHEIROS",
       "away_team": "GERDAU MINAS",
-      "home_step": 3,
+      "home_step": 2,
       "away_step": 3,
       "cohort": {
         "competition": "SUPERLIGA",
@@ -9396,29 +9312,29 @@
         "season": "2026-2027"
       },
       "probabilities": {
-        "E.C. PINHEIROS": 16.6,
-        "GERDAU MINAS": 83.4
+        "E.C. PINHEIROS": 17.4,
+        "GERDAU MINAS": 82.6
       },
       "favorite": "GERDAU MINAS",
       "expected_kpis": {
         "so": {
-          "home": 57.94,
+          "home": 58.82,
           "away": 65.29
         },
         "bp": {
-          "home": 19.12,
+          "home": 18.96,
           "away": 35.92
         },
         "eff": {
-          "home": 19.91,
+          "home": 20.09,
           "away": 23.97
         },
         "kill": {
-          "home": 34.44,
+          "home": 34.57,
           "away": 40.32
         },
         "positive": {
-          "home": 43.82,
+          "home": 43.35,
           "away": 48.42
         }
       }
@@ -9471,7 +9387,7 @@
       "match_time": "01:00",
       "home_team": "SESC RJ FLAMENGO",
       "away_team": "DENTIL PRAIA CLUBE",
-      "home_step": 3,
+      "home_step": 2,
       "away_step": 2,
       "cohort": {
         "competition": "SUPERLIGA",
@@ -9480,21 +9396,21 @@
         "season": "2026-2027"
       },
       "probabilities": {
-        "SESC RJ FLAMENGO": 31.2,
-        "DENTIL PRAIA CLUBE": 68.8
+        "SESC RJ FLAMENGO": 31.8,
+        "DENTIL PRAIA CLUBE": 68.2
       },
       "favorite": "DENTIL PRAIA CLUBE",
       "expected_kpis": {
         "so": {
-          "home": 56.09,
+          "home": 56.19,
           "away": 63.93
         },
         "bp": {
-          "home": 34.53,
+          "home": 34.73,
           "away": 33.72
         },
         "eff": {
-          "home": 29.79,
+          "home": 29.94,
           "away": 38.96
         },
         "kill": {
@@ -9502,7 +9418,7 @@
           "away": 51.23
         },
         "positive": {
-          "home": 55.28,
+          "home": 55.52,
           "away": 56.85
         }
       }
@@ -9556,7 +9472,7 @@
       "home_team": "ITAMBÉ MINAS",
       "away_team": "VIAPOL VÔLEI SÃO JOSÉ",
       "home_step": 3,
-      "away_step": 4,
+      "away_step": 3,
       "cohort": {
         "competition": "SUPERLIGA",
         "category": "A",
@@ -9564,30 +9480,30 @@
         "season": "2026-2027"
       },
       "probabilities": {
-        "ITAMBÉ MINAS": 54.2,
-        "VIAPOL VÔLEI SÃO JOSÉ": 45.8
+        "ITAMBÉ MINAS": 54.1,
+        "VIAPOL VÔLEI SÃO JOSÉ": 45.9
       },
       "favorite": "ITAMBÉ MINAS",
       "expected_kpis": {
         "so": {
           "home": 57.89,
-          "away": 56.27
+          "away": 56.33
         },
         "bp": {
           "home": 25.9,
-          "away": 18.83
+          "away": 18.78
         },
         "eff": {
           "home": 26.09,
-          "away": 34.87
+          "away": 35.02
         },
         "kill": {
           "home": 44.26,
-          "away": 48.53
+          "away": 48.7
         },
         "positive": {
           "home": 61.87,
-          "away": 53.34
+          "away": 53.56
         }
       }
     },
@@ -9681,7 +9597,7 @@
       "match_time": "01:00",
       "home_team": "SANEAGO GOIÁS VÔLEI",
       "away_team": "SIL VÔLEI GUARULHOS",
-      "home_step": 4,
+      "home_step": 3,
       "away_step": 4,
       "cohort": {
         "competition": "SUPERLIGA",
@@ -9690,29 +9606,29 @@
         "season": "2026-2027"
       },
       "probabilities": {
-        "SANEAGO GOIÁS VÔLEI": 51.1,
-        "SIL VÔLEI GUARULHOS": 48.9
+        "SANEAGO GOIÁS VÔLEI": 52.6,
+        "SIL VÔLEI GUARULHOS": 47.4
       },
       "favorite": "SANEAGO GOIÁS VÔLEI",
       "expected_kpis": {
         "so": {
-          "home": 52.6,
+          "home": 52.81,
           "away": 56.37
         },
         "bp": {
-          "home": 24.47,
+          "home": 25.12,
           "away": 17.31
         },
         "eff": {
-          "home": 27.94,
+          "home": 28.19,
           "away": 31.94
         },
         "kill": {
-          "home": 52.58,
+          "home": 52.21,
           "away": 48.77
         },
         "positive": {
-          "home": 42.72,
+          "home": 42.4,
           "away": 45.06
         }
       }
@@ -9808,7 +9724,7 @@
       "home_team": "ABEL MODA BRUSQUE VÔLEI",
       "away_team": "SESC RJ FLAMENGO",
       "home_step": 3,
-      "away_step": 4,
+      "away_step": 3,
       "cohort": {
         "competition": "SUPERLIGA",
         "category": "A",
@@ -9823,23 +9739,23 @@
       "expected_kpis": {
         "so": {
           "home": 60.09,
-          "away": 56.1
+          "away": 56.09
         },
         "bp": {
           "home": 28.94,
-          "away": 34.56
+          "away": 34.53
         },
         "eff": {
           "home": 28.97,
-          "away": 29.7
+          "away": 29.79
         },
         "kill": {
           "home": 47.58,
-          "away": 44.36
+          "away": 44.37
         },
         "positive": {
           "home": 57.61,
-          "away": 55.13
+          "away": 55.28
         }
       }
     },
@@ -9891,7 +9807,7 @@
       "match_time": "15:00",
       "home_team": "E.C. PINHEIROS",
       "away_team": "SANCOR SEGUROS VÔLEI",
-      "home_step": 4,
+      "home_step": 3,
       "away_step": 4,
       "cohort": {
         "competition": "SUPERLIGA",
@@ -9900,29 +9816,29 @@
         "season": "2026-2027"
       },
       "probabilities": {
-        "E.C. PINHEIROS": 39.9,
-        "SANCOR SEGUROS VÔLEI": 60.1
+        "E.C. PINHEIROS": 41.2,
+        "SANCOR SEGUROS VÔLEI": 58.8
       },
       "favorite": "SANCOR SEGUROS VÔLEI",
       "expected_kpis": {
         "so": {
-          "home": 57.4,
+          "home": 57.94,
           "away": 48.18
         },
         "bp": {
-          "home": 18.98,
+          "home": 19.12,
           "away": 23.75
         },
         "eff": {
-          "home": 19.61,
+          "home": 19.91,
           "away": 36.5
         },
         "kill": {
-          "home": 34.21,
+          "home": 34.44,
           "away": 41.5
         },
         "positive": {
-          "home": 43.94,
+          "home": 43.82,
           "away": 40.96
         }
       }
@@ -9934,7 +9850,7 @@
       "home_team": "AZULIM/SICOOB/MONTE",
       "away_team": "SANEAGO GOIÁS VÔLEI",
       "home_step": 3,
-      "away_step": 5,
+      "away_step": 4,
       "cohort": {
         "competition": "SUPERLIGA",
         "category": "A",
@@ -9949,23 +9865,23 @@
       "expected_kpis": {
         "so": {
           "home": 50.59,
-          "away": 52.76
+          "away": 52.6
         },
         "bp": {
           "home": 18.17,
-          "away": 24.52
+          "away": 24.47
         },
         "eff": {
           "home": 27.82,
-          "away": 27.6
+          "away": 27.94
         },
         "kill": {
           "home": 44.86,
-          "away": 53.23
+          "away": 52.58
         },
         "positive": {
           "home": 63.87,
-          "away": 42.9
+          "away": 42.72
         }
       }
     },
@@ -10143,7 +10059,7 @@
       "match_time": "22:30",
       "home_team": "VIAPOL VÔLEI SÃO JOSÉ",
       "away_team": "SUZANO VÔLEI",
-      "home_step": 5,
+      "home_step": 4,
       "away_step": 4,
       "cohort": {
         "competition": "SUPERLIGA",
@@ -10152,29 +10068,29 @@
         "season": "2026-2027"
       },
       "probabilities": {
-        "VIAPOL VÔLEI SÃO JOSÉ": 66.1,
-        "SUZANO VÔLEI": 33.9
+        "VIAPOL VÔLEI SÃO JOSÉ": 65.9,
+        "SUZANO VÔLEI": 34.1
       },
       "favorite": "VIAPOL VÔLEI SÃO JOSÉ",
       "expected_kpis": {
         "so": {
-          "home": 56.4,
+          "home": 56.27,
           "away": 46.64
         },
         "bp": {
-          "home": 18.89,
+          "home": 18.83,
           "away": 16.04
         },
         "eff": {
-          "home": 34.8,
+          "home": 34.87,
           "away": 37.02
         },
         "kill": {
-          "home": 48.43,
+          "home": 48.53,
           "away": 49.94
         },
         "positive": {
-          "home": 53.4,
+          "home": 53.34,
           "away": 25.69
         }
       }
@@ -10185,7 +10101,7 @@
       "match_time": "22:30",
       "home_team": "E.C. PINHEIROS",
       "away_team": "DENTIL PRAIA CLUBE",
-      "home_step": 5,
+      "home_step": 4,
       "away_step": 4,
       "cohort": {
         "competition": "SUPERLIGA",
@@ -10194,29 +10110,29 @@
         "season": "2026-2027"
       },
       "probabilities": {
-        "E.C. PINHEIROS": 12.1,
-        "DENTIL PRAIA CLUBE": 87.9
+        "E.C. PINHEIROS": 12.4,
+        "DENTIL PRAIA CLUBE": 87.6
       },
       "favorite": "DENTIL PRAIA CLUBE",
       "expected_kpis": {
         "so": {
-          "home": 57.2,
+          "home": 57.4,
           "away": 63.35
         },
         "bp": {
-          "home": 18.85,
+          "home": 18.98,
           "away": 33.66
         },
         "eff": {
-          "home": 19.56,
+          "home": 19.61,
           "away": 37.59
         },
         "kill": {
-          "home": 34.16,
+          "home": 34.21,
           "away": 50.46
         },
         "positive": {
-          "home": 43.84,
+          "home": 43.94,
           "away": 56.64
         }
       }
@@ -10270,7 +10186,7 @@
       "home_team": "FLOR DE YPÊ PAULISTANO BARUERI",
       "away_team": "SESC RJ FLAMENGO",
       "home_step": 4,
-      "away_step": 5,
+      "away_step": 4,
       "cohort": {
         "competition": "SUPERLIGA",
         "category": "A",
@@ -10278,30 +10194,30 @@
         "season": "2026-2027"
       },
       "probabilities": {
-        "FLOR DE YPÊ PAULISTANO BARUERI": 8.8,
-        "SESC RJ FLAMENGO": 91.2
+        "FLOR DE YPÊ PAULISTANO BARUERI": 8.9,
+        "SESC RJ FLAMENGO": 91.1
       },
       "favorite": "SESC RJ FLAMENGO",
       "expected_kpis": {
         "so": {
           "home": 39.96,
-          "away": 56.12
+          "away": 56.1
         },
         "bp": {
           "home": 26.83,
-          "away": 34.58
+          "away": 34.56
         },
         "eff": {
           "home": 7.24,
-          "away": 29.71
+          "away": 29.7
         },
         "kill": {
           "home": 33.39,
-          "away": 44.31
+          "away": 44.36
         },
         "positive": {
           "home": 44.52,
-          "away": 55.14
+          "away": 55.13
         }
       }
     },
@@ -10605,7 +10521,7 @@
       "match_time": "22:30",
       "home_team": "E.C. PINHEIROS",
       "away_team": "FLUMINENSE",
-      "home_step": 6,
+      "home_step": 5,
       "away_step": 6,
       "cohort": {
         "competition": "SUPERLIGA",
@@ -10647,7 +10563,7 @@
       "match_time": "01:00",
       "home_team": "SANEAGO GOIÁS VÔLEI",
       "away_team": "SUZANO VÔLEI",
-      "home_step": 6,
+      "home_step": 5,
       "away_step": 5,
       "cohort": {
         "competition": "SUPERLIGA",
@@ -10815,7 +10731,7 @@
       "match_time": "22:30",
       "home_team": "SESC RJ FLAMENGO",
       "away_team": "BRASÍLIA VÔLEI",
-      "home_step": 6,
+      "home_step": 5,
       "away_step": 6,
       "cohort": {
         "competition": "SUPERLIGA",
@@ -10942,7 +10858,7 @@
       "home_team": "ITAMBÉ MINAS",
       "away_team": "SANEAGO GOIÁS VÔLEI",
       "home_step": 6,
-      "away_step": 7,
+      "away_step": 6,
       "cohort": {
         "competition": "SUPERLIGA",
         "category": "A",
@@ -11068,7 +10984,7 @@
       "home_team": "OSASCO SÃO CRISTÓVÃO SAÚDE",
       "away_team": "SESC RJ FLAMENGO",
       "home_step": 6,
-      "away_step": 7,
+      "away_step": 6,
       "cohort": {
         "competition": "SUPERLIGA",
         "category": "A",
@@ -11110,7 +11026,7 @@
       "home_team": "VÔLEI RENATA",
       "away_team": "VIAPOL VÔLEI SÃO JOSÉ",
       "home_step": 3,
-      "away_step": 6,
+      "away_step": 5,
       "cohort": {
         "competition": "SUPERLIGA",
         "category": "A",
@@ -11320,7 +11236,7 @@
       "home_team": "MONTES CLAROS VOLEI",
       "away_team": "VIAPOL VÔLEI SÃO JOSÉ",
       "home_step": 6,
-      "away_step": 7,
+      "away_step": 6,
       "cohort": {
         "competition": "SUPERLIGA",
         "category": "A",
@@ -11362,7 +11278,7 @@
       "home_team": "BATAVO MACKENZIE",
       "away_team": "SESC RJ FLAMENGO",
       "home_step": 7,
-      "away_step": 8,
+      "away_step": 7,
       "cohort": {
         "competition": "SUPERLIGA",
         "category": "A",
@@ -11404,7 +11320,7 @@
       "home_team": "ABEL MODA BRUSQUE VÔLEI",
       "away_team": "E.C. PINHEIROS",
       "home_step": 7,
-      "away_step": 7,
+      "away_step": 6,
       "cohort": {
         "competition": "SUPERLIGA",
         "category": "A",
@@ -11613,7 +11529,7 @@
       "match_time": "23:00",
       "home_team": "SESC RJ FLAMENGO",
       "away_team": "SANCOR SEGUROS VÔLEI",
-      "home_step": 9,
+      "home_step": 8,
       "away_step": 8,
       "cohort": {
         "competition": "SUPERLIGA",
@@ -11697,7 +11613,7 @@
       "match_time": "01:00",
       "home_team": "E.C. PINHEIROS",
       "away_team": "SESI VÔLEI BAURU",
-      "home_step": 8,
+      "home_step": 7,
       "away_step": 7,
       "cohort": {
         "competition": "SUPERLIGA",
@@ -11908,7 +11824,7 @@
       "home_team": "VÔLEI RENATA",
       "away_team": "SANEAGO GOIÁS VÔLEI",
       "home_step": 5,
-      "away_step": 8,
+      "away_step": 7,
       "cohort": {
         "competition": "SUPERLIGA",
         "category": "A",
@@ -12033,7 +11949,7 @@
       "match_time": "01:00",
       "home_team": "VIAPOL VÔLEI SÃO JOSÉ",
       "away_team": "NORDE VÔLEI",
-      "home_step": 8,
+      "home_step": 7,
       "away_step": 7,
       "cohort": {
         "competition": "SUPERLIGA",
@@ -12076,7 +11992,7 @@
       "home_team": "MONTES CLAROS VOLEI",
       "away_team": "SANEAGO GOIÁS VÔLEI",
       "home_step": 8,
-      "away_step": 9,
+      "away_step": 8,
       "cohort": {
         "competition": "SUPERLIGA",
         "category": "A",
@@ -12244,7 +12160,7 @@
       "home_team": "SADA CRUZEIRO VOLEI",
       "away_team": "VIAPOL VÔLEI SÃO JOSÉ",
       "home_step": 6,
-      "away_step": 9,
+      "away_step": 8,
       "cohort": {
         "competition": "SUPERLIGA",
         "category": "A",
@@ -12286,7 +12202,7 @@
       "home_team": "FLUMINENSE",
       "away_team": "SESC RJ FLAMENGO",
       "home_step": 10,
-      "away_step": 10,
+      "away_step": 9,
       "cohort": {
         "competition": "SUPERLIGA",
         "category": "A",
@@ -12412,7 +12328,7 @@
       "home_team": "FLOR DE YPÊ PAULISTANO BARUERI",
       "away_team": "E.C. PINHEIROS",
       "home_step": 8,
-      "away_step": 9,
+      "away_step": 8,
       "cohort": {
         "competition": "SUPERLIGA",
         "category": "A",
@@ -12663,7 +12579,7 @@
       "match_time": "23:00",
       "home_team": "E.C. PINHEIROS",
       "away_team": "OSASCO SÃO CRISTÓVÃO SAÚDE",
-      "home_step": 10,
+      "home_step": 9,
       "away_step": 10,
       "cohort": {
         "competition": "SUPERLIGA",
@@ -12747,7 +12663,7 @@
       "match_time": "01:00",
       "home_team": "SESC RJ FLAMENGO",
       "away_team": "SESI VÔLEI BAURU",
-      "home_step": 11,
+      "home_step": 10,
       "away_step": 9,
       "cohort": {
         "competition": "SUPERLIGA",
@@ -12789,7 +12705,7 @@
       "match_time": "22:30",
       "home_team": "E.C. PINHEIROS",
       "away_team": "BRASÍLIA VÔLEI",
-      "home_step": 11,
+      "home_step": 10,
       "away_step": 11,
       "cohort": {
         "competition": "SUPERLIGA",
@@ -12957,7 +12873,7 @@
       "match_time": "22:30",
       "home_team": "VIAPOL VÔLEI SÃO JOSÉ",
       "away_team": "SESI VÔLEI BAURU",
-      "home_step": 10,
+      "home_step": 9,
       "away_step": 9,
       "cohort": {
         "competition": "SUPERLIGA",
@@ -12999,7 +12915,7 @@
       "match_time": "01:00",
       "home_team": "SANEAGO GOIÁS VÔLEI",
       "away_team": "NORDE VÔLEI",
-      "home_step": 10,
+      "home_step": 9,
       "away_step": 9,
       "cohort": {
         "competition": "SUPERLIGA",
@@ -13335,8 +13251,8 @@
       "match_time": "22:30",
       "home_team": "VIAPOL VÔLEI SÃO JOSÉ",
       "away_team": "SANEAGO GOIÁS VÔLEI",
-      "home_step": 11,
-      "away_step": 11,
+      "home_step": 10,
+      "away_step": 10,
       "cohort": {
         "competition": "SUPERLIGA",
         "category": "A",
@@ -13504,7 +13420,7 @@
       "home_team": "AZULIM/SICOOB/MONTE",
       "away_team": "VIAPOL VÔLEI SÃO JOSÉ",
       "home_step": 9,
-      "away_step": 12,
+      "away_step": 11,
       "cohort": {
         "competition": "SUPERLIGA",
         "category": "A",
@@ -13587,7 +13503,7 @@
       "match_time": "23:30",
       "home_team": "SANEAGO GOIÁS VÔLEI",
       "away_team": "SESI VÔLEI BAURU",
-      "home_step": 12,
+      "home_step": 11,
       "away_step": 11,
       "cohort": {
         "competition": "SUPERLIGA",
@@ -13629,8 +13545,8 @@
       "match_time": "22:30",
       "home_team": "E.C. PINHEIROS",
       "away_team": "SESC RJ FLAMENGO",
-      "home_step": 12,
-      "away_step": 12,
+      "home_step": 11,
+      "away_step": 11,
       "cohort": {
         "competition": "SUPERLIGA",
         "category": "A",
@@ -13965,7 +13881,7 @@
       "match_time": "01:00",
       "home_team": "SESC RJ FLAMENGO",
       "away_team": "GERDAU MINAS",
-      "home_step": 13,
+      "home_step": 12,
       "away_step": 13,
       "cohort": {
         "competition": "SUPERLIGA",
@@ -14007,7 +13923,7 @@
       "match_time": "21:00",
       "home_team": "E.C. PINHEIROS",
       "away_team": "BATAVO MACKENZIE",
-      "home_step": 13,
+      "home_step": 12,
       "away_step": 13,
       "cohort": {
         "competition": "SUPERLIGA",
@@ -14092,7 +14008,7 @@
       "home_team": "GERDAU MINAS",
       "away_team": "E.C. PINHEIROS",
       "home_step": 14,
-      "away_step": 14,
+      "away_step": 13,
       "cohort": {
         "competition": "SUPERLIGA",
         "category": "A",
@@ -14302,7 +14218,7 @@
       "home_team": "DENTIL PRAIA CLUBE",
       "away_team": "SESC RJ FLAMENGO",
       "home_step": 13,
-      "away_step": 14,
+      "away_step": 13,
       "cohort": {
         "competition": "SUPERLIGA",
         "category": "A",
@@ -14343,7 +14259,7 @@
       "match_time": "22:30",
       "home_team": "VIAPOL VÔLEI SÃO JOSÉ",
       "away_team": "SIL VÔLEI GUARULHOS",
-      "home_step": 13,
+      "home_step": 12,
       "away_step": 13,
       "cohort": {
         "competition": "SUPERLIGA",
@@ -14427,7 +14343,7 @@
       "match_time": "15:00",
       "home_team": "SANEAGO GOIÁS VÔLEI",
       "away_team": "SADA CRUZEIRO VOLEI",
-      "home_step": 13,
+      "home_step": 12,
       "away_step": 9,
       "cohort": {
         "competition": "SUPERLIGA",
@@ -14637,7 +14553,7 @@
       "match_time": "00:00",
       "home_team": "SESC RJ FLAMENGO",
       "away_team": "ABEL MODA BRUSQUE VÔLEI",
-      "home_step": 15,
+      "home_step": 14,
       "away_step": 15,
       "cohort": {
         "competition": "SUPERLIGA",
@@ -14722,7 +14638,7 @@
       "home_team": "SANCOR SEGUROS VÔLEI",
       "away_team": "E.C. PINHEIROS",
       "home_step": 15,
-      "away_step": 15,
+      "away_step": 14,
       "cohort": {
         "competition": "SUPERLIGA",
         "category": "A",
@@ -14805,7 +14721,7 @@
       "match_time": "22:30",
       "home_team": "VIAPOL VÔLEI SÃO JOSÉ",
       "away_team": "ITAMBÉ MINAS",
-      "home_step": 14,
+      "home_step": 13,
       "away_step": 13,
       "cohort": {
         "competition": "SUPERLIGA",
@@ -14932,7 +14848,7 @@
       "home_team": "SIL VÔLEI GUARULHOS",
       "away_team": "SANEAGO GOIÁS VÔLEI",
       "home_step": 14,
-      "away_step": 14,
+      "away_step": 13,
       "cohort": {
         "competition": "SUPERLIGA",
         "category": "A",
@@ -15099,7 +15015,7 @@
       "match_time": "01:00",
       "home_team": "SANEAGO GOIÁS VÔLEI",
       "away_team": "AZULIM/SICOOB/MONTE",
-      "home_step": 15,
+      "home_step": 14,
       "away_step": 12,
       "cohort": {
         "competition": "SUPERLIGA",
@@ -15184,7 +15100,7 @@
       "home_team": "SUZANO VÔLEI",
       "away_team": "VIAPOL VÔLEI SÃO JOSÉ",
       "home_step": 13,
-      "away_step": 15,
+      "away_step": 14,
       "cohort": {
         "competition": "SUPERLIGA",
         "category": "A",
