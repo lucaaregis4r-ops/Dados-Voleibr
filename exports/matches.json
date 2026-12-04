@@ -8745,6 +8745,21 @@
     "season": "2026-2027"
   },
   {
+    "match_id": 2584903,
+    "date": "2026-12-03T00:00:00",
+    "time_str": "21:00",
+    "competition": "SUPERLIGA",
+    "category": "A",
+    "gender": "masculino",
+    "home_team": "MONTES CLAROS VOLEI",
+    "away_team": "SIL VÔLEI GUARULHOS",
+    "home_sets": 1,
+    "away_sets": 3,
+    "validation_status": "VALID",
+    "created_at": "2026-12-04T14:47:41.738593",
+    "season": "2026-2027"
+  },
+  {
     "match_id": 2584904,
     "date": "2026-12-02T00:00:00",
     "time_str": "17:53",
@@ -9417,6 +9432,21 @@
     "away_sets": 3,
     "validation_status": "VALID",
     "created_at": "2026-11-24T04:46:13.177140",
+    "season": "2026-2027"
+  },
+  {
+    "match_id": 2585037,
+    "date": "2026-12-03T00:00:00",
+    "time_str": "17:52",
+    "competition": "SUPERLIGA",
+    "category": "A",
+    "gender": "feminino",
+    "home_team": "SESC RJ FLAMENGO",
+    "away_team": "E.C. PINHEIROS",
+    "home_sets": 3,
+    "away_sets": 0,
+    "validation_status": "VALID",
+    "created_at": "2026-12-04T14:47:43.578418",
     "season": "2026-2027"
   },
   {
