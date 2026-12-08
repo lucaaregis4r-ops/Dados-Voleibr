@@ -1,9 +1,9 @@
 {
   "status": "HEALTHY",
-  "started_at": "2026-12-07T12:14:26.731475-03:00",
-  "finished_at": "2026-12-07T12:14:54.789344-03:00",
-  "last_full_success": "2026-12-07T12:14:54.789344-03:00",
-  "database_match_count": 696,
+  "started_at": "2026-12-08T01:23:00.492601-03:00",
+  "finished_at": "2026-12-08T01:23:33.546812-03:00",
+  "last_full_success": "2026-12-08T01:23:33.546812-03:00",
+  "database_match_count": 697,
   "new_matches": 1,
   "updated_matches": 0,
   "sources": {
@@ -11,11 +11,11 @@
       "status": "HEALTHY",
       "severity": "OPTIONAL",
       "description": "CBV public match schedule",
-      "attempted": 263,
-      "successful": 263,
+      "attempted": 264,
+      "successful": 264,
       "failed": 0,
       "latest_source_date": "2027-04-03",
-      "message": "263 partidas sincronizadas"
+      "message": "264 partidas sincronizadas"
     },
     "superliga_m": {
       "status": "HEALTHY",
@@ -61,41 +61,41 @@
       "status": "HEALTHY",
       "severity": "OPTIONAL",
       "description": "Official match scoresheets",
-      "attempted": 62,
-      "successful": 55,
+      "attempted": 60,
+      "successful": 53,
       "failed": 0,
       "latest_source_date": null,
-      "message": "55/62 registros"
+      "message": "53/60 registros"
     },
     "match_reports": {
       "status": "HEALTHY",
       "severity": "CRITICAL",
       "description": "Official technical match reports",
-      "attempted": 62,
-      "successful": 60,
+      "attempted": 60,
+      "successful": 58,
       "failed": 0,
       "latest_source_date": null,
-      "message": "60/62 registros"
+      "message": "58/60 registros"
     },
     "libero_reports": {
       "status": "HEALTHY",
       "severity": "OPTIONAL",
       "description": "Libero control sheets",
-      "attempted": 62,
-      "successful": 57,
+      "attempted": 60,
+      "successful": 55,
       "failed": 0,
       "latest_source_date": null,
-      "message": "57/62 registros"
+      "message": "55/60 registros"
     },
     "play_by_play": {
       "status": "UNAVAILABLE",
       "severity": "OPTIONAL",
       "description": "Play-by-play (sequência lance a lance)",
-      "attempted": 62,
+      "attempted": 60,
       "successful": 0,
       "failed": 0,
       "latest_source_date": null,
-      "message": "0/62 registros · Provedor bloqueou o acesso ao lance a lance"
+      "message": "0/60 registros · Provedor bloqueou o acesso ao lance a lance"
     },
     "cbi_sub16_feminino": {
       "status": "HEALTHY",
@@ -119,10 +119,10 @@
     }
   },
   "validation": {
-    "valid_matches": 651,
+    "valid_matches": 652,
     "valid_with_warnings": 45,
     "failed": 0,
-    "rallies": 83157,
+    "rallies": 83370,
     "high_confidence_rotations": 28320,
     "high_confidence_lineups": 36512
   }
