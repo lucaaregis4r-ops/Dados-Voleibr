@@ -1379,6 +1379,46 @@ function renderAthleteProfile(a) {
   const killVal = a.kill ?? a.metrics?.kill?.value;
   const effVal = a.eff ?? a.metrics?.eff?.value;
   const posVal = a.positive ?? a.metrics?.positive?.value;
+  const detailsLoading = athleteLoadState.get(C()?.id) === 'loading';
+  const rankings = a.rankings || {};
+  const impact = a.on_court_summary || {};
+  const totalPoints = a.observed ? a.observed.points_total : a.points;
+  const pointsPerGame = rankings.points_per_game?.value
+    ?? (totalPoints != null && a.games ? totalPoints / a.games : null);
+  const signed = (value, digits = 1) => {
+    if (value == null || !Number.isFinite(Number(value))) return '—';
+    const number = Number(value);
+    return `${number > 0 ? '+' : ''}${fmt(number, digits)}`;
+  };
+  const sampleText = rank => {
+    if (detailsLoading && !rank) return 'Carregando amostra…';
+    const sample = rank?.sample || {};
+    const minimum = rank?.minimum || {};
+    if (sample.games != null) return `${num(sample.games)} / ${num(minimum.games)} jogos`;
+    if (sample.attack_attempts != null) return `${num(sample.attack_attempts)} / ${num(minimum.attack_attempts)} tentativas`;
+    if (sample.eligible_rallies != null) return `${num(sample.eligible_rallies)} / ${num(minimum.eligible_rallies)} rallies`;
+    return 'Amostra indisponível';
+  };
+  const rankText = scope => {
+    if (detailsLoading && !scope) return 'Carregando…';
+    if (scope?.status === 'INSUFFICIENT_SAMPLE') return 'Amostra insuficiente';
+    if (scope?.status !== 'RANKED' || scope.rank == null) return 'Sem amostra elegível';
+    return `#${num(scope.rank)} de ${num(scope.eligible)}`;
+  };
+  const rankCards = [
+    { key: 'points_per_game', label: 'Pontos por jogo', value: rank => fmt(rank?.value) },
+    { key: 'kill', label: 'Eficácia · Kill%', value: rank => pct(rank?.value) },
+    { key: 'eff', label: 'Eficiência de ataque', value: rank => pct(rank?.value) },
+    { key: 'plus_minus_per_100', label: 'Plus/minus por 100 rallies', value: rank => signed(rank?.value, 2) },
+  ];
+  const matchHistory = [...(a.match_history || [])].reverse();
+  const matchReason = onCourt => {
+    if (onCourt.reason === 'SEM_ESCALACAO_CONFIAVEL') return 'Sem escalação confiável para calcular presença.';
+    if (onCourt.reason === 'SEM_RALLIES_RECONSTRUIDOS') return 'Rallies reconstruídos indisponíveis neste jogo.';
+    if (onCourt.reason === 'NUMERO_DE_CAMISA_INDISPONIVEL') return 'Número da camisa não pôde ser associado à atleta.';
+    if (onCourt.reason === 'SEM_RALLIES_ELEGIVEIS_COM_A_ATLETA') return 'Nenhum rally elegível registrou a atleta em quadra.';
+    return 'Presença em quadra indisponível.';
+  };
 
   return `
     <div class="athlete-profile-card" id="athlete-profile" tabindex="-1">
@@ -1392,10 +1432,10 @@ function renderAthleteProfile(a) {
 
       <!-- Grande Destaque -->
       <div class="athlete-big-stats">
-        <div class="stat-box" onclick="openMetricSheet('kill');">
+        <div class="stat-box">
           <span class="lbl">Pontos por jogo</span>
-          <span class="val">${fmt((a.points || 0) / Math.max(1, a.games || 1))}</span>
-          <span class="pct-pill">${num(a.points || 0)} pontos no total</span>
+          <span class="val">${fmt(pointsPerGame)}</span>
+          <span class="pct-pill">${totalPoints == null ? 'Pontos indisponíveis' : `${num(totalPoints)} pontos no total`}</span>
         </div>
         <div class="stat-box" onclick="openMetricSheet('eff');">
           <span class="lbl">Eficiência</span>
@@ -1403,7 +1443,7 @@ function renderAthleteProfile(a) {
           <span class="pct-pill">Ataque líquido</span>
         </div>
         <div class="stat-box" onclick="openMetricSheet('kill');">
-          <span class="lbl">Kill%</span>
+          <span class="lbl">Eficácia · Kill%</span>
           <span class="val">${pct(killVal)}</span>
           <span class="pct-pill">Finalizações</span>
         </div>
@@ -1419,7 +1459,7 @@ function renderAthleteProfile(a) {
         <div class="metric-card-interactive" onclick="openMetricSheet('kill');">
           <div class="category">Ataque</div>
           <div class="primary-num">${pct(killVal)}</div>
-          <div class="sub-detail">Kill% · Finalização</div>
+          <div class="sub-detail">Eficácia · Kill% por tentativa</div>
         </div>
         <div class="metric-card-interactive" onclick="openMetricSheet('positive');">
           <div class="category">Passe</div>
@@ -1437,6 +1477,99 @@ function renderAthleteProfile(a) {
           <div class="sub-detail">Pontos de bloqueio</div>
         </div>
       </div>
+
+      <section class="athlete-rank-section" aria-label="Rankings da atleta">
+        <div class="athlete-section-heading">
+          <div>
+            <span class="athlete-section-kicker">Comparação no recorte</span>
+            <h3>Rankings</h3>
+          </div>
+          <span class="athlete-scope-badge">${esc(competitionLabel(C()))}</span>
+        </div>
+        <div class="athlete-rank-grid">
+          ${rankCards.map(card => {
+            const rank = rankings[card.key];
+            return `
+              <article class="athlete-rank-card">
+                <span class="athlete-rank-label">${esc(card.label)}</span>
+                <strong class="athlete-rank-value">${detailsLoading && !rank ? '…' : card.value(rank)}</strong>
+                <span class="athlete-rank-sample">${esc(sampleText(rank))}</span>
+                <div class="athlete-rank-scopes">
+                  <span><small>Equipe</small><strong>${esc(rankText(rank?.team))}</strong></span>
+                  <span><small>Recorte</small><strong>${esc(rankText(rank?.cohort))}</strong></span>
+                </div>
+              </article>
+            `;
+          }).join('')}
+        </div>
+        <p class="note">Rankings usam apenas atletas que atingem o mínimo de amostra de cada indicador. Empates compartilham a mesma posição.</p>
+      </section>
+
+      <section class="athlete-impact-section" aria-label="Pontos durante presença em quadra">
+        <div class="athlete-section-heading">
+          <div>
+            <span class="athlete-section-kicker">Presença reconstruída</span>
+            <h3>Impacto em quadra</h3>
+          </div>
+          <span class="athlete-impact-sample">${impact.eligible_rallies ? `${num(impact.eligible_rallies)} rallies elegíveis` : 'Amostra indisponível'}</span>
+        </div>
+        ${detailsLoading ? '<p class="note">Carregando presença reconstruída…</p>' : impact.eligible_rallies ? `
+          <div class="athlete-impact-grid">
+            <div><small>Pontos da equipe</small><strong>${num(impact.points_for)}</strong></div>
+            <div><small>Pontos do adversário</small><strong>${num(impact.points_against)}</strong></div>
+            <div><small>Plus/minus total</small><strong class="${impact.plus_minus < 0 ? 'negative' : 'positive'}">${signed(impact.plus_minus, 0)}</strong></div>
+            <div><small>Jogos com presença</small><strong>${num(impact.matches_with_presence)}</strong></div>
+          </div>
+          <p class="note">Saldo descritivo de pontos nos rallies em que a escalação foi reconstruída com confiança alta.</p>
+        ` : '<p class="empty">Não há rallies elegíveis suficientes para calcular pontos a favor e contra.</p>'}
+      </section>
+
+      <section class="athlete-history-section" aria-label="Desempenho por jogo">
+        <div class="athlete-section-heading">
+          <div>
+            <span class="athlete-section-kicker">Match Report + súmula reconstruída</span>
+            <h3>Desempenho por jogo</h3>
+          </div>
+          <span class="athlete-impact-sample">${num(matchHistory.length)} jogos</span>
+        </div>
+        ${detailsLoading ? '<p class="note">Carregando histórico por jogo e rankings…</p>' : matchHistory.length ? `<div class="athlete-match-list">${matchHistory.map(match => {
+          const onCourt = match.on_court || {};
+          const reliable = ['COMPLETE', 'PARTIAL'].includes(onCourt.status) && onCourt.eligible_rallies > 0;
+          const coverageLabel = onCourt.status === 'COMPLETE' ? 'Cobertura completa' : 'Cobertura parcial';
+          return `
+            <article class="athlete-match-card">
+              <header class="athlete-match-header">
+                <div><span class="athlete-section-kicker">${esc(match.date || 'Data indisponível')}</span><h4>${esc(teamName(match.opponent || 'Adversário indisponível'))}</h4></div>
+                <span class="athlete-match-points">${match.points == null ? '—' : num(match.points)} <small>pontos</small></span>
+              </header>
+              <div class="athlete-match-stat-grid">
+                <div><small>Pontos de ataque</small><strong>${match.attack_points == null ? '—' : num(match.attack_points)}</strong></div>
+                <div><small>Ataques</small><strong>${match.attack_attempts == null ? '—' : num(match.attack_attempts)}</strong></div>
+                <div><small>Eficácia · Kill%</small><strong>${pct(match.kill_pct)}</strong></div>
+                <div><small>Eficiência</small><strong>${pct(match.eff_pct)}</strong></div>
+              </div>
+              <p class="athlete-match-attack-detail">Ataque líquido: pontos − erros (${match.attack_errors == null ? '—' : num(match.attack_errors)}) − bloqueios sofridos (${match.attack_blocked == null ? '—' : num(match.attack_blocked)}) · tentativas: ${match.attack_attempts == null ? '—' : num(match.attack_attempts)}</p>
+              ${reliable ? `
+                <div class="athlete-match-impact">
+                  <div class="athlete-match-impact-heading"><strong>Enquanto esteve em quadra</strong><span>${coverageLabel}</span></div>
+                  <p class="athlete-match-coverage-note">${num(onCourt.team_rallies_reliable)} de ${num(onCourt.team_rallies_total)} rallies do jogo com escalação confiável</p>
+                  <div class="athlete-match-stat-grid">
+                    <div><small>Pontos pró</small><strong>${num(onCourt.points_for)}</strong></div>
+                    <div><small>Pontos contra</small><strong>${num(onCourt.points_against)}</strong></div>
+                    <div><small>Plus/minus</small><strong class="${onCourt.plus_minus < 0 ? 'negative' : 'positive'}">${signed(onCourt.plus_minus, 0)}</strong></div>
+                    <div><small>Rallies elegíveis</small><strong>${num(onCourt.eligible_rallies)}</strong></div>
+                  </div>
+                </div>
+              ` : `
+                <div class="athlete-match-unavailable">
+                  <strong>${onCourt.status === 'NO_ELIGIBLE_PRESENCE' ? 'Sem presença elegível registrada' : onCourt.reason === 'NUMERO_DE_CAMISA_INDISPONIVEL' ? 'Camisa não identificada' : 'Sem escalação confiável'}</strong>
+                  <span>${esc(matchReason(onCourt))}</span>
+                </div>
+              `}
+            </article>
+          `;
+        }).join('')}</div>` : '<p class="empty">Sem registros de Match Report neste recorte.</p>'}
+      </section>
 
       <div style="margin-top:16px;display:flex;justify-content:flex-end;">
         <button type="button" class="btn-primary" data-add-compare-athlete="${esc(a.name)}" data-team="${esc(a.teamName || a.team)}">+ Adicionar à Comparação</button>
@@ -1931,6 +2064,8 @@ function renderPredictionsPage() {
   const selectedCohort = selectedOption?.cohort || null;
   state.chronosCohortId = selectedCohortKey;
   const pool = cf.teams.filter(team => chronosCohortKey(team.cohort) === selectedCohortKey);
+  const momentumCohort = (DATA.cohorts || []).find(cohort => chronosCohortKey(cohort) === selectedCohortKey);
+  const momentumByTeam = new Map((momentumCohort?.teams || []).map(team => [team.team, team.momentum]));
   const sortedNames = [...pool].sort((a, b) => a.team.localeCompare(b.team, 'pt-BR'));
 
   const selA = sortedNames.some(team => team.team === state.chronosTeamA)
@@ -2036,6 +2171,78 @@ function renderPredictionsPage() {
       </article>
     `;
   }).join('');
+
+  const momentumReason = phase => {
+    if (phase?.status === 'NO_EXPECTATION') return 'Sem histórico anterior suficiente para calcular a expectativa.';
+    if (phase?.status === 'UNAVAILABLE') return 'Sem rallies reconstruídos nesta fase na janela recente.';
+    if (phase?.status === 'INSUFFICIENT_SAMPLE') {
+      return `A diferença só é classificada com ${num(phase.minimum?.covered_matches || 3)} jogos cobertos e ${num(phase.minimum?.rallies || 50)} rallies; amostra atual: ${num(phase.covered_matches || 0)} jogos e ${num(phase.expected_n || 0)} rallies.`;
+    }
+    return 'Cobertura suficiente para leitura contextual.';
+  };
+  const momentumPhaseHtml = (phase, label, subtitle) => {
+    const observed = phase?.observed ?? phase?.observed_raw;
+    const delta = phase?.delta_pp;
+    const deltaClass = delta == null ? 'unavailable' : delta > 0 ? 'positive' : delta < 0 ? 'negative' : 'neutral';
+    const sample = phase?.expected_n
+      ? `${num(phase.expected_n)} rallies comparáveis · ${num(phase.covered_matches || 0)} jogos cobertos`
+      : `${num(phase?.reconstructed_n || 0)} rallies reconstruídos · sem expectativa prévia`;
+    return `
+      <div class="chronos-momentum-metric">
+        <div class="chronos-momentum-metric-head"><strong>${esc(label)}</strong><span>${esc(subtitle)}</span></div>
+        <div class="chronos-momentum-values">
+          <span><small>Observado</small><strong>${pct(observed)}</strong></span>
+          <span><small>Esperado</small><strong>${pct(phase?.expected)}</strong></span>
+          <span class="chronos-momentum-delta ${deltaClass}"><small>Diferença</small><strong>${delta == null ? '—' : `${delta > 0 ? '+' : ''}${fmt(delta)} pp`}</strong></span>
+        </div>
+        <p class="chronos-momentum-sample">${esc(sample)}</p>
+        <p class="chronos-momentum-reason">${esc(momentumReason(phase))}</p>
+      </div>
+    `;
+  };
+  const momentumTeamHtml = (teamNameValue, tone) => {
+    if (!teamNameValue) return '';
+    const summary = momentumByTeam.get(teamNameValue);
+    if (!summary) {
+      return `<article class="chronos-momentum-team ${tone}"><header><h3>${esc(teamName(teamNameValue))}</h3><span>Sem histórico contextual neste recorte</span></header><p class="chronos-momentum-reason">O momento da equipe não pôde ser calculado para esta temporada.</p></article>`;
+    }
+    const attack = summary.attack_efficiency || {};
+    const games = attack.games || [];
+    const recentGames = (summary.matches || []).map(match =>
+      `<span class="chronos-momentum-opponent">${esc(match.date || 'Data indisponível')} · ${esc(teamName(match.opponent || 'adversário indisponível'))}</span>`
+    ).join('');
+    const attackGames = games.map(game =>
+      `<span class="chronos-momentum-game"><small>${esc((game.date || '').slice(5) || '—')}</small><strong>${pct(game.value)}</strong></span>`
+    ).join('');
+    return `
+      <article class="chronos-momentum-team ${tone}">
+        <header class="chronos-momentum-team-head">
+          <div><span class="chronos-momentum-team-label">Equipe selecionada</span><h3>${esc(teamName(teamNameValue))}</h3></div>
+          <span class="chronos-momentum-window">${num(summary.matches_in_window || 0)} de ${num(summary.window_size || 5)} jogos</span>
+        </header>
+        <div class="chronos-momentum-phase-grid">
+          ${momentumPhaseHtml(summary.so, 'Side-out', 'recebendo saque')}
+          ${momentumPhaseHtml(summary.bp, 'Break-point', 'sacando')}
+        </div>
+        <div class="chronos-momentum-attack">
+          <div class="chronos-momentum-attack-head"><div><strong>Eficiência de ataque</strong><span>Match Report · observada sem ajuste por adversário</span></div><b>${pct(attack.observed)}</b></div>
+          <p>${attack.attempts == null ? '— tentativas' : `${num(attack.attempts)} tentativas`} · ${num(attack.covered_matches || 0)} jogos cobertos na janela</p>
+          <div class="chronos-momentum-games">${attackGames || '<span class="chronos-momentum-empty">Sem tentativas de ataque disponíveis na janela.</span>'}</div>
+        </div>
+        <div class="chronos-momentum-opponents"><small>Janela recente</small><div>${recentGames || '<span class="chronos-momentum-empty">Sem jogos cobertos.</span>'}</div></div>
+      </article>
+    `;
+  };
+  const momentumPanelHtml = `
+    <section class="chronos-card chronos-momentum-card" aria-labelledby="chronos-momentum-title">
+      <div class="chronos-section-head">
+        <div><span class="chronos-momentum-kicker">Contexto experimental · últimos cinco jogos</span><h2 id="chronos-momentum-title">Momento da equipe</h2><span class="chronos-team-sub">Side-out e break-point comparados ao esperado pré-jogo; eficiência de ataque observada em separado.</span></div>
+        <span class="chronos-momentum-badge">Não altera as probabilidades</span>
+      </div>
+      <div class="chronos-momentum-teams">${momentumTeamHtml(selA, 'team-a')}${momentumTeamHtml(selB, 'team-b') || (!selB ? '<div class="chronos-inline-empty"><strong>Selecione uma segunda equipe</strong><span>O momento aparece para as equipes escolhidas neste recorte.</span></div>' : '')}</div>
+      <p class="chronos-momentum-footnote">SO/BP usam rallies reconstruídos e expectativas calculadas só com jogos anteriores à partida. As diferenças ajustadas aparecem apenas com ao menos três jogos cobertos e 50 rallies por fase. O painel é descritivo e não entra no simulador nem nas previsões Chronos-2 ou L2.</p>
+    </section>
+  `;
 
   const teamNames = new Set(pool.map(team => team.team));
   const allCohortUpcoming = (cf.upcoming_matchups || [])
@@ -2260,6 +2467,7 @@ function renderPredictionsPage() {
 
       ${renderSuperligaStandings((DATA.cohorts || []).find(cohort => chronosCohortKey(cohort) === selectedCohortKey), cf)}
       ${trendHtml}
+      ${momentumPanelHtml}
       ${upcomingHtml}
 
       <section class="chronos-card" id="chronos-simulator-card">
