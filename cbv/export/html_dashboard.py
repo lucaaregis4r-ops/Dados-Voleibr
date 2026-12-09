@@ -99,6 +99,7 @@ def generate_dashboard_data(competition=None,include_atlas=True):
         c['edition_status']=edition_status(key[3],edition['season']) if edition else 'UNKNOWN'
         c['edition_source']=edition
         c['statistics_scope']='Somente partidas desta edição; médias, atletas, tendências e modelos não incorporam temporadas anteriores.'
+        rally_rows=[]
         if include_atlas:
             from cbv.analysis.atlas import summarize_team
             from cbv.analysis.rally_models import enrich_temporal
@@ -147,6 +148,16 @@ def generate_dashboard_data(competition=None,include_atlas=True):
             c['atlas_attempts']=[v for v in atlas.get('attempts',[]) if v['match_id'] in ids]
             c['source_snapshots']=[v for v in atlas['sources'] if v['match_id'] in ids]
             c['match_details']=build_match_details(ids,match_rows,match_players,set_rows)
+        from cbv.analysis.player_impact import build_player_impact
+        from cbv.analysis.team_momentum import build_team_momentum
+        athlete_impact = build_player_impact(mm, pp, rally_rows, c['teams'])
+        for team_data in c['teams']:
+            for athlete in team_data.get('athletes', []):
+                athlete_name = str(athlete.get('name') or '').strip()
+                profile = athlete_impact.get(team_data['team'], {}).get(athlete_name)
+                if profile:
+                    athlete.update(profile)
+        c['team_momentum'] = build_team_momentum(mm, rr, rally_rows)
         predictions,history,weights,ntrain=walk_forward(mm,rr)
         if include_atlas:
             from cbv.analysis.challengers import evaluate_intercept
@@ -297,6 +308,7 @@ def build_compact_shell(data):
                 'metrics': brief_metrics,
                 'rotations': t.get('rotations', []),
                 'athletes': top_athletes,
+                'momentum': c.get('team_momentum', {}).get(t.get('team')),
                 'presumed_distribution': t.get('presumed_distribution')
             }
             compact_c['teams'].append(compact_t)
