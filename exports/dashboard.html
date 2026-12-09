@@ -2691,6 +2691,225 @@ input { caret-color: var(--red); }
   .standings-scroll-hint { display: block; margin: 5px 0 7px; }
 }
 
+/* Forecast context stays visually separate from probability cards. */
+.chronos-momentum-card { border-top: 3px solid #6D56C8; }
+.chronos-momentum-card .chronos-section-head { align-items: flex-start; }
+.chronos-momentum-card .chronos-section-head > div { max-width: 78ch; }
+.chronos-momentum-card .chronos-section-head h2 { margin-top: 3px; font-size: 21px; }
+.chronos-momentum-kicker { color: #6D56C8; font: 800 9px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.chronos-momentum-badge { flex: none; padding: 7px 10px; border: 1px solid #DAD2F3; border-radius: 999px; background: #F3F0FC; color: #5E49AD; font: 750 10px/1.3 var(--sans); }
+.chronos-momentum-teams { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.chronos-momentum-team { min-width: 0; padding: 14px; border: 1px solid var(--border); border-radius: 12px; background: linear-gradient(145deg, #FBFCFE, #F4F6FA); }
+.chronos-momentum-team.team-a { border-top: 3px solid var(--blue); }
+.chronos-momentum-team.team-b { border-top: 3px solid var(--red); }
+.chronos-momentum-team-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 11px; }
+.chronos-momentum-team-head h3 { margin: 3px 0 0; color: var(--navy); font: 850 18px/1.1 var(--cond); overflow-wrap: anywhere; }
+.chronos-momentum-team-label { color: var(--text-muted); font: 750 8px/1.2 var(--mono); letter-spacing: .07em; text-transform: uppercase; }
+.chronos-momentum-window { flex: none; padding: 5px 7px; border-radius: 999px; background: var(--surface-alt); color: var(--text-muted); font: 700 9px/1.2 var(--mono); }
+.chronos-momentum-phase-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.chronos-momentum-metric { min-width: 0; padding: 11px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+.chronos-momentum-metric-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 3px 8px; }
+.chronos-momentum-metric-head strong { color: var(--navy); font: 800 12px/1.25 var(--sans); }
+.chronos-momentum-metric-head span { color: var(--text-muted); font: 550 9px/1.3 var(--sans); }
+.chronos-momentum-values { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; margin-top: 12px; }
+.chronos-momentum-values > span { min-width: 0; }
+.chronos-momentum-values small,
+.chronos-momentum-values strong { display: block; }
+.chronos-momentum-values small { color: var(--text-muted); font: 650 8px/1.25 var(--sans); }
+.chronos-momentum-values strong { margin-top: 3px; color: var(--navy); font: 850 17px/1 var(--cond); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.chronos-momentum-delta.positive strong { color: #087A54; }
+.chronos-momentum-delta.negative strong { color: var(--red); }
+.chronos-momentum-delta.neutral strong { color: var(--text-soft); }
+.chronos-momentum-delta.unavailable strong { color: var(--text-muted); }
+.chronos-momentum-sample,
+.chronos-momentum-reason { margin: 8px 0 0; color: var(--text-muted); font: 500 9px/1.4 var(--sans); }
+.chronos-momentum-reason { color: var(--text-soft); }
+.chronos-momentum-attack { margin-top: 9px; padding: 11px; border: 1px solid #D9D4EF; border-radius: 10px; background: #F8F6FD; }
+.chronos-momentum-attack-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.chronos-momentum-attack-head strong,
+.chronos-momentum-attack-head span { display: block; }
+.chronos-momentum-attack-head strong { color: var(--navy); font: 800 11px/1.3 var(--sans); }
+.chronos-momentum-attack-head span { margin-top: 2px; color: var(--text-muted); font: 500 9px/1.3 var(--sans); }
+.chronos-momentum-attack-head b { color: #5E49AD; font: 900 22px/1 var(--cond); }
+.chronos-momentum-attack > p { margin: 6px 0; color: var(--text-muted); font: 550 9px/1.3 var(--mono); }
+.chronos-momentum-games { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 1px; }
+.chronos-momentum-game { display: grid; flex: 0 0 auto; gap: 2px; min-width: 48px; padding: 6px 7px; border-radius: 7px; background: white; text-align: center; }
+.chronos-momentum-game small { color: var(--text-muted); font: 600 8px/1.2 var(--mono); }
+.chronos-momentum-game strong { color: var(--navy); font: 800 12px/1.1 var(--mono); }
+.chronos-momentum-empty { color: var(--text-muted); font: 500 10px/1.4 var(--sans); }
+.chronos-momentum-opponents { margin-top: 10px; }
+.chronos-momentum-opponents > small { color: var(--text-muted); font: 750 8px/1.3 var(--mono); letter-spacing: .07em; text-transform: uppercase; }
+.chronos-momentum-opponents > div { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+.chronos-momentum-opponent { padding: 4px 7px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text-soft); font: 550 8px/1.3 var(--sans); }
+.chronos-momentum-footnote { margin: 12px 0 0; color: var(--text-muted); font: 500 10px/1.55 var(--sans); }
+.chronos-momentum-team > header:not(.chronos-momentum-team-head) { margin-bottom: 7px; }
+.chronos-momentum-team > header:not(.chronos-momentum-team-head) h3 { margin: 0 0 5px; color: var(--navy); font: 850 18px/1.1 var(--cond); }
+.chronos-momentum-team > header:not(.chronos-momentum-team-head) span { color: var(--text-muted); font: 600 10px/1.3 var(--sans); }
+@media (max-width: 760px) {
+  .chronos-momentum-teams { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .chronos-momentum-card { padding: 14px 12px; }
+  .chronos-momentum-phase-grid { grid-template-columns: minmax(0, 1fr); }
+  .chronos-momentum-badge { white-space: normal; text-align: right; }
+}
+
+/* Athlete profiles: sample-aware rankings and per-game presence cards. */
+.athlete-rank-section,
+.athlete-impact-section,
+.athlete-history-section {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+.athlete-section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+.athlete-section-heading h3 {
+  margin: 3px 0 0;
+  color: var(--navy);
+  font: 850 22px/1.05 var(--cond);
+}
+.athlete-section-kicker {
+  color: var(--text-muted);
+  font: 750 9px/1.3 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.athlete-scope-badge,
+.athlete-impact-sample {
+  flex: none;
+  padding: 6px 9px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--text-soft);
+  font: 700 10px/1.2 var(--sans);
+}
+.athlete-rank-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+  gap: 10px;
+}
+.athlete-rank-card {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: linear-gradient(145deg, var(--surface), #F3F6FA);
+  box-shadow: 0 5px 16px rgba(7, 26, 47, .045);
+}
+.athlete-rank-label {
+  display: block;
+  min-height: 28px;
+  color: var(--text-muted);
+  font: 700 11px/1.3 var(--sans);
+}
+.athlete-rank-value {
+  display: block;
+  margin: 4px 0;
+  color: var(--navy);
+  font: 900 28px/1 var(--cond);
+  font-variant-numeric: tabular-nums;
+}
+.athlete-rank-sample {
+  color: var(--text-muted);
+  font: 600 10px/1.4 var(--mono);
+}
+.athlete-rank-scopes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 11px;
+  padding-top: 9px;
+  border-top: 1px solid var(--border);
+}
+.athlete-rank-scopes span { min-width: 0; }
+.athlete-rank-scopes small,
+.athlete-rank-scopes strong {
+  display: block;
+}
+.athlete-rank-scopes small { color: var(--text-muted); font: 600 9px/1.3 var(--sans); }
+.athlete-rank-scopes strong { margin-top: 2px; color: var(--text); font: 750 10px/1.35 var(--sans); }
+.athlete-rank-section > .note,
+.athlete-impact-section > .note { margin: 10px 0 0; }
+.athlete-impact-grid,
+.athlete-match-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.athlete-impact-grid > div,
+.athlete-match-stat-grid > div {
+  min-width: 0;
+  padding: 10px 11px;
+  border-radius: 9px;
+  background: var(--surface-alt);
+}
+.athlete-impact-grid small,
+.athlete-impact-grid strong,
+.athlete-match-stat-grid small,
+.athlete-match-stat-grid strong {
+  display: block;
+}
+.athlete-impact-grid small,
+.athlete-match-stat-grid small { color: var(--text-muted); font: 650 10px/1.3 var(--sans); }
+.athlete-impact-grid strong,
+.athlete-match-stat-grid strong { margin-top: 4px; color: var(--navy); font: 850 19px/1.05 var(--cond); font-variant-numeric: tabular-nums; }
+.athlete-impact-grid .positive,
+.athlete-match-stat-grid .positive { color: #087A54; }
+.athlete-impact-grid .negative,
+.athlete-match-stat-grid .negative { color: var(--red); }
+.athlete-match-list { display: grid; gap: 11px; }
+.athlete-match-card {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 4px 14px rgba(7, 26, 47, .035);
+}
+.athlete-match-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 14px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(110deg, #F3F6FA, var(--surface));
+}
+.athlete-match-header h4 { margin: 3px 0 0; color: var(--navy); font: 800 16px/1.15 var(--sans); }
+.athlete-match-points { flex: none; color: var(--navy); font: 900 23px/1 var(--cond); font-variant-numeric: tabular-nums; }
+.athlete-match-points small { display: block; margin-top: 3px; color: var(--text-muted); font: 650 9px/1.2 var(--sans); text-align: right; }
+.athlete-match-stat-grid { padding: 11px 12px; }
+.athlete-match-attack-detail { margin: -4px 12px 10px; color: var(--text-muted); font: 500 9px/1.4 var(--sans); }
+.athlete-match-impact { margin: 0 12px 12px; padding: 11px; border: 1px solid #C9E5D9; border-radius: 10px; background: #F1FAF5; }
+.athlete-match-impact-heading { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 0 0 8px; }
+.athlete-match-impact-heading strong { color: #145A42; font: 750 11px/1.3 var(--sans); }
+.athlete-match-impact-heading span { color: #286B53; font: 650 9px/1.3 var(--sans); }
+.athlete-match-coverage-note { margin: -3px 0 8px; color: #286B53; font: 550 9px/1.3 var(--mono); }
+.athlete-match-coverage-note { margin: -3px 0 8px; color: #286B53; font: 550 9px/1.3 var(--mono); }
+.athlete-match-impact .athlete-match-stat-grid { padding: 0; }
+.athlete-match-impact .athlete-match-stat-grid > div { background: rgba(255,255,255,.72); }
+.athlete-match-unavailable { display: grid; gap: 3px; margin: 0 12px 12px; padding: 11px 12px; border: 1px solid #F2D58C; border-radius: 9px; background: #FFFAE9; }
+.athlete-match-unavailable strong { color: #7C4A03; font: 750 11px/1.35 var(--sans); }
+.athlete-match-unavailable span { color: #725E37; font: 500 10px/1.4 var(--sans); }
+@media (max-width: 680px) {
+  .athlete-profile-card { padding: 16px 12px; }
+  .athlete-rank-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .athlete-rank-card { padding: 11px 10px; }
+  .athlete-rank-value { font-size: 24px; }
+  .athlete-rank-scopes { grid-template-columns: 1fr; gap: 5px; }
+  .athlete-impact-grid,
+  .athlete-match-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .athlete-section-heading { align-items: flex-start; }
+  .athlete-scope-badge,
+  .athlete-impact-sample { max-width: 48%; white-space: normal; text-align: right; }
+}
+
 </style></head>
 <body>
 <a class="sr-only" href="#main">Ir para o conteúdo</a>
@@ -4663,6 +4882,46 @@ function renderAthleteProfile(a) {
   const killVal = a.kill ?? a.metrics?.kill?.value;
   const effVal = a.eff ?? a.metrics?.eff?.value;
   const posVal = a.positive ?? a.metrics?.positive?.value;
+  const detailsLoading = athleteLoadState.get(C()?.id) === 'loading';
+  const rankings = a.rankings || {};
+  const impact = a.on_court_summary || {};
+  const totalPoints = a.observed ? a.observed.points_total : a.points;
+  const pointsPerGame = rankings.points_per_game?.value
+    ?? (totalPoints != null && a.games ? totalPoints / a.games : null);
+  const signed = (value, digits = 1) => {
+    if (value == null || !Number.isFinite(Number(value))) return '—';
+    const number = Number(value);
+    return `${number > 0 ? '+' : ''}${fmt(number, digits)}`;
+  };
+  const sampleText = rank => {
+    if (detailsLoading && !rank) return 'Carregando amostra…';
+    const sample = rank?.sample || {};
+    const minimum = rank?.minimum || {};
+    if (sample.games != null) return `${num(sample.games)} / ${num(minimum.games)} jogos`;
+    if (sample.attack_attempts != null) return `${num(sample.attack_attempts)} / ${num(minimum.attack_attempts)} tentativas`;
+    if (sample.eligible_rallies != null) return `${num(sample.eligible_rallies)} / ${num(minimum.eligible_rallies)} rallies`;
+    return 'Amostra indisponível';
+  };
+  const rankText = scope => {
+    if (detailsLoading && !scope) return 'Carregando…';
+    if (scope?.status === 'INSUFFICIENT_SAMPLE') return 'Amostra insuficiente';
+    if (scope?.status !== 'RANKED' || scope.rank == null) return 'Sem amostra elegível';
+    return `#${num(scope.rank)} de ${num(scope.eligible)}`;
+  };
+  const rankCards = [
+    { key: 'points_per_game', label: 'Pontos por jogo', value: rank => fmt(rank?.value) },
+    { key: 'kill', label: 'Eficácia · Kill%', value: rank => pct(rank?.value) },
+    { key: 'eff', label: 'Eficiência de ataque', value: rank => pct(rank?.value) },
+    { key: 'plus_minus_per_100', label: 'Plus/minus por 100 rallies', value: rank => signed(rank?.value, 2) },
+  ];
+  const matchHistory = [...(a.match_history || [])].reverse();
+  const matchReason = onCourt => {
+    if (onCourt.reason === 'SEM_ESCALACAO_CONFIAVEL') return 'Sem escalação confiável para calcular presença.';
+    if (onCourt.reason === 'SEM_RALLIES_RECONSTRUIDOS') return 'Rallies reconstruídos indisponíveis neste jogo.';
+    if (onCourt.reason === 'NUMERO_DE_CAMISA_INDISPONIVEL') return 'Número da camisa não pôde ser associado à atleta.';
+    if (onCourt.reason === 'SEM_RALLIES_ELEGIVEIS_COM_A_ATLETA') return 'Nenhum rally elegível registrou a atleta em quadra.';
+    return 'Presença em quadra indisponível.';
+  };
 
   return `
     <div class="athlete-profile-card" id="athlete-profile" tabindex="-1">
@@ -4676,10 +4935,10 @@ function renderAthleteProfile(a) {
 
       <!-- Grande Destaque -->
       <div class="athlete-big-stats">
-        <div class="stat-box" onclick="openMetricSheet('kill');">
+        <div class="stat-box">
           <span class="lbl">Pontos por jogo</span>
-          <span class="val">${fmt((a.points || 0) / Math.max(1, a.games || 1))}</span>
-          <span class="pct-pill">${num(a.points || 0)} pontos no total</span>
+          <span class="val">${fmt(pointsPerGame)}</span>
+          <span class="pct-pill">${totalPoints == null ? 'Pontos indisponíveis' : `${num(totalPoints)} pontos no total`}</span>
         </div>
         <div class="stat-box" onclick="openMetricSheet('eff');">
           <span class="lbl">Eficiência</span>
@@ -4687,7 +4946,7 @@ function renderAthleteProfile(a) {
           <span class="pct-pill">Ataque líquido</span>
         </div>
         <div class="stat-box" onclick="openMetricSheet('kill');">
-          <span class="lbl">Kill%</span>
+          <span class="lbl">Eficácia · Kill%</span>
           <span class="val">${pct(killVal)}</span>
           <span class="pct-pill">Finalizações</span>
         </div>
@@ -4703,7 +4962,7 @@ function renderAthleteProfile(a) {
         <div class="metric-card-interactive" onclick="openMetricSheet('kill');">
           <div class="category">Ataque</div>
           <div class="primary-num">${pct(killVal)}</div>
-          <div class="sub-detail">Kill% · Finalização</div>
+          <div class="sub-detail">Eficácia · Kill% por tentativa</div>
         </div>
         <div class="metric-card-interactive" onclick="openMetricSheet('positive');">
           <div class="category">Passe</div>
@@ -4721,6 +4980,99 @@ function renderAthleteProfile(a) {
           <div class="sub-detail">Pontos de bloqueio</div>
         </div>
       </div>
+
+      <section class="athlete-rank-section" aria-label="Rankings da atleta">
+        <div class="athlete-section-heading">
+          <div>
+            <span class="athlete-section-kicker">Comparação no recorte</span>
+            <h3>Rankings</h3>
+          </div>
+          <span class="athlete-scope-badge">${esc(competitionLabel(C()))}</span>
+        </div>
+        <div class="athlete-rank-grid">
+          ${rankCards.map(card => {
+            const rank = rankings[card.key];
+            return `
+              <article class="athlete-rank-card">
+                <span class="athlete-rank-label">${esc(card.label)}</span>
+                <strong class="athlete-rank-value">${detailsLoading && !rank ? '…' : card.value(rank)}</strong>
+                <span class="athlete-rank-sample">${esc(sampleText(rank))}</span>
+                <div class="athlete-rank-scopes">
+                  <span><small>Equipe</small><strong>${esc(rankText(rank?.team))}</strong></span>
+                  <span><small>Recorte</small><strong>${esc(rankText(rank?.cohort))}</strong></span>
+                </div>
+              </article>
+            `;
+          }).join('')}
+        </div>
+        <p class="note">Rankings usam apenas atletas que atingem o mínimo de amostra de cada indicador. Empates compartilham a mesma posição.</p>
+      </section>
+
+      <section class="athlete-impact-section" aria-label="Pontos durante presença em quadra">
+        <div class="athlete-section-heading">
+          <div>
+            <span class="athlete-section-kicker">Presença reconstruída</span>
+            <h3>Impacto em quadra</h3>
+          </div>
+          <span class="athlete-impact-sample">${impact.eligible_rallies ? `${num(impact.eligible_rallies)} rallies elegíveis` : 'Amostra indisponível'}</span>
+        </div>
+        ${detailsLoading ? '<p class="note">Carregando presença reconstruída…</p>' : impact.eligible_rallies ? `
+          <div class="athlete-impact-grid">
+            <div><small>Pontos da equipe</small><strong>${num(impact.points_for)}</strong></div>
+            <div><small>Pontos do adversário</small><strong>${num(impact.points_against)}</strong></div>
+            <div><small>Plus/minus total</small><strong class="${impact.plus_minus < 0 ? 'negative' : 'positive'}">${signed(impact.plus_minus, 0)}</strong></div>
+            <div><small>Jogos com presença</small><strong>${num(impact.matches_with_presence)}</strong></div>
+          </div>
+          <p class="note">Saldo descritivo de pontos nos rallies em que a escalação foi reconstruída com confiança alta.</p>
+        ` : '<p class="empty">Não há rallies elegíveis suficientes para calcular pontos a favor e contra.</p>'}
+      </section>
+
+      <section class="athlete-history-section" aria-label="Desempenho por jogo">
+        <div class="athlete-section-heading">
+          <div>
+            <span class="athlete-section-kicker">Match Report + súmula reconstruída</span>
+            <h3>Desempenho por jogo</h3>
+          </div>
+          <span class="athlete-impact-sample">${num(matchHistory.length)} jogos</span>
+        </div>
+        ${detailsLoading ? '<p class="note">Carregando histórico por jogo e rankings…</p>' : matchHistory.length ? `<div class="athlete-match-list">${matchHistory.map(match => {
+          const onCourt = match.on_court || {};
+          const reliable = ['COMPLETE', 'PARTIAL'].includes(onCourt.status) && onCourt.eligible_rallies > 0;
+          const coverageLabel = onCourt.status === 'COMPLETE' ? 'Cobertura completa' : 'Cobertura parcial';
+          return `
+            <article class="athlete-match-card">
+              <header class="athlete-match-header">
+                <div><span class="athlete-section-kicker">${esc(match.date || 'Data indisponível')}</span><h4>${esc(teamName(match.opponent || 'Adversário indisponível'))}</h4></div>
+                <span class="athlete-match-points">${match.points == null ? '—' : num(match.points)} <small>pontos</small></span>
+              </header>
+              <div class="athlete-match-stat-grid">
+                <div><small>Pontos de ataque</small><strong>${match.attack_points == null ? '—' : num(match.attack_points)}</strong></div>
+                <div><small>Ataques</small><strong>${match.attack_attempts == null ? '—' : num(match.attack_attempts)}</strong></div>
+                <div><small>Eficácia · Kill%</small><strong>${pct(match.kill_pct)}</strong></div>
+                <div><small>Eficiência</small><strong>${pct(match.eff_pct)}</strong></div>
+              </div>
+              <p class="athlete-match-attack-detail">Ataque líquido: pontos − erros (${match.attack_errors == null ? '—' : num(match.attack_errors)}) − bloqueios sofridos (${match.attack_blocked == null ? '—' : num(match.attack_blocked)}) · tentativas: ${match.attack_attempts == null ? '—' : num(match.attack_attempts)}</p>
+              ${reliable ? `
+                <div class="athlete-match-impact">
+                  <div class="athlete-match-impact-heading"><strong>Enquanto esteve em quadra</strong><span>${coverageLabel}</span></div>
+                  <p class="athlete-match-coverage-note">${num(onCourt.team_rallies_reliable)} de ${num(onCourt.team_rallies_total)} rallies do jogo com escalação confiável</p>
+                  <div class="athlete-match-stat-grid">
+                    <div><small>Pontos pró</small><strong>${num(onCourt.points_for)}</strong></div>
+                    <div><small>Pontos contra</small><strong>${num(onCourt.points_against)}</strong></div>
+                    <div><small>Plus/minus</small><strong class="${onCourt.plus_minus < 0 ? 'negative' : 'positive'}">${signed(onCourt.plus_minus, 0)}</strong></div>
+                    <div><small>Rallies elegíveis</small><strong>${num(onCourt.eligible_rallies)}</strong></div>
+                  </div>
+                </div>
+              ` : `
+                <div class="athlete-match-unavailable">
+                  <strong>${onCourt.status === 'NO_ELIGIBLE_PRESENCE' ? 'Sem presença elegível registrada' : onCourt.reason === 'NUMERO_DE_CAMISA_INDISPONIVEL' ? 'Camisa não identificada' : 'Sem escalação confiável'}</strong>
+                  <span>${esc(matchReason(onCourt))}</span>
+                </div>
+              `}
+            </article>
+          `;
+        }).join('')}</div>` : '<p class="empty">Sem registros de Match Report neste recorte.</p>'}
+      </section>
 
       <div style="margin-top:16px;display:flex;justify-content:flex-end;">
         <button type="button" class="btn-primary" data-add-compare-athlete="${esc(a.name)}" data-team="${esc(a.teamName || a.team)}">+ Adicionar à Comparação</button>
@@ -5215,6 +5567,8 @@ function renderPredictionsPage() {
   const selectedCohort = selectedOption?.cohort || null;
   state.chronosCohortId = selectedCohortKey;
   const pool = cf.teams.filter(team => chronosCohortKey(team.cohort) === selectedCohortKey);
+  const momentumCohort = (DATA.cohorts || []).find(cohort => chronosCohortKey(cohort) === selectedCohortKey);
+  const momentumByTeam = new Map((momentumCohort?.teams || []).map(team => [team.team, team.momentum]));
   const sortedNames = [...pool].sort((a, b) => a.team.localeCompare(b.team, 'pt-BR'));
 
   const selA = sortedNames.some(team => team.team === state.chronosTeamA)
@@ -5320,6 +5674,78 @@ function renderPredictionsPage() {
       </article>
     `;
   }).join('');
+
+  const momentumReason = phase => {
+    if (phase?.status === 'NO_EXPECTATION') return 'Sem histórico anterior suficiente para calcular a expectativa.';
+    if (phase?.status === 'UNAVAILABLE') return 'Sem rallies reconstruídos nesta fase na janela recente.';
+    if (phase?.status === 'INSUFFICIENT_SAMPLE') {
+      return `A diferença só é classificada com ${num(phase.minimum?.covered_matches || 3)} jogos cobertos e ${num(phase.minimum?.rallies || 50)} rallies; amostra atual: ${num(phase.covered_matches || 0)} jogos e ${num(phase.expected_n || 0)} rallies.`;
+    }
+    return 'Cobertura suficiente para leitura contextual.';
+  };
+  const momentumPhaseHtml = (phase, label, subtitle) => {
+    const observed = phase?.observed ?? phase?.observed_raw;
+    const delta = phase?.delta_pp;
+    const deltaClass = delta == null ? 'unavailable' : delta > 0 ? 'positive' : delta < 0 ? 'negative' : 'neutral';
+    const sample = phase?.expected_n
+      ? `${num(phase.expected_n)} rallies comparáveis · ${num(phase.covered_matches || 0)} jogos cobertos`
+      : `${num(phase?.reconstructed_n || 0)} rallies reconstruídos · sem expectativa prévia`;
+    return `
+      <div class="chronos-momentum-metric">
+        <div class="chronos-momentum-metric-head"><strong>${esc(label)}</strong><span>${esc(subtitle)}</span></div>
+        <div class="chronos-momentum-values">
+          <span><small>Observado</small><strong>${pct(observed)}</strong></span>
+          <span><small>Esperado</small><strong>${pct(phase?.expected)}</strong></span>
+          <span class="chronos-momentum-delta ${deltaClass}"><small>Diferença</small><strong>${delta == null ? '—' : `${delta > 0 ? '+' : ''}${fmt(delta)} pp`}</strong></span>
+        </div>
+        <p class="chronos-momentum-sample">${esc(sample)}</p>
+        <p class="chronos-momentum-reason">${esc(momentumReason(phase))}</p>
+      </div>
+    `;
+  };
+  const momentumTeamHtml = (teamNameValue, tone) => {
+    if (!teamNameValue) return '';
+    const summary = momentumByTeam.get(teamNameValue);
+    if (!summary) {
+      return `<article class="chronos-momentum-team ${tone}"><header><h3>${esc(teamName(teamNameValue))}</h3><span>Sem histórico contextual neste recorte</span></header><p class="chronos-momentum-reason">O momento da equipe não pôde ser calculado para esta temporada.</p></article>`;
+    }
+    const attack = summary.attack_efficiency || {};
+    const games = attack.games || [];
+    const recentGames = (summary.matches || []).map(match =>
+      `<span class="chronos-momentum-opponent">${esc(match.date || 'Data indisponível')} · ${esc(teamName(match.opponent || 'adversário indisponível'))}</span>`
+    ).join('');
+    const attackGames = games.map(game =>
+      `<span class="chronos-momentum-game"><small>${esc((game.date || '').slice(5) || '—')}</small><strong>${pct(game.value)}</strong></span>`
+    ).join('');
+    return `
+      <article class="chronos-momentum-team ${tone}">
+        <header class="chronos-momentum-team-head">
+          <div><span class="chronos-momentum-team-label">Equipe selecionada</span><h3>${esc(teamName(teamNameValue))}</h3></div>
+          <span class="chronos-momentum-window">${num(summary.matches_in_window || 0)} de ${num(summary.window_size || 5)} jogos</span>
+        </header>
+        <div class="chronos-momentum-phase-grid">
+          ${momentumPhaseHtml(summary.so, 'Side-out', 'recebendo saque')}
+          ${momentumPhaseHtml(summary.bp, 'Break-point', 'sacando')}
+        </div>
+        <div class="chronos-momentum-attack">
+          <div class="chronos-momentum-attack-head"><div><strong>Eficiência de ataque</strong><span>Match Report · observada sem ajuste por adversário</span></div><b>${pct(attack.observed)}</b></div>
+          <p>${attack.attempts == null ? '— tentativas' : `${num(attack.attempts)} tentativas`} · ${num(attack.covered_matches || 0)} jogos cobertos na janela</p>
+          <div class="chronos-momentum-games">${attackGames || '<span class="chronos-momentum-empty">Sem tentativas de ataque disponíveis na janela.</span>'}</div>
+        </div>
+        <div class="chronos-momentum-opponents"><small>Janela recente</small><div>${recentGames || '<span class="chronos-momentum-empty">Sem jogos cobertos.</span>'}</div></div>
+      </article>
+    `;
+  };
+  const momentumPanelHtml = `
+    <section class="chronos-card chronos-momentum-card" aria-labelledby="chronos-momentum-title">
+      <div class="chronos-section-head">
+        <div><span class="chronos-momentum-kicker">Contexto experimental · últimos cinco jogos</span><h2 id="chronos-momentum-title">Momento da equipe</h2><span class="chronos-team-sub">Side-out e break-point comparados ao esperado pré-jogo; eficiência de ataque observada em separado.</span></div>
+        <span class="chronos-momentum-badge">Não altera as probabilidades</span>
+      </div>
+      <div class="chronos-momentum-teams">${momentumTeamHtml(selA, 'team-a')}${momentumTeamHtml(selB, 'team-b') || (!selB ? '<div class="chronos-inline-empty"><strong>Selecione uma segunda equipe</strong><span>O momento aparece para as equipes escolhidas neste recorte.</span></div>' : '')}</div>
+      <p class="chronos-momentum-footnote">SO/BP usam rallies reconstruídos e expectativas calculadas só com jogos anteriores à partida. As diferenças ajustadas aparecem apenas com ao menos três jogos cobertos e 50 rallies por fase. O painel é descritivo e não entra no simulador nem nas previsões Chronos-2 ou L2.</p>
+    </section>
+  `;
 
   const teamNames = new Set(pool.map(team => team.team));
   const allCohortUpcoming = (cf.upcoming_matchups || [])
@@ -5544,6 +5970,7 @@ function renderPredictionsPage() {
 
       ${renderSuperligaStandings((DATA.cohorts || []).find(cohort => chronosCohortKey(cohort) === selectedCohortKey), cf)}
       ${trendHtml}
+      ${momentumPanelHtml}
       ${upcomingHtml}
 
       <section class="chronos-card" id="chronos-simulator-card">
