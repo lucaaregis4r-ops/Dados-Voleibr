@@ -94,8 +94,9 @@ def _rank_record(value, sample_size, metric_key, team_peers, cohort_peers):
     eligible = sample_size >= minimum and value is not None
 
     def scope_record(peers):
-        values = [peer[metric_key]['value'] for peer in peers
-                  if peer[metric_key]['sample'] >= minimum and peer[metric_key]['value'] is not None]
+        values = [peer['values'][metric_key] for peer in peers
+                  if peer['samples'][metric_key] >= minimum
+                  and peer['values'][metric_key] is not None]
         return {
             'rank': _place(value, values) if eligible else None,
             'eligible': len(values),
