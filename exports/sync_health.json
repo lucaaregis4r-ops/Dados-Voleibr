@@ -1,10 +1,10 @@
 {
   "status": "HEALTHY",
-  "started_at": "2026-12-10T21:07:17.651572-03:00",
-  "finished_at": "2026-12-10T21:07:57.228412-03:00",
-  "last_full_success": "2026-12-10T21:07:57.228412-03:00",
-  "database_match_count": 738,
-  "new_matches": 2,
+  "started_at": "2026-12-11T12:01:16.218835-03:00",
+  "finished_at": "2026-12-11T12:01:44.879923-03:00",
+  "last_full_success": "2026-12-11T12:01:44.879923-03:00",
+  "database_match_count": 739,
+  "new_matches": 1,
   "updated_matches": 0,
   "sources": {
     "calendar": {
@@ -61,41 +61,41 @@
       "status": "HEALTHY",
       "severity": "OPTIONAL",
       "description": "Official match scoresheets",
-      "attempted": 94,
-      "successful": 85,
+      "attempted": 95,
+      "successful": 86,
       "failed": 0,
       "latest_source_date": null,
-      "message": "85/94 registros"
+      "message": "86/95 registros"
     },
     "match_reports": {
       "status": "HEALTHY",
       "severity": "CRITICAL",
       "description": "Official technical match reports",
-      "attempted": 94,
-      "successful": 93,
+      "attempted": 95,
+      "successful": 94,
       "failed": 0,
       "latest_source_date": null,
-      "message": "93/94 registros"
+      "message": "94/95 registros"
     },
     "libero_reports": {
       "status": "HEALTHY",
       "severity": "OPTIONAL",
       "description": "Libero control sheets",
-      "attempted": 94,
-      "successful": 88,
+      "attempted": 95,
+      "successful": 89,
       "failed": 0,
       "latest_source_date": null,
-      "message": "88/94 registros"
+      "message": "89/95 registros"
     },
     "play_by_play": {
       "status": "UNAVAILABLE",
       "severity": "OPTIONAL",
       "description": "Play-by-play (sequência lance a lance)",
-      "attempted": 94,
+      "attempted": 95,
       "successful": 0,
       "failed": 0,
       "latest_source_date": null,
-      "message": "0/94 registros · Provedor bloqueou o acesso ao lance a lance"
+      "message": "0/95 registros · Provedor bloqueou o acesso ao lance a lance"
     },
     "cbi_sub16_feminino": {
       "status": "HEALTHY",
@@ -119,11 +119,11 @@
     }
   },
   "validation": {
-    "valid_matches": 693,
+    "valid_matches": 694,
     "valid_with_warnings": 45,
     "failed": 0,
-    "rallies": 87307,
-    "high_confidence_rotations": 32257,
-    "high_confidence_lineups": 39592
+    "rallies": 87440,
+    "high_confidence_rotations": 32390,
+    "high_confidence_lineups": 39717
   }
 }
