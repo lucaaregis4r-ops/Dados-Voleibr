@@ -9750,6 +9750,21 @@
     "season": "2026-2027"
   },
   {
+    "match_id": 2585049,
+    "date": "2026-12-12T00:00:00",
+    "time_str": "20:47",
+    "competition": "SUPERLIGA",
+    "category": "A",
+    "gender": "feminino",
+    "home_team": "E.C. PINHEIROS",
+    "away_team": "GERDAU MINAS",
+    "home_sets": 0,
+    "away_sets": 3,
+    "validation_status": "VALID",
+    "created_at": "2026-12-14T05:02:59.534614",
+    "season": "2026-2027"
+  },
+  {
     "match_id": 2585052,
     "date": "2026-11-03T00:00:00",
     "time_str": "17:42",
