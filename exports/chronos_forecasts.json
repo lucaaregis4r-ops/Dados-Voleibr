@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T06:03:34.973462+00:00",
+  "generated_at": "2026-12-15T06:08:35.779188+00:00",
   "model_version": "chronos-2-local-v2",
   "model_id": "amazon/chronos-2",
   "metric_class": "EXPERIMENTAL",
@@ -58,7 +58,7 @@
     }
   ],
   "teams_count": 23,
-  "upcoming_count": 139,
+  "upcoming_count": 138,
   "teams": [
     {
       "team": "ABEL MODA BRUSQUE VÔLEI",
@@ -8458,48 +8458,6 @@
   ],
   "upcoming_matchups": [
     {
-      "match_id": 2585053,
-      "match_date": "2026-12-14",
-      "match_time": "22:30",
-      "home_team": "FLUMINENSE",
-      "away_team": "BRASÍLIA VÔLEI",
-      "home_step": 1,
-      "away_step": 1,
-      "cohort": {
-        "competition": "SUPERLIGA",
-        "category": "A",
-        "gender": "feminino",
-        "season": "2026-2027"
-      },
-      "probabilities": {
-        "FLUMINENSE": 44.8,
-        "BRASÍLIA VÔLEI": 55.2
-      },
-      "favorite": "BRASÍLIA VÔLEI",
-      "expected_kpis": {
-        "so": {
-          "home": 65.37,
-          "away": 67.78
-        },
-        "bp": {
-          "home": 26.59,
-          "away": 24.65
-        },
-        "eff": {
-          "home": 23.55,
-          "away": 28.09
-        },
-        "kill": {
-          "home": 40.66,
-          "away": 41.35
-        },
-        "positive": {
-          "home": 63.21,
-          "away": 49.45
-        }
-      }
-    },
-    {
       "match_id": 2585050,
       "match_date": "2026-12-15",
       "match_time": "01:00",
@@ -8757,7 +8715,7 @@
       "match_time": "01:00",
       "home_team": "BRASÍLIA VÔLEI",
       "away_team": "SESI VÔLEI BAURU",
-      "home_step": 2,
+      "home_step": 1,
       "away_step": 1,
       "cohort": {
         "competition": "SUPERLIGA",
@@ -8766,29 +8724,29 @@
         "season": "2026-2027"
       },
       "probabilities": {
-        "BRASÍLIA VÔLEI": 70.0,
-        "SESI VÔLEI BAURU": 30.0
+        "BRASÍLIA VÔLEI": 70.8,
+        "SESI VÔLEI BAURU": 29.2
       },
       "favorite": "BRASÍLIA VÔLEI",
       "expected_kpis": {
         "so": {
-          "home": 67.85,
+          "home": 67.78,
           "away": 42.86
         },
         "bp": {
-          "home": 24.45,
+          "home": 24.65,
           "away": 35.88
         },
         "eff": {
-          "home": 27.26,
+          "home": 28.09,
           "away": 26.47
         },
         "kill": {
-          "home": 40.75,
+          "home": 41.35,
           "away": 40.64
         },
         "positive": {
-          "home": 48.74,
+          "home": 49.45,
           "away": 55.19
         }
       }
@@ -8800,7 +8758,7 @@
       "home_team": "BATAVO MACKENZIE",
       "away_team": "FLUMINENSE",
       "home_step": 2,
-      "away_step": 2,
+      "away_step": 1,
       "cohort": {
         "competition": "SUPERLIGA",
         "category": "A",
@@ -8808,30 +8766,30 @@
         "season": "2026-2027"
       },
       "probabilities": {
-        "BATAVO MACKENZIE": 43.6,
-        "FLUMINENSE": 56.4
+        "BATAVO MACKENZIE": 41.6,
+        "FLUMINENSE": 58.4
       },
       "favorite": "FLUMINENSE",
       "expected_kpis": {
         "so": {
           "home": 52.98,
-          "away": 64.96
+          "away": 65.37
         },
         "bp": {
           "home": 30.38,
-          "away": 25.96
+          "away": 26.59
         },
         "eff": {
           "home": 27.94,
-          "away": 23.01
+          "away": 23.55
         },
         "kill": {
           "home": 39.04,
-          "away": 40.04
+          "away": 40.66
         },
         "positive": {
           "home": 51.17,
-          "away": 59.34
+          "away": 63.21
         }
       }
     },
@@ -9262,7 +9220,7 @@
       "home_team": "SANCOR SEGUROS VÔLEI",
       "away_team": "FLUMINENSE",
       "home_step": 3,
-      "away_step": 3,
+      "away_step": 2,
       "cohort": {
         "competition": "SUPERLIGA",
         "category": "A",
@@ -9270,30 +9228,30 @@
         "season": "2026-2027"
       },
       "probabilities": {
-        "SANCOR SEGUROS VÔLEI": 27.8,
-        "FLUMINENSE": 72.2
+        "SANCOR SEGUROS VÔLEI": 27.3,
+        "FLUMINENSE": 72.7
       },
       "favorite": "FLUMINENSE",
       "expected_kpis": {
         "so": {
           "home": 50.27,
-          "away": 65.19
+          "away": 64.96
         },
         "bp": {
           "home": 22.58,
-          "away": 25.43
+          "away": 25.96
         },
         "eff": {
           "home": 25.57,
-          "away": 22.8
+          "away": 23.01
         },
         "kill": {
           "home": 40.74,
-          "away": 39.92
+          "away": 40.04
         },
         "positive": {
           "home": 45.37,
-          "away": 57.02
+          "away": 59.34
         }
       }
     },
@@ -9388,7 +9346,7 @@
       "home_team": "OSASCO SÃO CRISTÓVÃO SAÚDE",
       "away_team": "BRASÍLIA VÔLEI",
       "home_step": 3,
-      "away_step": 3,
+      "away_step": 2,
       "cohort": {
         "competition": "SUPERLIGA",
         "category": "A",
@@ -9396,30 +9354,30 @@
         "season": "2026-2027"
       },
       "probabilities": {
-        "OSASCO SÃO CRISTÓVÃO SAÚDE": 39.7,
-        "BRASÍLIA VÔLEI": 60.3
+        "OSASCO SÃO CRISTÓVÃO SAÚDE": 39.2,
+        "BRASÍLIA VÔLEI": 60.8
       },
       "favorite": "BRASÍLIA VÔLEI",
       "expected_kpis": {
         "so": {
           "home": 56.02,
-          "away": 68.29
+          "away": 67.85
         },
         "bp": {
           "home": 27.74,
-          "away": 24.38
+          "away": 24.45
         },
         "eff": {
           "home": 29.1,
-          "away": 26.21
+          "away": 27.26
         },
         "kill": {
           "home": 48.88,
-          "away": 40.32
+          "away": 40.75
         },
         "positive": {
           "home": 41.96,
-          "away": 48.6
+          "away": 48.74
         }
       }
     },
@@ -9640,7 +9598,7 @@
       "home_team": "E.C. PINHEIROS",
       "away_team": "FLUMINENSE",
       "home_step": 3,
-      "away_step": 4,
+      "away_step": 3,
       "cohort": {
         "competition": "SUPERLIGA",
         "category": "A",
@@ -9648,30 +9606,30 @@
         "season": "2026-2027"
       },
       "probabilities": {
-        "E.C. PINHEIROS": 7.5,
-        "FLUMINENSE": 92.5
+        "E.C. PINHEIROS": 7.0,
+        "FLUMINENSE": 93.0
       },
       "favorite": "FLUMINENSE",
       "expected_kpis": {
         "so": {
           "home": 34.02,
-          "away": 64.44
+          "away": 65.19
         },
         "bp": {
           "home": 23.34,
-          "away": 25.04
+          "away": 25.43
         },
         "eff": {
           "home": 8.07,
-          "away": 22.53
+          "away": 22.8
         },
         "kill": {
           "home": 32.6,
-          "away": 39.74
+          "away": 39.92
         },
         "positive": {
           "home": 37.56,
-          "away": 56.11
+          "away": 57.02
         }
       }
     },
@@ -9850,7 +9808,7 @@
       "home_team": "SESC RJ FLAMENGO",
       "away_team": "BRASÍLIA VÔLEI",
       "home_step": 4,
-      "away_step": 4,
+      "away_step": 3,
       "cohort": {
         "competition": "SUPERLIGA",
         "category": "A",
@@ -9858,30 +9816,30 @@
         "season": "2026-2027"
       },
       "probabilities": {
-        "SESC RJ FLAMENGO": 57.4,
-        "BRASÍLIA VÔLEI": 42.6
+        "SESC RJ FLAMENGO": 54.7,
+        "BRASÍLIA VÔLEI": 45.3
       },
       "favorite": "SESC RJ FLAMENGO",
       "expected_kpis": {
         "so": {
           "home": 59.2,
-          "away": 67.01
+          "away": 68.29
         },
         "bp": {
           "home": 33.87,
-          "away": 24.26
+          "away": 24.38
         },
         "eff": {
           "home": 30.29,
-          "away": 25.58
+          "away": 26.21
         },
         "kill": {
           "home": 45.18,
-          "away": 39.98
+          "away": 40.32
         },
         "positive": {
           "home": 57.63,
-          "away": 48.32
+          "away": 48.6
         }
       }
     },
@@ -10017,7 +9975,7 @@
       "match_time": "01:00",
       "home_team": "FLUMINENSE",
       "away_team": "DENTIL PRAIA CLUBE",
-      "home_step": 5,
+      "home_step": 4,
       "away_step": 5,
       "cohort": {
         "competition": "SUPERLIGA",
@@ -10026,29 +9984,29 @@
         "season": "2026-2027"
       },
       "probabilities": {
-        "FLUMINENSE": 65.3,
-        "DENTIL PRAIA CLUBE": 34.7
+        "FLUMINENSE": 65.5,
+        "DENTIL PRAIA CLUBE": 34.5
       },
       "favorite": "FLUMINENSE",
       "expected_kpis": {
         "so": {
-          "home": 64.82,
+          "home": 64.44,
           "away": 47.75
         },
         "bp": {
-          "home": 24.53,
+          "home": 25.04,
           "away": 30.25
         },
         "eff": {
-          "home": 22.45,
+          "home": 22.53,
           "away": 23.7
         },
         "kill": {
-          "home": 39.61,
+          "home": 39.74,
           "away": 39.77
         },
         "positive": {
-          "home": 55.96,
+          "home": 56.11,
           "away": 56.07
         }
       }
@@ -10521,7 +10479,7 @@
       "match_time": "22:30",
       "home_team": "BRASÍLIA VÔLEI",
       "away_team": "GERDAU MINAS",
-      "home_step": 5,
+      "home_step": 4,
       "away_step": 4,
       "cohort": {
         "competition": "SUPERLIGA",
@@ -10530,29 +10488,29 @@
         "season": "2026-2027"
       },
       "probabilities": {
-        "BRASÍLIA VÔLEI": 50.5,
-        "GERDAU MINAS": 49.5
+        "BRASÍLIA VÔLEI": 52.2,
+        "GERDAU MINAS": 47.8
       },
       "favorite": "BRASÍLIA VÔLEI",
       "expected_kpis": {
         "so": {
-          "home": 66.0,
+          "home": 67.01,
           "away": 55.74
         },
         "bp": {
-          "home": 24.12,
+          "home": 24.26,
           "away": 34.58
         },
         "eff": {
-          "home": 25.64,
+          "home": 25.58,
           "away": 24.85
         },
         "kill": {
-          "home": 39.92,
+          "home": 39.98,
           "away": 41.27
         },
         "positive": {
-          "home": 48.17,
+          "home": 48.32,
           "away": 41.49
         }
       }
@@ -10647,7 +10605,7 @@
       "match_time": "01:00",
       "home_team": "FLUMINENSE",
       "away_team": "SESI VÔLEI BAURU",
-      "home_step": 6,
+      "home_step": 5,
       "away_step": 5,
       "cohort": {
         "competition": "SUPERLIGA",
@@ -10900,7 +10858,7 @@
       "home_team": "DENTIL PRAIA CLUBE",
       "away_team": "BRASÍLIA VÔLEI",
       "home_step": 7,
-      "away_step": 6,
+      "away_step": 5,
       "cohort": {
         "competition": "SUPERLIGA",
         "category": "A",
@@ -11068,7 +11026,7 @@
       "home_team": "OSASCO SÃO CRISTÓVÃO SAÚDE",
       "away_team": "FLUMINENSE",
       "home_step": 7,
-      "away_step": 7,
+      "away_step": 6,
       "cohort": {
         "competition": "SUPERLIGA",
         "category": "A",
@@ -11235,7 +11193,7 @@
       "match_time": "22:30",
       "home_team": "BRASÍLIA VÔLEI",
       "away_team": "ABEL MODA BRUSQUE VÔLEI",
-      "home_step": 7,
+      "home_step": 6,
       "away_step": 8,
       "cohort": {
         "competition": "SUPERLIGA",
@@ -11361,7 +11319,7 @@
       "match_time": "01:00",
       "home_team": "FLUMINENSE",
       "away_team": "SESC RJ FLAMENGO",
-      "home_step": 8,
+      "home_step": 7,
       "away_step": 8,
       "cohort": {
         "competition": "SUPERLIGA",
@@ -11613,7 +11571,7 @@
       "match_time": "22:30",
       "home_team": "BRASÍLIA VÔLEI",
       "away_team": "FLOR DE YPÊ PAULISTANO BARUERI",
-      "home_step": 8,
+      "home_step": 7,
       "away_step": 7,
       "cohort": {
         "competition": "SUPERLIGA",
@@ -11782,7 +11740,7 @@
       "home_team": "GERDAU MINAS",
       "away_team": "FLUMINENSE",
       "home_step": 7,
-      "away_step": 9,
+      "away_step": 8,
       "cohort": {
         "competition": "SUPERLIGA",
         "category": "A",
@@ -11866,7 +11824,7 @@
       "home_team": "E.C. PINHEIROS",
       "away_team": "BRASÍLIA VÔLEI",
       "home_step": 8,
-      "away_step": 9,
+      "away_step": 8,
       "cohort": {
         "competition": "SUPERLIGA",
         "category": "A",
@@ -12244,7 +12202,7 @@
       "home_team": "SANCOR SEGUROS VÔLEI",
       "away_team": "BRASÍLIA VÔLEI",
       "home_step": 10,
-      "away_step": 10,
+      "away_step": 9,
       "cohort": {
         "competition": "SUPERLIGA",
         "category": "A",
@@ -12832,7 +12790,7 @@
       "home_team": "ABEL MODA BRUSQUE VÔLEI",
       "away_team": "FLUMINENSE",
       "home_step": 11,
-      "away_step": 10,
+      "away_step": 9,
       "cohort": {
         "competition": "SUPERLIGA",
         "category": "A",
@@ -12873,7 +12831,7 @@
       "match_time": "22:30",
       "home_team": "BRASÍLIA VÔLEI",
       "away_team": "BATAVO MACKENZIE",
-      "home_step": 11,
+      "home_step": 10,
       "away_step": 10,
       "cohort": {
         "competition": "SUPERLIGA",
@@ -13125,7 +13083,7 @@
       "match_time": "23:30",
       "home_team": "FLUMINENSE",
       "away_team": "FLOR DE YPÊ PAULISTANO BARUERI",
-      "home_step": 11,
+      "home_step": 10,
       "away_step": 10,
       "cohort": {
         "competition": "SUPERLIGA",
@@ -13209,8 +13167,8 @@
       "match_time": "22:30",
       "home_team": "BRASÍLIA VÔLEI",
       "away_team": "FLUMINENSE",
-      "home_step": 12,
-      "away_step": 12,
+      "home_step": 11,
+      "away_step": 11,
       "cohort": {
         "competition": "SUPERLIGA",
         "category": "A",
@@ -13630,7 +13588,7 @@
       "home_team": "SESI VÔLEI BAURU",
       "away_team": "BRASÍLIA VÔLEI",
       "home_step": 13,
-      "away_step": 13,
+      "away_step": 12,
       "cohort": {
         "competition": "SUPERLIGA",
         "category": "A",
@@ -13671,7 +13629,7 @@
       "match_time": "00:00",
       "home_team": "FLUMINENSE",
       "away_team": "BATAVO MACKENZIE",
-      "home_step": 13,
+      "home_step": 12,
       "away_step": 13,
       "cohort": {
         "competition": "SUPERLIGA",
