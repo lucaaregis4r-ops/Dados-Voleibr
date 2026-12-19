@@ -9885,6 +9885,21 @@
     "season": "2026-2027"
   },
   {
+    "match_id": 2585057,
+    "date": "2026-12-18T00:00:00",
+    "time_str": "20:52",
+    "competition": "SUPERLIGA",
+    "category": "A",
+    "gender": "feminino",
+    "home_team": "BRASÍLIA VÔLEI",
+    "away_team": "SESI VÔLEI BAURU",
+    "home_sets": 0,
+    "away_sets": 3,
+    "validation_status": "VALID",
+    "created_at": "2026-12-19T17:01:48.043002",
+    "season": "2026-2027"
+  },
+  {
     "match_id": 2590820,
     "date": "2026-10-15T00:00:00",
     "time_str": "08:29",
