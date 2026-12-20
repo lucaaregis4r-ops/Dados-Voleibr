@@ -1,9 +1,9 @@
 {
   "status": "HEALTHY",
-  "started_at": "2026-12-20T05:05:59.658144-03:00",
-  "finished_at": "2026-12-20T05:06:33.475032-03:00",
-  "last_full_success": "2026-12-20T05:06:33.475032-03:00",
-  "database_match_count": 756,
+  "started_at": "2026-12-20T11:32:31.408281-03:00",
+  "finished_at": "2026-12-20T11:33:05.250025-03:00",
+  "last_full_success": "2026-12-20T11:33:05.250025-03:00",
+  "database_match_count": 757,
   "new_matches": 1,
   "updated_matches": 0,
   "sources": {
@@ -61,41 +61,41 @@
       "status": "HEALTHY",
       "severity": "OPTIONAL",
       "description": "Official match scoresheets",
-      "attempted": 92,
+      "attempted": 93,
       "successful": 85,
       "failed": 0,
       "latest_source_date": null,
-      "message": "85/92 registros"
+      "message": "85/93 registros"
     },
     "match_reports": {
       "status": "HEALTHY",
       "severity": "CRITICAL",
       "description": "Official technical match reports",
-      "attempted": 92,
-      "successful": 92,
+      "attempted": 93,
+      "successful": 93,
       "failed": 0,
       "latest_source_date": null,
-      "message": "92/92 registros"
+      "message": "93/93 registros"
     },
     "libero_reports": {
       "status": "HEALTHY",
       "severity": "OPTIONAL",
       "description": "Libero control sheets",
-      "attempted": 92,
-      "successful": 88,
+      "attempted": 93,
+      "successful": 89,
       "failed": 0,
       "latest_source_date": null,
-      "message": "88/92 registros"
+      "message": "89/93 registros"
     },
     "play_by_play": {
       "status": "UNAVAILABLE",
       "severity": "OPTIONAL",
       "description": "Play-by-play (sequência lance a lance)",
-      "attempted": 92,
+      "attempted": 93,
       "successful": 0,
       "failed": 0,
       "latest_source_date": null,
-      "message": "0/92 registros · Provedor bloqueou o acesso ao lance a lance"
+      "message": "0/93 registros · Provedor bloqueou o acesso ao lance a lance"
     },
     "cbi_sub16_feminino": {
       "status": "HEALTHY",
@@ -119,7 +119,7 @@
     }
   },
   "validation": {
-    "valid_matches": 711,
+    "valid_matches": 712,
     "valid_with_warnings": 45,
     "failed": 0,
     "rallies": 89857,
