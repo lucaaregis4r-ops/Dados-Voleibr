@@ -63259,22 +63259,6 @@
       {
         "competition": "SUPERLIGA",
         "category": "A",
-        "gender": "masculino",
-        "season": "2024-2025",
-        "team": "JOINVILLE VÔLEI",
-        "matches": 7,
-        "so_points": 289,
-        "so_receptions": 513,
-        "so_pct": 56.3,
-        "so_rate": 1.78,
-        "bp_points": 124,
-        "bp_serves": 600,
-        "bp_pct": 20.7,
-        "bp_rate": 4.84
-      },
-      {
-        "competition": "SUPERLIGA",
-        "category": "A",
         "gender": "feminino",
         "season": "2026-2027",
         "team": "GERDAU MINAS",
@@ -63287,6 +63271,22 @@
         "bp_serves": 699,
         "bp_pct": 32.3,
         "bp_rate": 3.09
+      },
+      {
+        "competition": "SUPERLIGA",
+        "category": "A",
+        "gender": "masculino",
+        "season": "2024-2025",
+        "team": "JOINVILLE VÔLEI",
+        "matches": 7,
+        "so_points": 289,
+        "so_receptions": 513,
+        "so_pct": 56.3,
+        "so_rate": 1.78,
+        "bp_points": 124,
+        "bp_serves": 600,
+        "bp_pct": 20.7,
+        "bp_rate": 4.84
       },
       {
         "competition": "SUPERLIGA",
@@ -63451,22 +63451,6 @@
       {
         "competition": "SUPERLIGA",
         "category": "A",
-        "gender": "feminino",
-        "season": "2026-2027",
-        "team": "DENTIL PRAIA CLUBE",
-        "matches": 8,
-        "so_points": 304,
-        "so_receptions": 566,
-        "so_pct": 53.7,
-        "so_rate": 1.86,
-        "bp_points": 196,
-        "bp_serves": 645,
-        "bp_pct": 30.4,
-        "bp_rate": 3.29
-      },
-      {
-        "competition": "SUPERLIGA",
-        "category": "A",
         "gender": "masculino",
         "season": "2024-2025",
         "team": "APAN ROLL-ON BLUMENAU",
@@ -63479,6 +63463,22 @@
         "bp_serves": 299,
         "bp_pct": 20.7,
         "bp_rate": 4.82
+      },
+      {
+        "competition": "SUPERLIGA",
+        "category": "A",
+        "gender": "feminino",
+        "season": "2026-2027",
+        "team": "DENTIL PRAIA CLUBE",
+        "matches": 8,
+        "so_points": 304,
+        "so_receptions": 566,
+        "so_pct": 53.7,
+        "so_rate": 1.86,
+        "bp_points": 196,
+        "bp_serves": 645,
+        "bp_pct": 30.4,
+        "bp_rate": 3.29
       },
       {
         "competition": "CBI",
@@ -63661,16 +63661,16 @@
         "category": "A",
         "gender": "feminino",
         "season": "2025-2026",
-        "team": "FLUMINENSE",
-        "matches": 11,
-        "so_points": 402,
-        "so_receptions": 786,
+        "team": "FLOR DE YPÊ PAULISTANO BARUERI",
+        "matches": 8,
+        "so_points": 273,
+        "so_receptions": 534,
         "so_pct": 51.1,
         "so_rate": 1.96,
-        "bp_points": 271,
-        "bp_serves": 884,
-        "bp_pct": 30.7,
-        "bp_rate": 3.26
+        "bp_points": 173,
+        "bp_serves": 572,
+        "bp_pct": 30.2,
+        "bp_rate": 3.31
       },
       {
         "competition": "SUPERLIGA",
@@ -63693,16 +63693,16 @@
         "category": "A",
         "gender": "feminino",
         "season": "2025-2026",
-        "team": "FLOR DE YPÊ PAULISTANO BARUERI",
-        "matches": 8,
-        "so_points": 273,
-        "so_receptions": 534,
+        "team": "FLUMINENSE",
+        "matches": 11,
+        "so_points": 402,
+        "so_receptions": 786,
         "so_pct": 51.1,
         "so_rate": 1.96,
-        "bp_points": 173,
-        "bp_serves": 572,
-        "bp_pct": 30.2,
-        "bp_rate": 3.31
+        "bp_points": 271,
+        "bp_serves": 884,
+        "bp_pct": 30.7,
+        "bp_rate": 3.26
       },
       {
         "competition": "SUPERLIGA",
@@ -63721,22 +63721,6 @@
         "bp_rate": 5.21
       },
       {
-        "competition": "SUPERLIGA",
-        "category": "A",
-        "gender": "feminino",
-        "season": "2026-2027",
-        "team": "BATAVO MACKENZIE",
-        "matches": 10,
-        "so_points": 361,
-        "so_receptions": 711,
-        "so_pct": 50.8,
-        "so_rate": 1.97,
-        "bp_points": 212,
-        "bp_serves": 787,
-        "bp_pct": 26.9,
-        "bp_rate": 3.71
-      },
-      {
         "competition": "CBS",
         "category": "sub18",
         "gender": "masculino",
@@ -63751,6 +63735,22 @@
         "bp_serves": 803,
         "bp_pct": 34.6,
         "bp_rate": 2.89
+      },
+      {
+        "competition": "SUPERLIGA",
+        "category": "A",
+        "gender": "feminino",
+        "season": "2026-2027",
+        "team": "BATAVO MACKENZIE",
+        "matches": 10,
+        "so_points": 361,
+        "so_receptions": 711,
+        "so_pct": 50.8,
+        "so_rate": 1.97,
+        "bp_points": 212,
+        "bp_serves": 787,
+        "bp_pct": 26.9,
+        "bp_rate": 3.71
       },
       {
         "competition": "CBS",
@@ -63913,22 +63913,6 @@
         "bp_rate": 4.09
       },
       {
-        "competition": "SUPERLIGA",
-        "category": "A",
-        "gender": "feminino",
-        "season": "2026-2027",
-        "team": "SANCOR SEGUROS VÔLEI",
-        "matches": 9,
-        "so_points": 323,
-        "so_receptions": 667,
-        "so_pct": 48.4,
-        "so_rate": 2.07,
-        "bp_points": 152,
-        "bp_serves": 630,
-        "bp_pct": 24.1,
-        "bp_rate": 4.14
-      },
-      {
         "competition": "CBS",
         "category": "sub18",
         "gender": "masculino",
@@ -63943,6 +63927,22 @@
         "bp_serves": 813,
         "bp_pct": 33.7,
         "bp_rate": 2.97
+      },
+      {
+        "competition": "SUPERLIGA",
+        "category": "A",
+        "gender": "feminino",
+        "season": "2026-2027",
+        "team": "SANCOR SEGUROS VÔLEI",
+        "matches": 9,
+        "so_points": 323,
+        "so_receptions": 667,
+        "so_pct": 48.4,
+        "so_rate": 2.07,
+        "bp_points": 152,
+        "bp_serves": 630,
+        "bp_pct": 24.1,
+        "bp_rate": 4.14
       },
       {
         "competition": "SUPERLIGA",
@@ -64235,22 +64235,6 @@
       {
         "competition": "CBI",
         "category": "sub16",
-        "gender": "masculino",
-        "season": "2026",
-        "team": "OLYMPICO CLUB",
-        "matches": 2,
-        "so_points": 57,
-        "so_receptions": 140,
-        "so_pct": 40.7,
-        "so_rate": 2.46,
-        "bp_points": 57,
-        "bp_serves": 172,
-        "bp_pct": 33.1,
-        "bp_rate": 3.02
-      },
-      {
-        "competition": "CBI",
-        "category": "sub16",
         "gender": "feminino",
         "season": "2026",
         "team": "CÍRCULO MILITAR DO PARANÁ",
@@ -64263,6 +64247,22 @@
         "bp_serves": 228,
         "bp_pct": 25.9,
         "bp_rate": 3.86
+      },
+      {
+        "competition": "CBI",
+        "category": "sub16",
+        "gender": "masculino",
+        "season": "2026",
+        "team": "OLYMPICO CLUB",
+        "matches": 2,
+        "so_points": 57,
+        "so_receptions": 140,
+        "so_pct": 40.7,
+        "so_rate": 2.46,
+        "bp_points": 57,
+        "bp_serves": 172,
+        "bp_pct": 33.1,
+        "bp_rate": 3.02
       },
       {
         "competition": "CBS",
@@ -64894,6 +64894,22 @@
         "competition": "SUPERLIGA",
         "category": "A",
         "gender": "masculino",
+        "season": "2025-2026",
+        "team": "AZULIM SICOOB ARACOOP",
+        "k1_pos_att": 273,
+        "k1_pos_kill_pct": 54.2,
+        "k1_pos_eff_pct": 38.8,
+        "k1_neg_att": 208,
+        "k1_neg_kill_pct": 41.3,
+        "k1_neg_eff_pct": 25.0,
+        "k2_att": 296,
+        "k2_kill_pct": 40.9,
+        "k2_eff_pct": 22.6
+      },
+      {
+        "competition": "SUPERLIGA",
+        "category": "A",
+        "gender": "masculino",
         "season": "2026-2027",
         "team": "MONTES CLAROS VOLEI",
         "k1_pos_att": 206,
@@ -64911,16 +64927,16 @@
         "category": "A",
         "gender": "masculino",
         "season": "2025-2026",
-        "team": "AZULIM SICOOB ARACOOP",
-        "k1_pos_att": 273,
-        "k1_pos_kill_pct": 54.2,
-        "k1_pos_eff_pct": 38.8,
-        "k1_neg_att": 208,
-        "k1_neg_kill_pct": 41.3,
-        "k1_neg_eff_pct": 25.0,
-        "k2_att": 296,
-        "k2_kill_pct": 40.9,
-        "k2_eff_pct": 22.6
+        "team": "SANEAGO GOIÁS VÔLEI",
+        "k1_pos_att": 409,
+        "k1_pos_kill_pct": 54.0,
+        "k1_pos_eff_pct": 38.4,
+        "k1_neg_att": 271,
+        "k1_neg_kill_pct": 40.2,
+        "k1_neg_eff_pct": 21.4,
+        "k2_att": 365,
+        "k2_kill_pct": 47.7,
+        "k2_eff_pct": 29.6
       },
       {
         "competition": "SUPERLIGA",
@@ -64937,22 +64953,6 @@
         "k2_att": 507,
         "k2_kill_pct": 41.6,
         "k2_eff_pct": 26.0
-      },
-      {
-        "competition": "SUPERLIGA",
-        "category": "A",
-        "gender": "masculino",
-        "season": "2025-2026",
-        "team": "SANEAGO GOIÁS VÔLEI",
-        "k1_pos_att": 409,
-        "k1_pos_kill_pct": 54.0,
-        "k1_pos_eff_pct": 38.4,
-        "k1_neg_att": 271,
-        "k1_neg_kill_pct": 40.2,
-        "k1_neg_eff_pct": 21.4,
-        "k2_att": 365,
-        "k2_kill_pct": 47.7,
-        "k2_eff_pct": 29.6
       },
       {
         "competition": "SUPERLIGA",
@@ -64975,22 +64975,6 @@
         "category": "A",
         "gender": "feminino",
         "season": "2026-2027",
-        "team": "SESI VÔLEI BAURU",
-        "k1_pos_att": 281,
-        "k1_pos_kill_pct": 49.8,
-        "k1_pos_eff_pct": 38.1,
-        "k1_neg_att": 140,
-        "k1_neg_kill_pct": 38.6,
-        "k1_neg_eff_pct": 23.6,
-        "k2_att": 475,
-        "k2_kill_pct": 42.5,
-        "k2_eff_pct": 29.5
-      },
-      {
-        "competition": "SUPERLIGA",
-        "category": "A",
-        "gender": "feminino",
-        "season": "2026-2027",
         "team": "DENTIL PRAIA CLUBE",
         "k1_pos_att": 302,
         "k1_pos_kill_pct": 51.7,
@@ -65001,6 +64985,22 @@
         "k2_att": 472,
         "k2_kill_pct": 37.5,
         "k2_eff_pct": 19.9
+      },
+      {
+        "competition": "SUPERLIGA",
+        "category": "A",
+        "gender": "feminino",
+        "season": "2026-2027",
+        "team": "SESI VÔLEI BAURU",
+        "k1_pos_att": 281,
+        "k1_pos_kill_pct": 49.8,
+        "k1_pos_eff_pct": 38.1,
+        "k1_neg_att": 140,
+        "k1_neg_kill_pct": 38.6,
+        "k1_neg_eff_pct": 23.6,
+        "k2_att": 475,
+        "k2_kill_pct": 42.5,
+        "k2_eff_pct": 29.5
       },
       {
         "competition": "SUPERLIGA",
@@ -65213,22 +65213,6 @@
       {
         "competition": "SUPERLIGA",
         "category": "A",
-        "gender": "feminino",
-        "season": "2024-2025",
-        "team": "SESC RJ FLAMENGO",
-        "k1_pos_att": 258,
-        "k1_pos_kill_pct": 47.3,
-        "k1_pos_eff_pct": 34.1,
-        "k1_neg_att": 161,
-        "k1_neg_kill_pct": 29.8,
-        "k1_neg_eff_pct": 14.9,
-        "k2_att": 347,
-        "k2_kill_pct": 36.6,
-        "k2_eff_pct": 17.6
-      },
-      {
-        "competition": "SUPERLIGA",
-        "category": "A",
         "gender": "masculino",
         "season": "2025-2026",
         "team": "JF VÔLEI",
@@ -65241,6 +65225,22 @@
         "k2_att": 250,
         "k2_kill_pct": 34.8,
         "k2_eff_pct": 16.8
+      },
+      {
+        "competition": "SUPERLIGA",
+        "category": "A",
+        "gender": "feminino",
+        "season": "2024-2025",
+        "team": "SESC RJ FLAMENGO",
+        "k1_pos_att": 258,
+        "k1_pos_kill_pct": 47.3,
+        "k1_pos_eff_pct": 34.1,
+        "k1_neg_att": 161,
+        "k1_neg_kill_pct": 29.8,
+        "k1_neg_eff_pct": 14.9,
+        "k2_att": 347,
+        "k2_kill_pct": 36.6,
+        "k2_eff_pct": 17.6
       },
       {
         "competition": "SUPERLIGA",
@@ -65391,22 +65391,6 @@
         "category": "A",
         "gender": "feminino",
         "season": "2026-2027",
-        "team": "BRASÍLIA VÔLEI",
-        "k1_pos_att": 383,
-        "k1_pos_kill_pct": 47.8,
-        "k1_pos_eff_pct": 31.6,
-        "k1_neg_att": 319,
-        "k1_neg_kill_pct": 30.4,
-        "k1_neg_eff_pct": 8.8,
-        "k2_att": 586,
-        "k2_kill_pct": 32.1,
-        "k2_eff_pct": 14.2
-      },
-      {
-        "competition": "SUPERLIGA",
-        "category": "A",
-        "gender": "feminino",
-        "season": "2026-2027",
         "team": "E.C. PINHEIROS",
         "k1_pos_att": 152,
         "k1_pos_kill_pct": 46.7,
@@ -65417,6 +65401,22 @@
         "k2_att": 245,
         "k2_kill_pct": 33.5,
         "k2_eff_pct": 15.1
+      },
+      {
+        "competition": "SUPERLIGA",
+        "category": "A",
+        "gender": "feminino",
+        "season": "2026-2027",
+        "team": "BRASÍLIA VÔLEI",
+        "k1_pos_att": 383,
+        "k1_pos_kill_pct": 47.8,
+        "k1_pos_eff_pct": 31.6,
+        "k1_neg_att": 319,
+        "k1_neg_kill_pct": 30.4,
+        "k1_neg_eff_pct": 8.8,
+        "k2_att": 586,
+        "k2_kill_pct": 32.1,
+        "k2_eff_pct": 14.2
       },
       {
         "competition": "CBS",
@@ -65582,22 +65582,6 @@
         "competition": "SUPERLIGA",
         "category": "A",
         "gender": "feminino",
-        "season": "2026-2027",
-        "team": "FLUMINENSE",
-        "k1_pos_att": 307,
-        "k1_pos_kill_pct": 43.3,
-        "k1_pos_eff_pct": 28.3,
-        "k1_neg_att": 198,
-        "k1_neg_kill_pct": 35.4,
-        "k1_neg_eff_pct": 11.6,
-        "k2_att": 382,
-        "k2_kill_pct": 34.0,
-        "k2_eff_pct": 19.9
-      },
-      {
-        "competition": "SUPERLIGA",
-        "category": "A",
-        "gender": "feminino",
         "season": "2025-2026",
         "team": "FLUMINENSE",
         "k1_pos_att": 448,
@@ -65609,6 +65593,22 @@
         "k2_att": 669,
         "k2_kill_pct": 36.5,
         "k2_eff_pct": 22.3
+      },
+      {
+        "competition": "SUPERLIGA",
+        "category": "A",
+        "gender": "feminino",
+        "season": "2026-2027",
+        "team": "FLUMINENSE",
+        "k1_pos_att": 307,
+        "k1_pos_kill_pct": 43.3,
+        "k1_pos_eff_pct": 28.3,
+        "k1_neg_att": 198,
+        "k1_neg_kill_pct": 35.4,
+        "k1_neg_eff_pct": 11.6,
+        "k2_att": 382,
+        "k2_kill_pct": 34.0,
+        "k2_eff_pct": 19.9
       },
       {
         "competition": "CBS",
@@ -65631,22 +65631,6 @@
         "category": "sub16",
         "gender": "feminino",
         "season": "2026",
-        "team": "CLUB ATHLETICO PAULISTANO",
-        "k1_pos_att": 55,
-        "k1_pos_kill_pct": 43.6,
-        "k1_pos_eff_pct": 27.3,
-        "k1_neg_att": 55,
-        "k1_neg_kill_pct": 23.6,
-        "k1_neg_eff_pct": -3.6,
-        "k2_att": 130,
-        "k2_kill_pct": 38.5,
-        "k2_eff_pct": 19.2
-      },
-      {
-        "competition": "CBI",
-        "category": "sub16",
-        "gender": "feminino",
-        "season": "2026",
         "team": "CÍRCULO MILITAR DO PARANÁ",
         "k1_pos_att": 99,
         "k1_pos_kill_pct": 44.4,
@@ -65657,6 +65641,22 @@
         "k2_att": 166,
         "k2_kill_pct": 28.9,
         "k2_eff_pct": 4.8
+      },
+      {
+        "competition": "CBI",
+        "category": "sub16",
+        "gender": "feminino",
+        "season": "2026",
+        "team": "CLUB ATHLETICO PAULISTANO",
+        "k1_pos_att": 55,
+        "k1_pos_kill_pct": 43.6,
+        "k1_pos_eff_pct": 27.3,
+        "k1_neg_att": 55,
+        "k1_neg_kill_pct": 23.6,
+        "k1_neg_eff_pct": -3.6,
+        "k2_att": 130,
+        "k2_kill_pct": 38.5,
+        "k2_eff_pct": 19.2
       },
       {
         "competition": "SUPERLIGA",
@@ -65899,22 +65899,6 @@
         "k2_eff_pct": 5.2
       },
       {
-        "competition": "CBI",
-        "category": "sub16",
-        "gender": "feminino",
-        "season": "2026",
-        "team": "C.R. DO FLAMENGO",
-        "k1_pos_att": 73,
-        "k1_pos_kill_pct": 42.5,
-        "k1_pos_eff_pct": 19.2,
-        "k1_neg_att": 83,
-        "k1_neg_kill_pct": 32.5,
-        "k1_neg_eff_pct": 20.5,
-        "k2_att": 157,
-        "k2_kill_pct": 29.3,
-        "k2_eff_pct": 10.2
-      },
-      {
         "competition": "CBS",
         "category": "sub18",
         "gender": "masculino",
@@ -65929,6 +65913,22 @@
         "k2_att": 154,
         "k2_kill_pct": 32.5,
         "k2_eff_pct": 13.0
+      },
+      {
+        "competition": "CBI",
+        "category": "sub16",
+        "gender": "feminino",
+        "season": "2026",
+        "team": "C.R. DO FLAMENGO",
+        "k1_pos_att": 73,
+        "k1_pos_kill_pct": 42.5,
+        "k1_pos_eff_pct": 19.2,
+        "k1_neg_att": 83,
+        "k1_neg_kill_pct": 32.5,
+        "k1_neg_eff_pct": 20.5,
+        "k2_att": 157,
+        "k2_kill_pct": 29.3,
+        "k2_eff_pct": 10.2
       },
       {
         "competition": "CBI",
@@ -66451,20 +66451,6 @@
       {
         "competition": "SUPERLIGA",
         "category": "A",
-        "gender": "masculino",
-        "season": "2024-2025",
-        "team": "SUZANO VÔLEI",
-        "p1": 12,
-        "p2": 16,
-        "p3": -1,
-        "p4": -8,
-        "p5": -5,
-        "p6": 11,
-        "total_diff": 25
-      },
-      {
-        "competition": "SUPERLIGA",
-        "category": "A",
         "gender": "feminino",
         "season": "2024-2025",
         "team": "FLOR DE YPÊ PAULISTANO BARUERI",
@@ -66474,6 +66460,20 @@
         "p4": -1,
         "p5": 9,
         "p6": 2,
+        "total_diff": 25
+      },
+      {
+        "competition": "SUPERLIGA",
+        "category": "A",
+        "gender": "masculino",
+        "season": "2024-2025",
+        "team": "SUZANO VÔLEI",
+        "p1": 12,
+        "p2": 16,
+        "p3": -1,
+        "p4": -8,
+        "p5": -5,
+        "p6": 11,
         "total_diff": 25
       },
       {
@@ -66519,20 +66519,6 @@
         "total_diff": 19
       },
       {
-        "competition": "CBI",
-        "category": "sub16",
-        "gender": "feminino",
-        "season": "2026",
-        "team": "DENTIL PRAIA CLUBE",
-        "p1": 0,
-        "p2": 9,
-        "p3": -4,
-        "p4": -4,
-        "p5": 0,
-        "p6": 17,
-        "total_diff": 18
-      },
-      {
         "competition": "CBS",
         "category": "sub18",
         "gender": "masculino",
@@ -66547,18 +66533,18 @@
         "total_diff": 18
       },
       {
-        "competition": "SUPERLIGA",
-        "category": "A",
-        "gender": "masculino",
-        "season": "2026-2027",
-        "team": "SADA CRUZEIRO VOLEI",
-        "p1": 9,
-        "p2": 1,
-        "p3": 13,
-        "p4": 8,
-        "p5": -6,
-        "p6": -8,
-        "total_diff": 17
+        "competition": "CBI",
+        "category": "sub16",
+        "gender": "feminino",
+        "season": "2026",
+        "team": "DENTIL PRAIA CLUBE",
+        "p1": 0,
+        "p2": 9,
+        "p3": -4,
+        "p4": -4,
+        "p5": 0,
+        "p6": 17,
+        "total_diff": 18
       },
       {
         "competition": "SUPERLIGA",
@@ -66572,6 +66558,20 @@
         "p4": 8,
         "p5": 9,
         "p6": -19,
+        "total_diff": 17
+      },
+      {
+        "competition": "SUPERLIGA",
+        "category": "A",
+        "gender": "masculino",
+        "season": "2026-2027",
+        "team": "SADA CRUZEIRO VOLEI",
+        "p1": 9,
+        "p2": 1,
+        "p3": 13,
+        "p4": 8,
+        "p5": -6,
+        "p6": -8,
         "total_diff": 17
       },
       {
@@ -66603,20 +66603,6 @@
         "total_diff": 14
       },
       {
-        "competition": "SUPERLIGA",
-        "category": "A",
-        "gender": "masculino",
-        "season": "2024-2025",
-        "team": "ITAMBÉ MINAS",
-        "p1": 4,
-        "p2": 2,
-        "p3": 2,
-        "p4": 0,
-        "p5": 0,
-        "p6": 4,
-        "total_diff": 12
-      },
-      {
         "competition": "CBI",
         "category": "sub16",
         "gender": "masculino",
@@ -66628,6 +66614,20 @@
         "p4": 1,
         "p5": -4,
         "p6": 6,
+        "total_diff": 12
+      },
+      {
+        "competition": "SUPERLIGA",
+        "category": "A",
+        "gender": "masculino",
+        "season": "2024-2025",
+        "team": "ITAMBÉ MINAS",
+        "p1": 4,
+        "p2": 2,
+        "p3": 2,
+        "p4": 0,
+        "p5": 0,
+        "p6": 4,
         "total_diff": 12
       },
       {
@@ -66673,20 +66673,6 @@
         "total_diff": 5
       },
       {
-        "competition": "CBS",
-        "category": "sub18",
-        "gender": "masculino",
-        "season": "2026",
-        "team": "DISTRITO FEDERAL",
-        "p1": -19,
-        "p2": 2,
-        "p3": 5,
-        "p4": -1,
-        "p5": -4,
-        "p6": 15,
-        "total_diff": -2
-      },
-      {
         "competition": "SUPERLIGA",
         "category": "A",
         "gender": "feminino",
@@ -66698,6 +66684,20 @@
         "p4": 19,
         "p5": 3,
         "p6": -4,
+        "total_diff": -2
+      },
+      {
+        "competition": "CBS",
+        "category": "sub18",
+        "gender": "masculino",
+        "season": "2026",
+        "team": "DISTRITO FEDERAL",
+        "p1": -19,
+        "p2": 2,
+        "p3": 5,
+        "p4": -1,
+        "p5": -4,
+        "p6": 15,
         "total_diff": -2
       },
       {
@@ -66785,20 +66785,6 @@
         "total_diff": -13
       },
       {
-        "competition": "CBI",
-        "category": "sub16",
-        "gender": "masculino",
-        "season": "2026",
-        "team": "MINAS T.C.",
-        "p1": -3,
-        "p2": -3,
-        "p3": -3,
-        "p4": 2,
-        "p5": 0,
-        "p6": -6,
-        "total_diff": -13
-      },
-      {
         "competition": "SUPERLIGA",
         "category": "A",
         "gender": "masculino",
@@ -66810,6 +66796,20 @@
         "p4": -9,
         "p5": 2,
         "p6": 3,
+        "total_diff": -13
+      },
+      {
+        "competition": "CBI",
+        "category": "sub16",
+        "gender": "masculino",
+        "season": "2026",
+        "team": "MINAS T.C.",
+        "p1": -3,
+        "p2": -3,
+        "p3": -3,
+        "p4": 2,
+        "p5": 0,
+        "p6": -6,
         "total_diff": -13
       },
       {
@@ -66841,20 +66841,6 @@
         "total_diff": -16
       },
       {
-        "competition": "CBS",
-        "category": "sub18",
-        "gender": "masculino",
-        "season": "2026",
-        "team": "MATO GROSSO",
-        "p1": 1,
-        "p2": 0,
-        "p3": 1,
-        "p4": 9,
-        "p5": -23,
-        "p6": -4,
-        "total_diff": -16
-      },
-      {
         "competition": "CBI",
         "category": "sub16",
         "gender": "masculino",
@@ -66866,6 +66852,20 @@
         "p4": -14,
         "p5": -1,
         "p6": 6,
+        "total_diff": -16
+      },
+      {
+        "competition": "CBS",
+        "category": "sub18",
+        "gender": "masculino",
+        "season": "2026",
+        "team": "MATO GROSSO",
+        "p1": 1,
+        "p2": 0,
+        "p3": 1,
+        "p4": 9,
+        "p5": -23,
+        "p6": -4,
         "total_diff": -16
       },
       {
@@ -66911,6 +66911,20 @@
         "total_diff": -20
       },
       {
+        "competition": "CBI",
+        "category": "sub16",
+        "gender": "feminino",
+        "season": "2026",
+        "team": "MACKENZIE",
+        "p1": -8,
+        "p2": 0,
+        "p3": 8,
+        "p4": -4,
+        "p5": -12,
+        "p6": -8,
+        "total_diff": -24
+      },
+      {
         "competition": "SUPERLIGA",
         "category": "A",
         "gender": "feminino",
@@ -66936,20 +66950,6 @@
         "p4": -11,
         "p5": -12,
         "p6": -9,
-        "total_diff": -24
-      },
-      {
-        "competition": "CBI",
-        "category": "sub16",
-        "gender": "feminino",
-        "season": "2026",
-        "team": "MACKENZIE",
-        "p1": -8,
-        "p2": 0,
-        "p3": 8,
-        "p4": -4,
-        "p5": -12,
-        "p6": -8,
         "total_diff": -24
       },
       {
@@ -67209,20 +67209,6 @@
         "category": "A",
         "gender": "feminino",
         "season": "2024-2025",
-        "team": "ABEL MODA BRUSQUE VÔLEI",
-        "p1": -7,
-        "p2": -13,
-        "p3": -18,
-        "p4": -11,
-        "p5": -13,
-        "p6": -7,
-        "total_diff": -69
-      },
-      {
-        "competition": "SUPERLIGA",
-        "category": "A",
-        "gender": "feminino",
-        "season": "2024-2025",
         "team": "UNILIFE MARINGÁ",
         "p1": -12,
         "p2": 2,
@@ -67230,6 +67216,20 @@
         "p4": -16,
         "p5": -13,
         "p6": -17,
+        "total_diff": -69
+      },
+      {
+        "competition": "SUPERLIGA",
+        "category": "A",
+        "gender": "feminino",
+        "season": "2024-2025",
+        "team": "ABEL MODA BRUSQUE VÔLEI",
+        "p1": -7,
+        "p2": -13,
+        "p3": -18,
+        "p4": -11,
+        "p5": -13,
+        "p6": -7,
         "total_diff": -69
       },
       {
@@ -67554,21 +67554,6 @@
         "competition": "SUPERLIGA",
         "category": "A",
         "gender": "feminino",
-        "season": "2024-2025",
-        "player_name": "ZILIO PEREIRA NATALIA",
-        "team": "OSASCO SÃO CRISTÓVÃO SAÚDE",
-        "is_libero": false,
-        "matches": 10,
-        "rec_attempts": 323,
-        "rec_errors": 9,
-        "err_pct": 2.8,
-        "avg_pos_pct": 64.2,
-        "avg_exc_pct": 31.6
-      },
-      {
-        "competition": "SUPERLIGA",
-        "category": "A",
-        "gender": "feminino",
         "season": "2025-2026",
         "player_name": "WANK",
         "team": "SESC RJ FLAMENGO",
@@ -67579,6 +67564,21 @@
         "err_pct": 5.3,
         "avg_pos_pct": 54.3,
         "avg_exc_pct": 18.8
+      },
+      {
+        "competition": "SUPERLIGA",
+        "category": "A",
+        "gender": "feminino",
+        "season": "2024-2025",
+        "player_name": "ZILIO PEREIRA NATALIA",
+        "team": "OSASCO SÃO CRISTÓVÃO SAÚDE",
+        "is_libero": false,
+        "matches": 10,
+        "rec_attempts": 323,
+        "rec_errors": 9,
+        "err_pct": 2.8,
+        "avg_pos_pct": 64.2,
+        "avg_exc_pct": 31.6
       },
       {
         "competition": "SUPERLIGA",
@@ -67733,21 +67733,6 @@
         "eff_pct": 19.4
       },
       {
-        "competition": "CBS",
-        "category": "sub18",
-        "gender": "masculino",
-        "season": "2026",
-        "player_name": "GUSTAVINHO",
-        "team": "AMAPÁ",
-        "matches": 5,
-        "pts": 46,
-        "att": 98,
-        "usage_pct": 36.7,
-        "atk_pts": 43,
-        "kill_pct": 43.9,
-        "eff_pct": 27.6
-      },
-      {
         "competition": "CBI",
         "category": "sub16",
         "gender": "feminino",
@@ -67761,6 +67746,21 @@
         "atk_pts": 34,
         "kill_pct": 29.6,
         "eff_pct": 17.4
+      },
+      {
+        "competition": "CBS",
+        "category": "sub18",
+        "gender": "masculino",
+        "season": "2026",
+        "player_name": "GUSTAVINHO",
+        "team": "AMAPÁ",
+        "matches": 5,
+        "pts": 46,
+        "att": 98,
+        "usage_pct": 36.7,
+        "atk_pts": 43,
+        "kill_pct": 43.9,
+        "eff_pct": 27.6
       },
       {
         "competition": "CBI",
