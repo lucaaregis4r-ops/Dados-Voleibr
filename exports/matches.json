@@ -9120,6 +9120,21 @@
     "season": "2026-2027"
   },
   {
+    "match_id": 2584928,
+    "date": "2026-12-23T00:00:00",
+    "time_str": "17:59",
+    "competition": "SUPERLIGA",
+    "category": "A",
+    "gender": "masculino",
+    "home_team": "VIAPOL VÔLEI SÃO JOSÉ",
+    "away_team": "SUZANO VÔLEI",
+    "home_sets": 1,
+    "away_sets": 3,
+    "validation_status": "VALID",
+    "created_at": "2026-12-24T13:54:56.476884",
+    "season": "2026-2027"
+  },
+  {
     "match_id": 2584995,
     "date": "2026-10-20T00:00:00",
     "time_str": "21:00",
