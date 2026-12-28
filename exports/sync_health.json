@@ -1,8 +1,8 @@
 {
   "status": "HEALTHY",
-  "started_at": "2026-12-27T22:04:59.470704-03:00",
-  "finished_at": "2026-12-27T22:05:24.945713-03:00",
-  "last_full_success": "2026-12-27T22:05:24.945713-03:00",
+  "started_at": "2026-12-28T05:06:28.162241-03:00",
+  "finished_at": "2026-12-28T05:07:02.665056-03:00",
+  "last_full_success": "2026-12-28T05:07:02.665056-03:00",
   "database_match_count": 765,
   "new_matches": 0,
   "updated_matches": 0,
