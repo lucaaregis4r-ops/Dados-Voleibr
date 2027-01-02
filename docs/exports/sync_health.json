@@ -1,8 +1,8 @@
 {
   "status": "HEALTHY",
-  "started_at": "2027-01-01T19:45:21.757352-03:00",
-  "finished_at": "2027-01-01T19:45:46.300147-03:00",
-  "last_full_success": "2027-01-01T19:45:46.300147-03:00",
+  "started_at": "2027-01-02T00:28:38.697452-03:00",
+  "finished_at": "2027-01-02T00:29:00.372001-03:00",
+  "last_full_success": "2027-01-02T00:29:00.372001-03:00",
   "database_match_count": 765,
   "new_matches": 0,
   "updated_matches": 0,
@@ -61,41 +61,41 @@
       "status": "HEALTHY",
       "severity": "OPTIONAL",
       "description": "Official match scoresheets",
-      "attempted": 42,
-      "successful": 38,
+      "attempted": 38,
+      "successful": 34,
       "failed": 0,
       "latest_source_date": null,
-      "message": "38/42 registros"
+      "message": "34/38 registros"
     },
     "match_reports": {
       "status": "HEALTHY",
       "severity": "CRITICAL",
       "description": "Official technical match reports",
-      "attempted": 42,
-      "successful": 42,
+      "attempted": 38,
+      "successful": 38,
       "failed": 0,
       "latest_source_date": null,
-      "message": "42/42 registros"
+      "message": "38/38 registros"
     },
     "libero_reports": {
       "status": "HEALTHY",
       "severity": "OPTIONAL",
       "description": "Libero control sheets",
-      "attempted": 42,
-      "successful": 40,
+      "attempted": 38,
+      "successful": 36,
       "failed": 0,
       "latest_source_date": null,
-      "message": "40/42 registros"
+      "message": "36/38 registros"
     },
     "play_by_play": {
       "status": "UNAVAILABLE",
       "severity": "OPTIONAL",
       "description": "Play-by-play (sequência lance a lance)",
-      "attempted": 42,
+      "attempted": 38,
       "successful": 0,
       "failed": 0,
       "latest_source_date": null,
-      "message": "0/42 registros · Provedor bloqueou o acesso ao lance a lance"
+      "message": "0/38 registros · Provedor bloqueou o acesso ao lance a lance"
     },
     "cbi_sub16_feminino": {
       "status": "HEALTHY",
